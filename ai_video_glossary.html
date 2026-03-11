@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI動画ビジネス 用語集 | やちだ特典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0C1A2E;
+      --navy2:  #152338;
+      --gold:   #A8821E;
+      --gold-lt:#C9A84C;
+      --bg:     #FAFAF7;
+      --bg-alt: #F3F0E9;
+      --white:  #FFFFFF;
+      --ink:    #0F0E0D;
+      --muted:  #7A7068;
+      --rule:   #D8D2C8;
+    }
+    @page { size: A4; margin: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #E8E5DF;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+    }
+
+    /* ── ツールバー ── */
+    .toolbar {
+      width: 210mm;
+      margin: 20px auto 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar button {
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-edit  { background: #2563eb; color: #fff; }
+    .btn-save  { background: #16a34a; color: #fff; display: none; }
+    .btn-print { background: var(--navy); color: #fff; }
+    .btn-edit:hover  { background: #1d4ed8; }
+    .btn-save:hover  { background: #15803d; }
+    .btn-print:hover { background: var(--navy2); }
+    .edit-hint { font-size: 11px; color: #666; display: none; }
+
+    /* ── A4ページ ── */
+    .page {
+      width: 210mm;
+      margin: 0 auto 16px;
+      background: var(--bg);
+      overflow: hidden;
+      page-break-after: always;
+    }
+    .page:last-of-type { page-break-after: auto; }
+    @media print {
+      body { background: none; }
+      .toolbar { display: none; }
+      .page { margin: 0; }
+    }
+    .editing [contenteditable]:hover {
+      outline: 2px dashed #2563eb;
+      outline-offset: 1px;
+      cursor: text;
+    }
+    .editing [contenteditable]:focus {
+      outline: 2px solid #2563eb;
+      background: rgba(37,99,235,.04);
+    }
+
+    /* ── ヘッダー ── */
+    .page-header {
+      background: var(--navy);
+      padding: 20px 26px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'GLOSSARY';
+      position: absolute;
+      right: -6px; top: -4px;
+      font-size: 52px;
+      font-weight: 700;
+      color: rgba(255,255,255,.035);
+      letter-spacing: .06em;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .ph-eyebrow {
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 6px;
+    }
+    .ph-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.02em;
+      margin-bottom: 5px;
+    }
+    .ph-title em { font-style: normal; color: var(--gold-lt); }
+    .ph-sub {
+      font-size: 9px;
+      color: rgba(255,255,255,.4);
+      line-height: 1.7;
+    }
+    .ph-badge {
+      position: absolute;
+      right: 26px; bottom: 16px;
+      text-align: right;
+      font-size: 7.5px;
+      color: rgba(255,255,255,.25);
+      line-height: 1.7;
+    }
+    .ph-badge strong { color: rgba(255,255,255,.45); font-weight: 500; }
+
+    /* ミニヘッダー */
+    .page-header-mini {
+      background: var(--navy);
+      padding: 9px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phm-title { font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,.35); letter-spacing: .08em; }
+    .phm-badge { font-size: 7.5px; color: rgba(255,255,255,.2); }
+
+    .body { padding: 14px 24px 16px; }
+
+    /* ── カテゴリ見出し ── */
+    .cat-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cat-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .cat-name { font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+
+    /* ── 用語グリッド ── */
+    .terms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .terms.single { grid-template-columns: 1fr; }
+
+    .term {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .term-left {
+      min-width: 72px;
+      max-width: 100px;
+    }
+    .term-word {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .term-en {
+      font-size: 7px;
+      color: var(--muted);
+      letter-spacing: .04em;
+      line-height: 1.3;
+    }
+    .term-tag {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 6.5px;
+      font-weight: 700;
+      border-radius: 1px;
+      margin-top: 3px;
+    }
+    .term-body {}
+    .term-def {
+      font-size: 8.5px;
+      line-height: 1.7;
+      color: #333;
+    }
+    .term-def strong { font-weight: 700; color: var(--ink); }
+    .term-point {
+      margin-top: 4px;
+      font-size: 7.5px;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .term-point::before { content: '→ '; }
+
+    /* カテゴリ別カラー */
+    .cat-biz  .cat-dot { background: #1B3358; }
+    .cat-biz  .cat-name { color: #1B3358; }
+    .cat-biz  .term { border-left: 2px solid #1B3358; }
+    .cat-biz  .term-tag { background: rgba(27,51,88,.1); color: #1B3358; }
+
+    .cat-ai   .cat-dot { background: var(--gold); }
+    .cat-ai   .cat-name { color: #7A5B10; }
+    .cat-ai   .term { border-left: 2px solid var(--gold); }
+    .cat-ai   .term-tag { background: rgba(168,130,30,.12); color: #7A5B10; }
+
+    .cat-law  .cat-dot { background: #C0392B; }
+    .cat-law  .cat-name { color: #C0392B; }
+    .cat-law  .term { border-left: 2px solid #C0392B; }
+    .cat-law  .term-tag { background: rgba(192,57,43,.1); color: #C0392B; }
+
+    .cat-biz2 .cat-dot { background: #1A5C3A; }
+    .cat-biz2 .cat-name { color: #1A5C3A; }
+    .cat-biz2 .term { border-left: 2px solid #1A5C3A; }
+    .cat-biz2 .term-tag { background: rgba(26,92,58,.1); color: #1A5C3A; }
+
+    /* ── 図解ページ ── */
+    .diag-section {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 11px 13px 10px;
+      margin-bottom: 8px;
+    }
+    .diag-title {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 6px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .diag-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 8px;
+      border-radius: 50%;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .diag-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* flow chart */
+    .flow-route {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 8px;
+    }
+    .flow-route:last-child { margin-bottom: 0; }
+    .route-badge {
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: 3px 5px;
+      border-radius: 2px;
+      white-space: nowrap;
+      line-height: 1.4;
+      margin-right: 7px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .route-badge.a { background: rgba(26,92,58,.1); color: #1A5C3A; }
+    .route-badge.b { background: rgba(168,130,30,.12); color: #7A5B10; }
+    .fbox {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .fbox-inner {
+      padding: 5px 8px;
+      font-size: 7.5px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .fbox-inner.nv  { background: var(--navy); color: #fff; }
+    .fbox-inner.gd  { background: var(--gold); color: #fff; }
+    .fbox-inner.lt  { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--rule); }
+    .fbox-sub {
+      font-size: 5.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .farr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 4px;
+      flex-shrink: 0;
+      gap: 1px;
+    }
+    .farr-lbl {
+      font-size: 5.5px;
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .farr-icon {
+      font-size: 13px;
+      color: #C8C0B4;
+      line-height: 1;
+    }
+
+    /* tool chart */
+    .tool-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tool-row:last-of-type { margin-bottom: 6px; }
+    .tool-nm {
+      font-size: 8px;
+      font-weight: 700;
+      width: 52px;
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+    .tool-dots {
+      font-size: 9px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .tool-info {
+      font-size: 6.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .tool-lv {
+      font-size: 6px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 1px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* checklist */
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .chk-box {
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid var(--navy);
+      border-radius: 1px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .chk-box::after { content: '✓'; font-size: 7px; color: var(--navy); font-weight: 700; }
+    .chk-text { font-size: 7.5px; color: var(--ink); line-height: 1.45; }
+    .chk-text em { font-style: normal; font-weight: 700; }
+    .chk-text small { font-size: 6px; color: var(--muted); display: block; }
+    .warn-note {
+      margin-top: 8px;
+      background: rgba(192,57,43,.06);
+      border: 1px solid rgba(192,57,43,.22);
+      padding: 5px 8px;
+      font-size: 7px;
+      color: #C0392B;
+      font-weight: 700;
+      line-height: 1.55;
+      border-radius: 2px;
+    }
+    .warn-note span { font-weight: 400; color: #8B2319; }
+
+    /* ── フッター ── */
+    .page-footer {
+      background: var(--navy2);
+      padding: 8px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pf-left { font-size: 7px; color: rgba(255,255,255,.22); line-height: 1.6; }
+    .pf-left strong { color: rgba(255,255,255,.4); font-weight: 500; }
+    .pf-num { font-size: 10px; color: rgba(255,255,255,.2); font-family: 'Noto Serif JP', serif; }
+  </style>
+</head>
+<body>
+
+<!-- ツールバー -->
+<div class="toolbar no-print">
+  <button class="btn-edit"  onclick="enableEdit()">✏️ 編集モード ON</button>
+  <button class="btn-save"  onclick="saveHTML()">💾 HTMLとして保存</button>
+  <button class="btn-print" onclick="window.print()">↓ PDFに保存</button>
+  <span class="edit-hint">クリックしたテキストを直接編集できます</span>
+</div>
+
+
+<!-- ════════════ PAGE 1 ════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="ph-eyebrow">Bonus Material — Business Glossary for AI Video Creators</div>
+    <div class="ph-title">AI動画ビジネス<em>用語集</em></div>
+    <div class="ph-sub">案件リスト・提案書・契約書に登場する用語を一冊にまとめました。知らない言葉で判断を間違えないために。</div>
+    <div class="ph-badge"><strong>やちだ</strong><br>REDX Tokyo 代表</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── ビジネス・業界用語 ── -->
+    <div class="cat-head cat-biz">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Business — ビジネス・業界用語</div>
+    </div>
+    <div class="terms cat-biz">
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">ナショナルクライアント</div>
+          <div class="term-en">National Client</div>
+          <span class="term-tag">業界用語</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">テレビCMなどマスメディアに大規模な広告出稿を行う<strong>全国規模の大手企業</strong>のこと。Toyota・ソニー・資生堂などが該当。広告代理店（電通・博報堂など）を通じて発注するのが一般的。</p>
+          <p class="term-point">直接受注は難しいが、下請け経由でのアプローチは可能</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">IR</div>
+          <div class="term-en">Investor Relations</div>
+          <span class="term-tag">上場企業</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def"><strong>投資家・株主向けの広報活動</strong>のこと。決算説明や事業戦略を伝えるための動画制作需要が四半期ごとに発生する。上場企業に限られる案件。</p>
+          <p class="term-point">競合が少なく、定期発注になりやすい穴場</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">CSR</div>
+          <div class="term-en">Corporate Social Responsibility</div>
+          <span class="term-tag">大手企業</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def"><strong>企業の社会的責任活動</strong>。環境・地域貢献・多様性推進などの取り組みを社外に発信するコンテンツ。ESG（環境・社会・ガバナンス）と同義で使われることも多い。</p>
+          <p class="term-point">多言語対応で単価が上がりやすい</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">OTT</div>
+          <div class="term-en">Over The Top</div>
+          <span class="term-tag">配信</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">テレビ放送を介さず<strong>インターネット経由で動画を配信するサービス</strong>の総称。Netflix・Amazon Prime・Disney+などが該当。高品質コンテンツへの需要と制作予算が大きい。</p>
+          <p class="term-point">AI動画の最大市場のひとつ</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">D2C</div>
+          <div class="term-en">Direct to Consumer</div>
+          <span class="term-tag">EC・マーケ</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">小売店や代理店を通さず<strong>メーカーが消費者に直接販売するビジネスモデル</strong>。SNS広告動画の需要が特に高く、ABテスト用の動画を大量発注するケースが多い。</p>
+          <p class="term-point">月額契約に繋げやすいクライアント</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">カスタマーサクセス</div>
+          <div class="term-en">Customer Success</div>
+          <span class="term-tag">SaaS</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">顧客が製品・サービスを使いこなせるよう支援する部署。<strong>操作マニュアル動画・チュートリアル動画</strong>の制作依頼が多く出る。SaaS企業に特に存在する職種・部署。</p>
+          <p class="term-point">製品アップデートのたびに更新需要が発生</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">随意契約</div>
+          <div class="term-en">Discretionary Contract</div>
+          <span class="term-tag">自治体</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">自治体・官公庁が競争入札を行わず<strong>特定の業者と直接結ぶ契約</strong>。少額案件（130万円以下）や特殊技術が必要な案件で認められる。AI動画はこの特殊技術枠での受注が狙える。</p>
+          <p class="term-point">入札不要のため個人・小規模でも受注できる</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">ロット発注</div>
+          <div class="term-en">Lot Order</div>
+          <span class="term-tag">量産</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">1本単位ではなく<strong>まとまった数量を一括で発注する</strong>こと。SNS広告動画では月10〜30本のロット発注が一般的で、単価は下がっても総額と安定収入が見込める。</p>
+          <p class="term-point">月額契約化への入口になりやすい</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── マーケティング用語 ── -->
+    <div class="cat-head cat-biz2">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Marketing — マーケティング用語</div>
+    </div>
+    <div class="terms cat-biz2">
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">CPA</div>
+          <div class="term-en">Cost Per Acquisition</div>
+          <span class="term-tag">広告指標</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">1件の成約（購入・申込）を獲得するためにかかった<strong>広告コストの単位</strong>。「CPA¥3,000」なら1成約に3,000円かかっている。動画広告の改善提案ではこの数字を下げることが目的になる。</p>
+          <p class="term-point">ROI（費用対効果）で提案すると決裁が通りやすい</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">ABテスト</div>
+          <div class="term-en">A/B Test</div>
+          <span class="term-tag">広告運用</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">2種類以上のクリエイティブを同時に配信し<strong>どちらの効果が高いかを比較する手法</strong>。SNS広告では「冒頭3秒が違う動画」を複数用意してテストする。AI動画は大量制作が得意なため相性が良い。</p>
+          <p class="term-point">複数パターン制作を提案して単価アップ</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">BtoB</div>
+          <div class="term-en">Business to Business</div>
+          <span class="term-tag">取引形態</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def"><strong>企業が企業に販売するビジネス形態</strong>。製造業・SaaS・専門サービスなどが該当。BtoBの動画は「展示会映像」「製品紹介」「eラーニング」が多く、単価が高い傾向がある。</p>
+          <p class="term-point">担当者決裁ではなく役員承認が必要なことも多い</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">ピッチ</div>
+          <div class="term-en">Pitch</div>
+          <span class="term-tag">提案</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">クライアントに対して<strong>アイデアや企画を短時間でプレゼンすること</strong>。広告代理店経由の大型案件では複数社が同時にピッチを行い、選ばれた会社が受注する競合形式が多い。</p>
+          <p class="term-point">ナショナルクライアントへの入口はピッチへの参加から</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">1 / 3</div>
+  </div>
+</div>
+
+
+<!-- ════════════ PAGE 2 ════════════ -->
+<div class="page">
+
+  <div class="page-header-mini">
+    <div class="phm-title">AI動画ビジネス 用語集 — continued</div>
+    <div class="phm-badge">やちだ / REDX Tokyo</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── AI・ツール用語 ── -->
+    <div class="cat-head cat-ai">
+      <div class="cat-dot"></div>
+      <div class="cat-name">AI & Tools — AI・ツール用語</div>
+    </div>
+    <div class="terms cat-ai">
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">生成AI</div>
+          <div class="term-en">Generative AI</div>
+          <span class="term-tag">基礎</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">テキスト・画像・動画・音声などを<strong>AIが自動生成する技術の総称</strong>。本資料で扱う「AI動画」はこの生成AIを使って映像を作り出すもの。ChatGPT・Midjourney・Runwayなどがその代表例。</p>
+          <p class="term-point">「AIを使える人」ではなく「AIで課題を解決できる人」が稼げる</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">Runway</div>
+          <div class="term-en">Runway ML</div>
+          <span class="term-tag">動画生成</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">テキストや画像から動画を生成できる<strong>クラウド型AI動画生成ツール</strong>。ブラウザ上で動作するため高スペックPCは不要。商用利用はPro（月$35〜）以上が必要。</p>
+          <p class="term-point">企業案件で最も多く採用されているツールのひとつ</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">Kling</div>
+          <div class="term-en">Kling AI</div>
+          <span class="term-tag">動画生成</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">中国のKuaishou（快手）が開発した<strong>高品質な動画生成AI</strong>。Runwayと並ぶ主要ツールで、リアルな人物・物体の動きに強い。商用利用はProプランで可能。</p>
+          <p class="term-point">Runwayと組み合わせて使うと表現の幅が広がる</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">ComfyUI</div>
+          <div class="term-en">ComfyUI</div>
+          <span class="term-tag">高度</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">Stable Diffusionベースの<strong>ノードベース画像・動画生成ツール</strong>。無料で使えるが学習コストが高い。カスタマイズ性が高く、クオリティを突き詰めたい上級者向け。ローカル環境またはクラウドで動作。</p>
+          <p class="term-point">習得すれば他との差別化になる強力な武器</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">プロンプト</div>
+          <div class="term-en">Prompt</div>
+          <span class="term-tag">基礎</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">AIに指示を与えるための<strong>テキスト入力文</strong>のこと。「どんな映像を作るか」を言語で伝える技術がプロンプトエンジニアリング。同じツールでもプロンプトの質で仕上がりが大きく変わる。</p>
+          <p class="term-point">プロンプト設計力が直接クオリティに直結する</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">VFX</div>
+          <div class="term-en">Visual Effects</div>
+          <span class="term-tag">映像制作</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">映像に<strong>デジタル合成・特殊効果を加える技術</strong>の総称。爆発・宇宙・架空の建物など実写撮影では不可能な映像を作れる。従来は専門会社に数百万円かかったが、AIで大幅に低コスト化が進んでいる。</p>
+          <p class="term-point">NetflixもVFXのAI活用を正式に認めた</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">商用利用ライセンス</div>
+          <div class="term-en">Commercial License</div>
+          <span class="term-tag">権利</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">AIツールで生成した素材を<strong>商業目的（企業案件・販売物）に使用できる権利</strong>。多くのツールは無料プランでは商用利用不可。必ず有料プランに切り替えてから企業案件の素材を生成すること。</p>
+          <p class="term-point">無料プランで納品すると契約違反になる可能性がある</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">LoRA</div>
+          <div class="term-en">Low-Rank Adaptation</div>
+          <span class="term-tag">上級</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">特定のスタイル・人物・ブランドをAIに学習させる<strong>追加学習の手法</strong>。例えば「この企業のロゴや商品デザインのトーンで動画を作る」といった一貫したブランド表現が可能になる。</p>
+          <p class="term-point">ブランドの世界観を再現できると継続案件になりやすい</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 契約・法務用語 ── -->
+    <div class="cat-head cat-law">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Legal — 契約・権利用語</div>
+    </div>
+    <div class="terms cat-law">
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">業務委託契約</div>
+          <div class="term-en">Service Agreement</div>
+          <span class="term-tag">必須</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">企業が外部のフリーランス・法人に仕事を依頼する際の<strong>契約書</strong>。報酬・納期・修正回数・著作権の帰属を明記する。口頭合意でも法的に有効だが、<strong>必ず書面で締結すること</strong>。</p>
+          <p class="term-point">無料テンプレートで十分。修正回数の記載が最重要</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">著作権の帰属</div>
+          <div class="term-en">Copyright Assignment</div>
+          <span class="term-tag">権利</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">制作した動画の著作権が<strong>制作者とクライアントのどちらに帰属するか</strong>を定めるもの。「納品と同時にクライアントに譲渡」が一般的だが、二次利用・改変の可否も合わせて契約書に明記する。</p>
+          <p class="term-point">AI生成素材の著作権は現在法的グレーゾーンが多い</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">スコープ</div>
+          <div class="term-en">Scope of Work</div>
+          <span class="term-tag">契約</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">契約で定めた<strong>作業範囲・仕事の境界線</strong>のこと。「本数・尺・フォーマット・修正回数」を明確にしておかないと、範囲外の追加作業を無料で求められるトラブルになる。</p>
+          <p class="term-point">「スコープ外です」と言えるようにするための最重要概念</p>
+        </div>
+      </div>
+      <div class="term">
+        <div class="term-left">
+          <div class="term-word">二次利用</div>
+          <div class="term-en">Secondary Use</div>
+          <span class="term-tag">権利</span>
+        </div>
+        <div class="term-body">
+          <p class="term-def">納品した動画を<strong>当初の目的以外に使用すること</strong>。例えばWeb用として制作したのにテレビCMや海外で使用するケース。二次利用は別途料金が発生するよう契約書に明記しておく。</p>
+          <p class="term-point">二次利用料が追加収入の大きな柱になる</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">2 / 3</div>
+  </div>
+</div>
+
+
+<!-- ════════════ PAGE 3 ════════════ -->
+<div class="page">
+
+  <div class="page-header-mini">
+    <div class="phm-title">AI動画ビジネス 用語集 — 図解ガイド</div>
+    <div class="phm-badge">やちだ / REDX Tokyo</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── 図解① 受注の仕組み ── -->
+    <div class="diag-section">
+      <div class="diag-title">
+        <span class="diag-num">1</span>
+        受注の仕組み — 仕事はどこから来るか
+      </div>
+
+      <!-- ROUTE A -->
+      <div class="flow-route">
+        <div class="route-badge a">ROUTE A<br>直接ルート</div>
+        <div class="fbox">
+          <div class="fbox-inner nv">中小企業<br>D2C・自治体</div>
+          <div class="fbox-sub">案件リスト A〜C</div>
+        </div>
+        <div class="farr">
+          <div class="farr-lbl">業務委託契約</div>
+          <div class="farr-icon">→</div>
+          <div class="farr-lbl">随意契約（自治体）</div>
+        </div>
+        <div class="fbox">
+          <div class="fbox-inner gd">あなた</div>
+          <div class="fbox-sub">← まずここから</div>
+        </div>
+      </div>
+
+      <!-- ROUTE B -->
+      <div class="flow-route">
+        <div class="route-badge b">ROUTE B<br>代理店ルート</div>
+        <div class="fbox">
+          <div class="fbox-inner nv">ナショナル<br>クライアント</div>
+          <div class="fbox-sub">案件D〜G</div>
+        </div>
+        <div class="farr">
+          <div class="farr-lbl">ピッチ</div>
+          <div class="farr-icon">→</div>
+        </div>
+        <div class="fbox">
+          <div class="fbox-inner lt">広告代理店<br>(電通・博報堂)</div>
+        </div>
+        <div class="farr">
+          <div class="farr-icon">→</div>
+          <div class="farr-lbl">発注</div>
+        </div>
+        <div class="fbox">
+          <div class="fbox-inner lt">映像<br>制作会社</div>
+        </div>
+        <div class="farr">
+          <div class="farr-lbl">外注</div>
+          <div class="farr-icon">→</div>
+        </div>
+        <div class="fbox">
+          <div class="fbox-inner gd">あなた</div>
+          <div class="fbox-sub">高単価・将来目標</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 図解②③ 2カラム ── -->
+    <div class="diag-row">
+
+      <!-- 図解② ツール難易度 -->
+      <div class="diag-section">
+        <div class="diag-title">
+          <span class="diag-num">2</span>
+          AIツール 難易度ガイド
+        </div>
+
+        <div class="tool-row">
+          <div class="tool-nm">Runway</div>
+          <div class="tool-dots"><span style="color:#1B3358;">●●</span><span style="color:#D8D2C8;">○○○</span></div>
+          <div class="tool-info">ブラウザ操作・商用案件で最多採用<br>月$35〜 / 初心者が最初に学ぶべき</div>
+          <div class="tool-lv" style="background:rgba(26,92,58,.1);color:#1A5C3A;">初心者OK</div>
+        </div>
+
+        <div class="tool-row">
+          <div class="tool-nm">Kling</div>
+          <div class="tool-dots"><span style="color:#1B3358;">●●●</span><span style="color:#D8D2C8;">○○</span></div>
+          <div class="tool-info">人物・リアル映像に強い<br>Runwayと組み合わせて表現を広げる</div>
+          <div class="tool-lv" style="background:rgba(26,92,58,.1);color:#1A5C3A;">初心者OK</div>
+        </div>
+
+        <div class="tool-row">
+          <div class="tool-nm">ComfyUI</div>
+          <div class="tool-dots"><span style="color:var(--gold);">●●●●●</span></div>
+          <div class="tool-info">カスタマイズ最強・LoRA学習可<br>習得すれば強力な差別化武器に</div>
+          <div class="tool-lv" style="background:rgba(168,130,30,.12);color:#7A5B10;">上級者向け</div>
+        </div>
+
+        <div style="margin-top:6px;font-size:6.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--rule);padding-top:6px;">
+          難易度が上がるほど競合が減り、単価が上がりやすい。<br>
+          まずRunwayで実績を作り、段階的にスキルアップを。
+        </div>
+      </div>
+
+      <!-- 図解③ 契約チェック -->
+      <div class="diag-section">
+        <div class="diag-title">
+          <span class="diag-num">3</span>
+          業務委託契約 必須チェック
+        </div>
+
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div class="chk-text"><em>報酬額と支払い日</em><small>例: ¥50,000 / 月末締め翌月末払い</small></div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div class="chk-text"><em>納期</em><small>例: 発注から14日以内</small></div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div class="chk-text"><em>修正回数</em><small>例: 2回まで無償、以降は追加料金</small></div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div class="chk-text"><em>著作権の帰属</em><small>例: 納品後クライアントに譲渡</small></div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div class="chk-text"><em>スコープ（作業範囲）</em><small>例: 30秒動画×3本、縦型フォーマット</small></div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div class="chk-text"><em>二次利用の可否</em><small>例: Web掲載のみ可、TV放映は別途契約</small></div>
+        </div>
+
+        <div class="warn-note">
+          ⚠ 口頭合意は危険 <span>— メールでもOKなので必ず書面で確認。無料テンプレートを使えば十分。</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">3 / 3</div>
+  </div>
+</div>
+
+
+<script>
+  function enableEdit() {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('editing'));
+    const sel = [
+      '.ph-eyebrow','.ph-title','.ph-sub',
+      '.cat-name',
+      '.term-word','.term-en','.term-def','.term-point',
+      '.pf-left','.phm-title'
+    ].join(',');
+    document.querySelectorAll(sel).forEach(el =>
+      el.setAttribute('contenteditable','true')
+    );
+    document.querySelector('.btn-edit').style.display = 'none';
+    document.querySelector('.btn-save').style.display = 'inline-block';
+    document.querySelector('.edit-hint').style.display = 'inline';
+  }
+
+  function saveHTML() {
+    document.querySelectorAll('[contenteditable]').forEach(el =>
+      el.removeAttribute('contenteditable')
+    );
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('editing'));
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ai_video_glossary_edited.html';
+    a.click();
+    setTimeout(() => {
+      document.querySelector('.btn-edit').style.display = 'inline-block';
+      document.querySelector('.btn-save').style.display = 'none';
+      document.querySelector('.edit-hint').style.display = 'none';
+    }, 500);
+  }
+</script>
+
+</body>
+</html>

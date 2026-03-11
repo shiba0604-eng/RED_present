@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIを学んでも1円も稼げない理由 | やちだ著</title>
+  <meta name="description" content="なぜAIを学んでも稼げないのか。元映画監督が企業案件獲得のための構造的戦略を公開。未経験から単価100万円超えの実績。">
+  <meta property="og:title" content="AIを学んでも1円も稼げない理由">
+  <meta property="og:description" content="元映画監督が教える生成動画AIを仕事にする本当の方法。3つの壁の構造と突破戦略を無料公開。">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:    #0F0E0D;
+      --navy:   #0C1A2E;
+      --navy2:  #152338;
+      --gold:   #A8821E;
+      --gold-lt:#C9A84C;
+      --bg:     #FAFAF7;
+      --bg-alt: #F3F0E9;
+      --white:  #FFFFFF;
+      --body:   #3D3830;
+      --muted:  #7A7068;
+      --rule:   #D8D2C8;
+      --w1:     #1B3358;
+      --w2:     #5C3A00;
+      --w3:     #1A3D30;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;background:var(--bg);color:var(--body);-webkit-font-smoothing:antialiased;}
+    h1,h2,h3,h4{font-family:'Noto Serif JP','Hiragino Mincho ProN',serif;color:var(--ink);line-height:1.3;}
+    p{line-height:1.95;letter-spacing:0.03em;}
+
+    /* progress */
+    #bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);z-index:9999;width:0;transition:width .1s linear;}
+
+    /* sticky cta */
+    #scta{position:fixed;bottom:24px;right:24px;background:var(--gold);color:#fff;padding:12px 20px;font-size:.78rem;font-weight:700;letter-spacing:.07em;z-index:1000;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;box-shadow:0 6px 24px rgba(0,0,0,.18);}
+    #scta.on{opacity:1;transform:none;}
+
+    /* fade */
+    .fi{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+    .fi.on{opacity:1;transform:none;}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+    /* layout */
+    .w{max-width:800px;margin:0 auto;padding:0 48px;}
+    .wl{max-width:1000px;margin:0 auto;padding:0 48px;}
+
+    /* ─── COVER ─── */
+    #cover{background:var(--navy);min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+    #cover::before{content:'';position:absolute;top:0;left:50%;width:1px;height:100%;background:rgba(255,255,255,.04);}
+    .cv-head{padding:40px 52px;display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.22);}
+    .cv-main{flex:1;padding:48px 52px 0;display:flex;flex-direction:column;justify-content:center;}
+    .cv-kick{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:36px;}
+    h1.cv-title{font-family:'Noto Serif JP',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:700;color:#fff;line-height:1.18;letter-spacing:-.02em;max-width:640px;}
+    h1.cv-title em{font-style:normal;color:var(--gold-lt);}
+    .cv-sub{margin-top:36px;font-size:.92rem;line-height:1.85;color:rgba(255,255,255,.45);max-width:420px;letter-spacing:.03em;}
+    .cv-foot{padding:44px 52px;display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(255,255,255,.07);margin-top:60px;}
+    .cv-author{font-size:.8rem;color:rgba(255,255,255,.5);letter-spacing:.05em;line-height:1.7;}
+    .cv-author strong{color:rgba(255,255,255,.8);font-weight:500;}
+    .cv-badge{font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.25);text-align:right;line-height:1.7;}
+    .cv-badge strong{color:var(--gold-lt);font-weight:500;}
+
+    /* ─── SHARED ─── */
+    .chap{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:40px;display:flex;align-items:center;gap:14px;}
+    .chap::before{content:'';display:block;width:28px;height:1px;background:var(--rule);}
+    .dark .chap{color:rgba(255,255,255,.25);}
+    .dark .chap::before{background:rgba(255,255,255,.12);}
+    .sec-h2{font-size:clamp(1.6rem,2.8vw,2.1rem);margin-bottom:20px;max-width:580px;}
+    .lede{font-size:1rem;color:var(--body);margin-bottom:48px;max-width:640px;line-height:1.9;}
+    .dark .sec-h2{color:#fff;}
+    .dark .lede{color:rgba(255,255,255,.45);}
+    hr.div{border:none;border-top:1px solid var(--rule);margin:0;}
+    hr.div-dark{border:none;border-top:1px solid rgba(255,255,255,.07);margin:0;}
+
+    /* callout box */
+    .callout{background:var(--bg-alt);border-left:3px solid var(--gold);padding:18px 22px;margin:32px 0;}
+    .callout p{font-size:.88rem;color:var(--body);}
+
+    /* pull quote */
+    .pq{margin:56px 0;padding:40px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);}
+    .pq p{font-family:'Noto Serif JP',serif;font-size:clamp(1.3rem,2.5vw,1.75rem);font-weight:600;color:var(--ink);line-height:1.6;}
+    .pq p em{font-style:normal;color:var(--gold);}
+
+    /* ─── PROMISE ─── */
+    #promise{background:var(--white);padding:80px 0 72px;}
+    .pi{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--rule);align-items:start;}
+    .pi:last-child{border-bottom:1px solid var(--rule);}
+    .pi-n{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:var(--rule);padding-top:3px;}
+    .pi-b{font-size:.92rem;line-height:1.85;}
+    .pi-b strong{color:var(--ink);}
+
+    /* ─── AUTHOR ─── */
+    #author{background:var(--bg-alt);padding:80px 0;}
+    .au-grid{display:grid;grid-template-columns:1fr 2.2fr;gap:0;align-items:start;}
+    .au-l{padding-right:52px;border-right:1px solid var(--rule);}
+    .au-lbl{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;}
+    .au-name{font-family:'Noto Serif JP',serif;font-size:1.9rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+    .au-role{font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+    .au-cl-lbl{font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+    .au-cl-item{font-size:.8rem;color:var(--body);padding:7px 0;border-bottom:1px solid var(--rule);}
+    .au-r{padding-left:52px;}
+    .au-r p{font-size:.94rem;margin-bottom:16px;}
+    .au-cred{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.83rem;color:var(--body);line-height:1.65;align-items:flex-start;}
+    .au-cred::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:8px;}
+
+    /* ─── PAIN ─── */
+    #pain{background:var(--white);padding:96px 0;}
+    .pain-intro{font-size:.95rem;line-height:1.9;max-width:660px;margin-bottom:48px;}
+
+    /* scenario box */
+    .scenario{background:var(--navy);padding:36px 40px;margin:48px 0;position:relative;overflow:hidden;}
+    .scenario::before{content:'STORY';position:absolute;top:-10px;right:20px;font-size:5rem;font-weight:700;color:rgba(255,255,255,.03);letter-spacing:.1em;line-height:1;}
+    .sc-label{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:16px;}
+    .sc-title{font-family:'Noto Serif JP',serif;font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:20px;line-height:1.5;}
+    .sc-body p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:12px;}
+    .sc-body p strong{color:rgba(255,255,255,.8);}
+
+    /* price table */
+    .price-table{margin:40px 0;border:1px solid var(--rule);overflow:hidden;}
+    .pt-head{display:grid;grid-template-columns:1.8fr 1.2fr 1fr 1fr;background:var(--ink);padding:12px 20px;gap:16px;}
+    .pt-head span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+    .pt-row{display:grid;grid-template-columns:1.8fr 1.2fr 1fr 1fr;padding:14px 20px;gap:16px;border-bottom:1px solid var(--rule);align-items:center;background:var(--white);}
+    .pt-row:last-child{border-bottom:none;}
+    .pt-row:nth-child(odd){background:var(--bg);}
+    .pt-cat{font-size:.85rem;color:var(--body);font-weight:500;}
+    .pt-price{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:var(--ink);}
+    .pt-time{font-size:.78rem;color:var(--muted);}
+    .pt-wage{font-size:.85rem;font-weight:700;}
+    .pt-wage.low{color:#C0392B;}
+
+    /* commodity spectrum */
+    .spectrum{margin:40px 0;padding:32px;background:var(--bg-alt);border:1px solid var(--rule);}
+    .sp-title{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+    .sp-bar{display:flex;height:56px;border-radius:2px;overflow:hidden;margin:0 0 16px;}
+    .sp-z{display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.03em;text-align:center;padding:4px 8px;}
+    .sp-z1{flex:2;background:#444;opacity:.6;}
+    .sp-z2{flex:2;background:#1B3358;opacity:.75;}
+    .sp-z3{flex:1.5;background:var(--gold);opacity:.9;}
+    .sp-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);}
+
+    /* ─── MARKET ─── */
+    #market{background:var(--bg-alt);padding:96px 0;}
+    .hero-n{padding:48px 0 36px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:48px;}
+    .hero-n-lbl{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .hero-n-val{font-family:'Noto Serif JP',serif;font-size:clamp(3.5rem,10vw,8rem);font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.03em;}
+    .hero-n-val span{color:var(--gold);}
+    .hero-n-cap{font-size:.8rem;color:var(--muted);margin-top:10px;}
+
+    /* stat row */
+    .stat-row{display:flex;gap:0;border:1px solid var(--rule);margin:40px 0;}
+    .sr{flex:1;padding:22px;border-right:1px solid var(--rule);}
+    .sr:last-child{border-right:none;}
+    .sr-n{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px;letter-spacing:-.02em;}
+    .sr-d{font-size:.73rem;color:var(--muted);line-height:1.6;}
+
+    /* chart */
+    .chart-box{background:var(--white);padding:32px 32px 20px;margin:32px 0;}
+    .chart-lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+    .c-svg{width:100%;overflow:visible;}
+    .ba{transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.16,1,.3,1);}
+    .ba.on{transform:scaleY(1);}
+    .chart-note{font-size:.68rem;color:var(--muted);margin-top:8px;}
+
+    /* adoption sectors */
+    .sectors{margin:40px 0;}
+    .sec-lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+    .sector-row{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);}
+    .sector-row:first-of-type{border-top:1px solid var(--rule);}
+    .sec-name{font-size:.82rem;color:var(--body);width:120px;flex-shrink:0;}
+    .sec-bar-wrap{flex:1;height:6px;background:var(--bg-alt);border-radius:2px;overflow:hidden;}
+    .sec-bar{height:100%;background:var(--navy);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.16,1,.3,1);}
+    .sec-bar.on{transform:scaleX(1);}
+    .sec-pct{font-size:.8rem;font-weight:700;color:var(--ink);width:36px;text-align:right;flex-shrink:0;}
+
+    /* evidence */
+    .evidence{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:var(--rule);margin-top:32px;}
+    .ev{background:var(--white);padding:24px 26px;}
+    .ev-tag{font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .ev-b{font-size:.88rem;line-height:1.85;color:var(--body);}
+    .ev-b strong{color:var(--ink);}
+
+    /* ─── JAPAN ─── */
+    #japan{background:var(--white);padding:80px 0;}
+    .jp-item{display:grid;grid-template-columns:130px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:start;}
+    .jp-item:first-child{border-top:1px solid var(--rule);}
+    .jp-meta{font-size:.78rem;color:var(--muted);padding-top:3px;line-height:1.6;}
+    .jp-meta strong{color:var(--ink);font-size:.85rem;display:block;margin-bottom:2px;}
+    .jp-b{font-size:.9rem;line-height:1.85;color:var(--body);}
+    .jp-b strong{color:var(--ink);}
+
+    /* ─── WALLS ─── */
+    #walls{background:var(--bg-alt);padding:96px 0;}
+
+    .wall-block{padding:64px 0;border-top:1px solid var(--rule);}
+    .wall-block:last-child{border-bottom:1px solid var(--rule);}
+    .wb-header{display:grid;grid-template-columns:72px 1fr;gap:32px;align-items:start;margin-bottom:40px;}
+    .wb-num{font-family:'Noto Serif JP',serif;font-size:4rem;font-weight:700;color:var(--rule);line-height:1;}
+    .wb-title-wrap{}
+    .wb-title{font-family:'Noto Serif JP',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+    .wb-en{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+    .wb-lead{font-size:.95rem;color:var(--body);line-height:1.85;max-width:580px;}
+    .wb-body{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+    .wb-text p{font-size:.9rem;line-height:1.9;color:var(--body);margin-bottom:16px;}
+    .wb-text p strong{color:var(--ink);}
+    .wb-visual{}
+
+    /* wall1 visual: commodity spectrum */
+    .w1-spectrum{background:var(--white);padding:24px;border:1px solid var(--rule);}
+    .ws-title{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+    .ws-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+    .ws-label{font-size:.75rem;color:var(--muted);width:90px;flex-shrink:0;line-height:1.4;}
+    .ws-bar-outer{flex:1;height:28px;background:var(--bg-alt);position:relative;overflow:hidden;}
+    .ws-bar-inner{height:100%;display:flex;align-items:center;padding:0 10px;}
+    .ws-bar-text{font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap;}
+    .ws-price{font-size:.75rem;font-weight:700;width:80px;text-align:right;flex-shrink:0;}
+    .ws-price.low{color:#C0392B;}
+    .ws-price.mid{color:var(--muted);}
+    .ws-price.high{color:var(--gold);}
+
+    /* wall2 visual: netflix checklist */
+    .netflix-check{background:var(--white);padding:24px;border:1px solid var(--rule);}
+    .nc-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+    .nc-logo{font-size:.7rem;font-weight:700;letter-spacing:.1em;color:#E50914;background:#000;padding:4px 10px;}
+    .nc-title{font-size:.72rem;color:var(--muted);letter-spacing:.06em;}
+    .nc-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bg-alt);align-items:flex-start;}
+    .nc-item:last-child{border-bottom:none;}
+    .nc-icon{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;margin-top:1px;}
+    .nc-icon.req{background:#C0392B;color:#fff;}
+    .nc-text{font-size:.8rem;color:var(--body);line-height:1.65;}
+    .nc-text strong{color:var(--ink);}
+
+    /* wall3 visual: processing comparison */
+    .gpu-compare{background:var(--white);padding:24px;border:1px solid var(--rule);}
+    .gc-title{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+    .gc-row{display:flex;align-items:center;gap:16px;margin-bottom:12px;}
+    .gc-label{font-size:.75rem;color:var(--muted);width:100px;flex-shrink:0;line-height:1.4;}
+    .gc-bar-outer{flex:1;height:32px;background:var(--bg-alt);position:relative;overflow:hidden;}
+    .gc-bar-inner{height:100%;display:flex;align-items:center;padding:0 10px;transition:width 1s cubic-bezier(.16,1,.3,1);}
+    .gc-bar-txt{font-size:.75rem;font-weight:700;color:#fff;white-space:nowrap;}
+    .gc-meta{font-size:.72rem;color:var(--muted);width:80px;text-align:right;flex-shrink:0;}
+    .gc-bottom{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--body);line-height:1.7;}
+    .gc-bottom strong{color:var(--gold);}
+
+    /* wall insight */
+    .w-insight{margin-top:32px;padding:18px 20px;border-left:3px solid var(--gold);background:var(--white);}
+    .w-insight p{font-size:.85rem;line-height:1.8;color:var(--body);}
+    .w-insight p strong{color:var(--ink);}
+
+    /* mid cta */
+    .mid-cta{margin:64px 0 0;padding:36px 40px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:24px;}
+    .mc-h{font-size:.98rem;font-weight:700;color:#fff;margin-bottom:6px;}
+    .mc-p{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7;}
+    .mc-btn{flex-shrink:0;background:var(--gold);color:#fff;padding:12px 24px;font-size:.78rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;}
+
+    /* ─── CASES ─── */
+    #cases{background:var(--white);padding:96px 0;}
+
+    .case-item{padding:64px 0;border-top:1px solid var(--rule);}
+    .case-item:last-child{border-bottom:1px solid var(--rule);}
+
+    .case-eyebrow{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+    .case-name{font-family:'Noto Serif JP',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+    .case-role{font-size:.82rem;color:var(--muted);margin-bottom:36px;}
+
+    /* journey arc */
+    .journey{margin:32px 0;}
+    .j-label{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+    .j-steps{display:flex;align-items:stretch;gap:0;}
+    .j-step{flex:1;padding:14px 12px;background:var(--bg-alt);border-right:1px solid var(--rule);position:relative;}
+    .j-step:last-child{border-right:none;background:var(--navy);}
+    .j-step-n{font-size:.62rem;color:var(--muted);letter-spacing:.1em;margin-bottom:4px;}
+    .j-step:last-child .j-step-n{color:rgba(255,255,255,.3);}
+    .j-step-t{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.4;}
+    .j-step:last-child .j-step-t{color:var(--gold-lt);}
+    .j-arrow{width:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--rule);}
+    .j-arrow::after{content:'';border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:6px solid var(--muted);}
+
+    /* narrative + data 2col */
+    .case-body{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px;align-items:start;}
+    .case-narrative p{font-size:.9rem;line-height:1.9;margin-bottom:14px;color:var(--body);}
+    .case-narrative p strong{color:var(--ink);}
+    .case-narrative blockquote{margin:24px 0;padding:20px 20px;background:var(--bg-alt);border-left:3px solid var(--gold);}
+    .case-narrative blockquote p{font-family:'Noto Serif JP',serif;font-size:.92rem;color:var(--ink);margin-bottom:4px;font-style:italic;line-height:1.7;}
+    .case-narrative blockquote cite{font-size:.72rem;color:var(--muted);font-style:normal;}
+
+    .case-data{}
+    .transform{display:flex;flex-direction:column;gap:2px;margin-bottom:20px;}
+    .tr-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg-alt);}
+    .tr-row.after{background:var(--navy);}
+    .tr-lbl{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+    .tr-row.after .tr-lbl{color:rgba(255,255,255,.3);}
+    .tr-val{font-family:'Noto Serif JP',serif;font-size:1.3rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
+    .tr-row.after .tr-val{color:var(--gold-lt);}
+    .case-insight{padding:14px 16px;border-left:2px solid var(--gold);font-size:.82rem;line-height:1.8;color:var(--body);}
+    .case-insight strong{color:var(--ink);}
+
+    /* ─── SOLUTION ─── */
+    #solution{background:var(--navy);padding:96px 0;}
+    .sol-step{display:grid;grid-template-columns:60px 1fr;gap:24px;padding:30px 0;border-top:1px solid rgba(255,255,255,.07);align-items:start;}
+    .sol-step:last-child{border-bottom:1px solid rgba(255,255,255,.07);}
+    .ss-n{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:700;color:rgba(255,255,255,.1);line-height:1;padding-top:4px;}
+    .ss-t{font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px;}
+    .ss-b{font-size:.87rem;color:rgba(255,255,255,.45);line-height:1.85;}
+
+    /* ─── TEASER ─── */
+    #teaser{background:var(--navy);border-top:1px solid rgba(255,255,255,.07);padding:80px 0 96px;}
+    .tl-item{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:24px 0;border-top:1px solid rgba(255,255,255,.07);align-items:start;}
+    .tl-item:last-child{border-bottom:1px solid rgba(255,255,255,.07);}
+    .tl-n{font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:700;color:rgba(255,255,255,.1);line-height:1;padding-top:3px;}
+    .tl-badge{display:inline-block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);border:1px solid rgba(201,168,76,.25);padding:2px 7px;margin-bottom:7px;}
+    .tl-t{font-size:.93rem;font-weight:700;color:#fff;margin-bottom:5px;line-height:1.5;}
+    .tl-d{font-size:.8rem;color:rgba(255,255,255,.38);line-height:1.8;}
+
+    .bonus-sec{margin-top:52px;padding-top:44px;border-top:1px solid rgba(255,255,255,.07);}
+    .bonus-lbl{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:24px;}
+    .bl-item{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:14px 16px;background:rgba(255,255,255,.03);margin-bottom:8px;align-items:start;}
+    .bl-icon{width:32px;height:32px;background:rgba(168,130,30,.12);display:flex;align-items:center;justify-content:center;margin-top:2px;}
+    .bl-n{font-size:.86rem;font-weight:500;color:rgba(255,255,255,.8);}
+    .bl-s{font-size:.7rem;color:rgba(255,255,255,.3);margin-top:3px;line-height:1.6;}
+
+    /* ─── FAQ ─── */
+    #faq{background:var(--bg-alt);padding:80px 0;}
+    .faq-item{border-bottom:1px solid var(--rule);}
+    .faq-item:first-child{border-top:1px solid var(--rule);}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;gap:16px;font-size:.9rem;font-weight:700;color:var(--ink);user-select:none;}
+    .faq-q:hover{color:var(--gold);}
+    .faq-ch{flex-shrink:0;transition:transform .3s;color:var(--muted);}
+    .faq-item.open .faq-ch{transform:rotate(180deg);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,1,.36,1);}
+    .faq-item.open .faq-a{max-height:300px;}
+    .faq-ab{padding:0 0 20px;font-size:.87rem;line-height:1.9;color:var(--body);}
+
+    /* ─── CTA ─── */
+    #cta{background:var(--navy);padding:120px 0;border-top:1px solid rgba(255,255,255,.07);}
+    .cta-w{max-width:640px;margin:0 auto;padding:0 48px;}
+    .cta-mark{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:24px;}
+    .cta-h{font-family:'Noto Serif JP',serif;font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;color:#fff;line-height:1.4;margin-bottom:18px;}
+    .cta-p{font-size:.9rem;color:rgba(255,255,255,.43);line-height:1.9;margin-bottom:32px;}
+    .cta-list{list-style:none;margin-bottom:40px;}
+    .cta-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.87rem;color:rgba(255,255,255,.62);line-height:1.6;}
+    .cta-list li::before{content:'—';color:var(--gold-lt);flex-shrink:0;}
+    .cta-btn{display:inline-block;background:var(--gold);color:#fff;padding:16px 44px;font-size:.9rem;font-weight:700;letter-spacing:.06em;transition:background .2s;}
+    .cta-btn:hover{background:var(--gold-lt);}
+    .cta-trust{margin-top:14px;display:flex;flex-wrap:wrap;gap:16px;}
+    .ct{font-size:.68rem;color:rgba(255,255,255,.2);display:flex;align-items:center;gap:5px;letter-spacing:.05em;}
+    .ct::before{content:'·';font-size:1.2rem;}
+
+    /* ─── FOOTER ─── */
+    footer{background:#060D18;padding:32px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    footer p{font-size:.68rem;color:rgba(255,255,255,.15);letter-spacing:.07em;}
+
+    /* ─── MISCONCEPTIONS ─── */
+    #misconceptions { background: var(--white); padding: 80px 0; border-top: 1px solid var(--rule); }
+    .mis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--rule);
+      margin: 40px 0;
+    }
+    .mis-card { background: var(--white); padding: 28px 28px 24px; }
+    .mis-card.wide { grid-column: 1 / -1; }
+    .mis-myth {
+      font-size: .63rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #B83232;
+      margin-bottom: 10px;
+    }
+    .mis-q {
+      font-family: 'Noto Serif JP', serif;
+      font-size: .96rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.5;
+      padding-left: 22px;
+      position: relative;
+    }
+    .mis-q::before {
+      content: '✗';
+      color: #B83232;
+      position: absolute;
+      left: 0; top: 1px;
+      font-size: .9rem;
+      font-family: sans-serif;
+    }
+    .mis-div { height: 1px; background: var(--rule); margin: 14px 0; }
+    .mis-reality {
+      font-size: .63rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .mis-a { font-size: .88rem; line-height: 1.88; color: var(--body); }
+    .mis-a strong { color: var(--ink); }
+
+    /* ─── SIMULATOR ─── */
+    #simulator { background: var(--navy); padding: 80px 0; }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 40px;
+    }
+    .sim-label {
+      font-size: .63rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      margin-bottom: 14px;
+    }
+    .sim-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    .sim-btn {
+      padding: 8px 16px;
+      font-size: .78rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,.15);
+      background: transparent;
+      cursor: pointer;
+      color: rgba(255,255,255,.45);
+      transition: all .2s;
+      font-family: 'Noto Sans JP', sans-serif;
+      text-align: left;
+    }
+    .sim-btn:hover { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.8); }
+    .sim-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .sim-result {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 32px;
+    }
+    .sim-result-label {
+      font-size: .63rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.28);
+      margin-bottom: 10px;
+    }
+    .sim-result-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+      line-height: 1;
+      margin-bottom: 6px;
+      letter-spacing: -.02em;
+      transition: opacity .25s;
+    }
+    .sim-result-sub {
+      font-size: .78rem;
+      color: rgba(255,255,255,.32);
+      margin-bottom: 24px;
+      line-height: 1.6;
+      min-height: 40px;
+    }
+    .sim-breakdown { display: flex; flex-direction: column; }
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .sim-row:last-child { border-bottom: none; }
+    .sim-row-label { font-size: .75rem; color: rgba(255,255,255,.32); }
+    .sim-row-val { font-size: .82rem; font-weight: 700; color: rgba(255,255,255,.7); }
+    .sim-note {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      font-size: .68rem;
+      color: rgba(255,255,255,.18);
+      line-height: 1.7;
+    }
+
+    /* ─── CASE VISUAL ─── */
+    .case-meta-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .case-avatar {
+      flex-shrink: 0;
+      width: 80px;
+      text-align: center;
+    }
+    .case-avatar-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+    }
+    .case-avatar-cap {
+      font-size: .62rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      line-height: 1.5;
+    }
+    .case-meta-body {}
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .case-tag {
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: 3px 9px;
+      background: var(--bg-alt);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+    }
+    .case-tag.gold { background: rgba(168,130,30,.1); color: var(--gold); border-color: rgba(168,130,30,.3); }
+
+    /* ─── PROJECT SAMPLE ─── */
+    .proj-sample {
+      background: var(--bg-alt);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--gold);
+      margin: 40px 0;
+      overflow: hidden;
+    }
+    .proj-sample-head {
+      background: var(--navy);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .proj-sample-head span {
+      font-size: .65rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+    }
+    .proj-sample-head strong { color: var(--gold-lt); font-weight: 500; font-size: .75rem; }
+    .proj-sample-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .proj-brief {
+      padding: 22px 24px;
+      border-right: 1px solid var(--rule);
+    }
+    .proj-result { padding: 22px 24px; }
+    .proj-sec-title {
+      font-size: .63rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .proj-line {
+      display: flex;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: .83rem;
+      color: var(--body);
+      line-height: 1.5;
+    }
+    .proj-line:last-child { border-bottom: none; }
+    .proj-lbl {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 56px;
+      padding-top: 2px;
+    }
+    .proj-val { font-size: .83rem; color: var(--body); }
+    .proj-val strong { color: var(--ink); font-weight: 700; }
+    .proj-val.gold { color: var(--gold); font-weight: 700; }
+
+    /* ─── SYSTEM DIAGRAM ─── */
+    #system { background: var(--bg-alt); padding: 80px 0; border-top: 1px solid var(--rule); }
+    .sys-flow {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 40px 0;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .sys-step {
+      flex: 1;
+      padding: 24px 18px 20px;
+      background: var(--white);
+      border-right: 1px solid var(--rule);
+      position: relative;
+    }
+    .sys-step:last-child { border-right: none; }
+    .sys-step::after {
+      content: '→';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      color: var(--rule);
+      z-index: 1;
+      background: var(--white);
+      padding: 2px 0;
+    }
+    .sys-step:last-child::after { display: none; }
+    .sys-step-n {
+      font-size: .62rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .sys-step-icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+    .sys-step-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .sys-step-desc { font-size: .75rem; color: var(--muted); line-height: 1.65; }
+    .sys-step.highlight { background: var(--navy); }
+    .sys-step.highlight::after { background: var(--navy); color: rgba(255,255,255,.2); }
+    .sys-step.highlight .sys-step-n  { color: rgba(255,255,255,.3); }
+    .sys-step.highlight .sys-step-title { color: var(--gold-lt); }
+    .sys-step.highlight .sys-step-desc { color: rgba(255,255,255,.4); }
+
+    .sys-earn-row {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 2px;
+      background: var(--rule);
+      margin-top: 24px;
+    }
+    .sys-earn-box {
+      background: var(--white);
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .sys-earn-box.dark { background: var(--navy); }
+    .sys-earn-label { font-size: .63rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .sys-earn-box.dark .sys-earn-label { color: rgba(255,255,255,.28); }
+    .sys-earn-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+    .sys-earn-box.dark .sys-earn-num { color: var(--gold-lt); }
+    .sys-earn-sub { font-size: .7rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .sys-earn-box.dark .sys-earn-sub { color: rgba(255,255,255,.28); }
+
+    /* ─── TEASER ENHANCED ─── */
+    .tl-item-v2 {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      align-items: start;
+    }
+    .tl-item-v2:last-child { border-bottom: 1px solid rgba(255,255,255,.07); }
+    .tl-icon-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .tl-icon-box {
+      width: 44px;
+      height: 44px;
+      background: rgba(168,130,30,.12);
+      border: 1px solid rgba(168,130,30,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tl-item-v2 .tl-n { font-family: 'Noto Serif JP', serif; font-size: 1.4rem; font-weight: 700; color: rgba(255,255,255,.08); line-height: 1; padding-top: 3px; }
+    .tl-hook {
+      font-family: 'Noto Serif JP', serif;
+      font-size: .98rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .tl-hook em { font-style: normal; color: var(--gold-lt); }
+    .tl-detail { font-size: .82rem; color: rgba(255,255,255,.42); line-height: 1.85; margin-bottom: 8px; }
+    .tl-proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .7rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .tl-proof::before { content: '→'; }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:768px){
+      .w,.wl{padding:0 24px;}
+      .cv-head,.cv-main,.cv-foot{padding-left:28px;padding-right:28px;}
+      .au-grid{grid-template-columns:1fr;}
+      .au-l{border-right:none;border-bottom:1px solid var(--rule);padding-right:0;padding-bottom:28px;margin-bottom:28px;}
+      .au-r{padding-left:0;}
+      .wb-body,.case-body{grid-template-columns:1fr;}
+      .wb-header{grid-template-columns:48px 1fr;}
+      .stat-row,.evidence{flex-direction:column;}
+      .sr{border-right:none;border-bottom:1px solid var(--rule);}
+      .sr:last-child{border-bottom:none;}
+      .evidence{grid-template-columns:1fr;}
+      .mid-cta{flex-direction:column;padding:28px 24px;}
+      .j-steps{flex-wrap:wrap;}
+      .j-arrow{display:none;}
+      .cta-w{padding:0 24px;}
+      footer{padding:24px;flex-direction:column;}
+      #scta{bottom:16px;right:16px;}
+      #cover::before{display:none;}
+      .pt-head,.pt-row{grid-template-columns:1.5fr 1.2fr 1fr;}
+      .pt-head span:last-child,.pt-time{display:none;}
+    }
+
+    /* ─── IMPACT HOOK ─── */
+    #impact{background:#0D1117;padding:0;}
+    .impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1e2029;}
+    .impact-item{background:#0D1117;padding:44px 40px;position:relative;overflow:hidden;transition:background .3s;}
+    .impact-item:hover{background:#111520;}
+    .impact-item::before{content:attr(data-num);position:absolute;bottom:-18px;right:12px;font-size:7rem;font-weight:700;color:rgba(255,255,255,.025);line-height:1;font-family:'Noto Serif JP',serif;}
+    .impact-num{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:18px;}
+    .impact-q{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:600;color:rgba(255,255,255,.9);line-height:1.75;}
+    .impact-q em{font-style:normal;color:var(--gold-lt);}
+    .impact-hint{margin-top:14px;font-size:.78rem;line-height:1.7;color:rgba(255,255,255,.35);}
+
+    /* ─── FUTURE PACING ─── */
+    .future-pacing{background:var(--navy);padding:40px 44px;margin:56px 0 40px;position:relative;overflow:hidden;}
+    .future-pacing::after{content:'IMAGINE';position:absolute;top:50%;right:-10px;transform:translateY(-50%);font-size:4.5rem;font-weight:700;color:rgba(255,255,255,.03);letter-spacing:.1em;pointer-events:none;}
+    .fp-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:20px;}
+    .fp-scene{display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:start;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+    .fp-scene:last-child{border-bottom:none;}
+    .fp-icon{width:36px;height:36px;background:rgba(168,130,30,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+    .fp-icon svg{opacity:.7;}
+    .fp-text{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.9;}
+    .fp-text strong{color:rgba(255,255,255,.85);font-weight:500;}
+
+    /* ─── WARNING BOX ─── */
+    .warning-box{background:rgba(192,57,43,.04);border:1px solid rgba(192,57,43,.18);border-left:3px solid #C0392B;padding:28px 32px;margin:40px 0;}
+    .wb-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#E07060;margin-bottom:14px;}
+    .wb-title{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:12px;}
+    .wb-body{font-size:.88rem;line-height:1.9;color:var(--body);}
+    .wb-body strong{color:#C0392B;}
+
+    /* ─── OUTCOMES ─── */
+    #outcomes{background:var(--bg-alt);padding:80px 0;}
+    #system{background:var(--white);padding:80px 0;border-top:1px solid var(--rule);}
+    .outcomes-intro{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:40px;}
+    .outcomes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--rule);margin-top:48px;}
+    .outcome-month{background:var(--white);padding:36px 28px;}
+    .om-label{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+    .om-title{font-family:'Noto Serif JP',serif;font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:16px;line-height:1.4;}
+    .om-body{font-size:.84rem;line-height:1.9;color:var(--body);}
+    .om-body li{list-style:none;padding:6px 0;border-bottom:1px solid var(--rule);}
+    .om-body li:last-child{border-bottom:none;}
+    .om-body li::before{content:'→ ';color:var(--gold);font-weight:700;}
+    .outcomes-foot{margin-top:40px;padding-top:32px;border-top:1px solid var(--rule);text-align:center;}
+    .outcomes-foot p{font-family:'Noto Serif JP',serif;font-size:1.1rem;color:var(--ink);line-height:1.7;}
+    .outcomes-foot em{font-style:normal;color:var(--gold);}
+
+    @media(max-width:700px){
+      .impact-grid{grid-template-columns:1fr;}
+      .outcomes-grid{grid-template-columns:1fr;}
+      .future-pacing{padding:28px 24px;}
+    }
+  </style>
+</head>
+<body>
+<div id="bar"></div>
+<a id="scta" href="#">無料ウェビナーに参加する →</a>
+
+<!-- ══ COVER ══ -->
+<section id="cover">
+  <div class="cv-head"><span>REDX Tokyo &nbsp;·&nbsp; やちだ 著</span><span>2024年版</span></div>
+  <div class="cv-main">
+    <div class="cv-kick">元映画監督が教える — 生成動画AIを仕事にする本当の方法</div>
+    <h1 class="cv-title">AIを学んでも<br><em>1円も稼げない</em><br>理由</h1>
+    <p class="cv-sub">スキルを磨いても収益につながらない。その構造的な理由と、突破するための戦略をNetflix・AmazonPrime納品実績を持つ著者が初公開します。</p>
+  </div>
+  <div class="cv-foot">
+    <div class="cv-author"><strong>やちだ</strong><br>元映画監督 / REDX Tokyo 代表<br>Netflix・AmazonPrime・ナショナルクライアント 実績</div>
+    <div class="cv-badge">未経験からの指導実績<br><strong>単価100万円超え</strong></div>
+  </div>
+</section>
+
+<!-- ══ IMPACT HOOK ══ -->
+<section id="impact">
+  <div class="impact-grid">
+    <div class="impact-item fi" data-num="1">
+      <div class="impact-num">Question 01</div>
+      <p class="impact-q">同じAI動画でも、単価が<em>500円と50万円</em>に分かれる。その差はスキルではなく、何が決めているのか？</p>
+      <p class="impact-hint">この問いの答えが分かった瞬間、あなたのAIビジネスは根本から変わります。</p>
+    </div>
+    <div class="impact-item fi d1" data-num="2">
+      <div class="impact-num">Question 02</div>
+      <p class="impact-q"><em>経験ゼロ・古いPC</em>しか持っていなかった人が、なぜ企業から直接案件を受注できたのか？</p>
+      <p class="impact-hint">ツールの性能でも、ポートフォリオの質でも、人脈でもない。本書が明かす「第3の要因」。</p>
+    </div>
+    <div class="impact-item fi d2" data-num="3">
+      <div class="impact-num">Question 03</div>
+      <p class="impact-q">Netflixが日本のAI人材に<em>年収1億円</em>を提示する。その採用基準の「本当の中身」とは？</p>
+      <p class="impact-hint">技術力だけでは絶対に通らない。業界インサイダーだからこそ知っている選考の構造を公開。</p>
+    </div>
+    <div class="impact-item fi d3" data-num="4">
+      <div class="impact-num">Question 04</div>
+      <p class="impact-q">正しい市場に入れば、<em>3ヶ月で収入構造が変わる</em>。今のあなたに足りないのは学習量ではなく何か？</p>
+      <p class="impact-hint">スクール卒業後に月収が上がらない人と、10倍になった人の、たった一つの行動の違い。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROMISE ══ -->
+<section id="promise" style="background:var(--white);padding:80px 0 72px;">
+  <div class="w">
+    <p class="fi" style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:32px;">読後に得られること</p>
+    <h2 class="sec-h2 fi d1">本書を読むと、<br>3つのことが明確になります</h2>
+    <div style="margin-top:40px;">
+      <div class="pi fi"><span class="pi-n">01</span><p class="pi-b"><strong>なぜ学んでも稼げないのか</strong>——技術力の問題ではなく、参入市場の選択ミスという構造的な理由。多くの人が見落としているこの本質が、最初の10分で明らかになります。</p></div>
+      <div class="pi fi d1"><span class="pi-n">02</span><p class="pi-b"><strong>企業案件を阻む3つの壁</strong>——希少性・権利・環境。それぞれの壁の実態と、越えるための具体的なアプローチ。Netflix・BCGのリアルデータとともに解説します。</p></div>
+      <div class="pi fi d2"><span class="pi-n">03</span><p class="pi-b"><strong>単価10倍以上を実現した仕組み</strong>——未経験者ふたりがどのように変わったか。再現可能なケーススタディとして公開します。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUTHOR ══ -->
+<section id="author">
+  <div class="w">
+    <div class="au-grid">
+      <div class="au-l fi">
+        <div class="au-lbl">著者</div>
+        <div class="au-name">やちだ</div>
+        <div class="au-role">元映画監督<br>REDX Tokyo 代表<br>生成AI・AI動画事業 統括</div>
+        <div class="au-cl-lbl">主な取引先 · 関連</div>
+        <div class="au-cl-item">Netflix</div>
+        <div class="au-cl-item">AmazonPrime Video</div>
+        <div class="au-cl-item">イオンシネマ</div>
+        <div class="au-cl-item">MAPPA</div>
+        <div class="au-cl-item">Production I.G</div>
+        <div class="au-cl-item">サイエンスSARU</div>
+      </div>
+      <div class="au-r fi d1">
+        <p>映画・CM制作の現場で10年以上のキャリアを積んだ後、生成AI事業へとフィールドを移しました。現在はREDX Tokyoを拠点に、NetflixやAmazonPrimeVideoといったプラットフォームから直接AI動画制作を受注しています。</p>
+        <p>業界のインサイドにいるからこそ見える「稼げない人の共通パターン」と「稼げる人が持っている構造的優位」——その両方を知る立場から、本書を書きました。これはキャリア論でも精神論でもありません。市場の構造を正しく理解すれば、誰にでも突破できる道があります。</p>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--rule);">
+          <div class="au-cred">Netflix・AmazonPrime・イオンシネマへのAI動画制作委託受注。ナショナルクライアント（大手企業）への映像制作実績多数。</div>
+          <div class="au-cred">ComfyUI、Runway、Kling等の生成AI・AI動画ツールを用いた事業を複数統括。プロダクション体制の構築を手がける。</div>
+          <div class="au-cred">指導実績：未経験から複数名が単価10倍以上を達成。Kさんは月収ベースで転換後10倍超、Mさんは古いノートPCのみで企業案件受注。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN ══ -->
+<section id="pain">
+  <div class="w">
+    <div class="chap fi">Chapter 01</div>
+    <h2 class="sec-h2 fi d1">ちゃんと学んだはずなのに、<br>何も変わらない</h2>
+    <p class="lede fi d2">この問いに、正直に向き合うところから始めましょう。</p>
+
+    <div class="scenario fi">
+      <div class="sc-label">よくある話 — AIスクール卒業後6ヶ月のリアル</div>
+      <div class="sc-title">「スクールで学んだ通りにやっているのに、なぜ稼げないのか」</div>
+      <div class="sc-body">
+        <p>AIスクールを卒業し、RunwayもKlingも使いこなせるようになった。ポートフォリオを作り、SNSに投稿し、クラウドソーシングに登録した。最初の案件は<strong>YouTubeショート1本500円</strong>。「実績を積めばいける」と思って受けた。</p>
+        <p>3ヶ月後、こなした本数は120本。疲弊した体と<strong>月収6万円</strong>だけが残った。さらに3ヶ月後、スクールの同期がAIグラビア画像を1枚50円で受注しているのを見て、自分も試した。手が空いた時間に量産しても、月に<strong>1万円</strong>にもならない。</p>
+        <p>「もっと学べば変わるはず」と思い、別のAIツールを覚え始める——これが、多くの人が繰り返す「学習の罠」です。</p>
+      </div>
+    </div>
+
+    <div class="future-pacing fi">
+      <div class="fp-label">想像してみてください — 3ヶ月後のあなた</div>
+      <div class="fp-scene">
+        <div class="fp-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#C9A84C" stroke-width="1.4"/><path d="M9 5v4l2.5 2.5" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <p class="fp-text">月曜の朝、企業の担当者からメールが届く。「先週の提案、ぜひ進めたいと思います。予算は<strong>月60万円</strong>で。詳細の打ち合わせをセットしてもよいですか？」</p>
+      </div>
+      <div class="fp-scene">
+        <div class="fp-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3" width="14" height="12" rx="1.5" stroke="#C9A84C" stroke-width="1.4"/><path d="M6 8h6M6 11h4" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <p class="fp-text">あなたはクラウドソーシングのダッシュボードを開いていない。<strong>必要がないからだ。</strong>案件は企業から直接来る。単価交渉の主導権は、常にあなたにある。</p>
+      </div>
+      <div class="fp-scene">
+        <div class="fp-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 14l4-4 3 3 5-7" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p class="fp-text">使っているツールは今と同じ。PCも変えていない。変わったのは<strong>「どの市場で戦うか」</strong>という、たった一つの判断だけだった。</p>
+      </div>
+    </div>
+
+    <div class="warning-box fi">
+      <div class="wb-label">このまま続けると</div>
+      <div class="wb-title">市場の加速が、格差をさらに広げる</div>
+      <p class="wb-body">2024年から2027年にかけて、AI動画の企業導入率は3倍以上に拡大する見通しです（BCG・Gartner調査）。これはチャンスのように聞こえますが、実態は逆です。<strong>正しい市場に入った人だけが恩恵を受け、クラウドソーシング市場は供給過多で単価がさらに下落します。</strong>「まだ様子を見る」という判断が、6ヶ月後に最も高コストな選択になる可能性があります。</p>
+    </div>
+
+    <p class="fi" style="font-size:.92rem;max-width:640px;margin-bottom:32px;">これは能力の問題ではありません。<strong style="color:var(--ink);">「参入した市場が間違っていた」</strong>というシンプルな構造の問題です。クラウドソーシングの価格帯を見れば、その現実は明確です。</p>
+
+    <div class="price-table fi">
+      <div class="pt-head">
+        <span>カテゴリ</span><span>クラウドソーシング相場</span><span>作業時間</span><span>時給換算</span>
+      </div>
+      <div class="pt-row">
+        <span class="pt-cat">YouTubeショート編集</span>
+        <span class="pt-price">¥500 /本</span>
+        <span class="pt-time">1〜2時間</span>
+        <span class="pt-wage low">¥250〜500</span>
+      </div>
+      <div class="pt-row">
+        <span class="pt-cat">AI記事執筆</span>
+        <span class="pt-price">¥1,000 /本</span>
+        <span class="pt-time">2〜3時間</span>
+        <span class="pt-wage low">¥333〜500</span>
+      </div>
+      <div class="pt-row">
+        <span class="pt-cat">AI画像生成</span>
+        <span class="pt-price">¥50〜100 /枚</span>
+        <span class="pt-time">15〜30分</span>
+        <span class="pt-wage low">¥100〜400</span>
+      </div>
+      <div class="pt-row">
+        <span class="pt-cat">AI動画生成（短尺）</span>
+        <span class="pt-price">¥500〜2,000 /本</span>
+        <span class="pt-time">1〜3時間</span>
+        <span class="pt-wage low">¥167〜2,000</span>
+      </div>
+      <div class="pt-row">
+        <span class="pt-cat" style="color:var(--gold);font-weight:700;">企業向けAI動画（プロ）</span>
+        <span class="pt-price" style="color:var(--gold);">¥50万〜100万+</span>
+        <span class="pt-time" style="color:var(--gold);">プロジェクト</span>
+        <span class="pt-wage" style="color:var(--gold);">設定次第</span>
+      </div>
+    </div>
+
+    <div class="spectrum fi">
+      <div class="sp-title">スキルのコモディティ化スペクトラム</div>
+      <div class="sp-bar">
+        <div class="sp-z sp-z1">誰でも<br>できる</div>
+        <div class="sp-z sp-z2">業界知識<br>+AI</div>
+        <div class="sp-z sp-z3">プロ体制<br>+AI</div>
+      </div>
+      <div style="display:flex;gap:0;margin-bottom:8px;">
+        <div style="flex:2;padding:8px 10px;background:var(--bg-alt);border-right:1px solid var(--rule);">
+          <div style="font-size:.72rem;color:var(--muted);margin-bottom:4px;">ツール操作スキル</div>
+          <div style="font-size:.78rem;color:#C0392B;font-weight:700;">→ 価格競争・消耗</div>
+        </div>
+        <div style="flex:2;padding:8px 10px;background:var(--bg-alt);border-right:1px solid var(--rule);">
+          <div style="font-size:.72rem;color:var(--muted);margin-bottom:4px;">専門知識×AI</div>
+          <div style="font-size:.78rem;color:var(--muted);font-weight:700;">→ 差別化が生まれる</div>
+        </div>
+        <div style="flex:1.5;padding:8px 10px;background:rgba(168,130,30,.08);">
+          <div style="font-size:.72rem;color:var(--muted);margin-bottom:4px;">プロ制作体制</div>
+          <div style="font-size:.78rem;color:var(--gold);font-weight:700;">→ 企業案件圏</div>
+        </div>
+      </div>
+      <div class="sp-labels"><span>参入者が多い / 価格が低い</span><span>参入者が少ない / 価格が高い</span></div>
+    </div>
+
+    <div class="pq fi">
+      <p>問題は技術力ではない。<br><em>「どの市場で、何者として戦うか」</em><br>という戦略の欠如だ。</p>
+    </div>
+
+    <p class="fi" style="font-size:.92rem;max-width:640px;">企業クライアントが求めているのは「最新AIツールを使える人」ではなく、「ビジネスの課題を映像で解決できる人」です。この違いを理解した瞬間から、戦い方が根本的に変わります。</p>
+  </div>
+</section>
+
+<!-- ══ MARKET ══ -->
+<section id="market">
+  <div class="w">
+    <div class="chap fi">Chapter 02 — 市場規模</div>
+    <h2 class="sec-h2 fi d1">市場は今、歴史的な成長期にある</h2>
+    <p class="lede fi d2">感覚ではなく、数字で見てください。機会の大きさと、今動くべき理由が明確になります。</p>
+
+    <div class="hero-n fi">
+      <div class="hero-n-lbl">2034年 — 世界AI動画生成市場予測規模</div>
+      <div class="hero-n-val"><span data-count="5600">0</span>億円</div>
+      <div class="hero-n-cap">2024年（¥1,200億）から約 <strong>5倍</strong> 成長 &nbsp;·&nbsp; 約35億8,229万ドル相当</div>
+    </div>
+
+    <div class="stat-row fi">
+      <div class="sr"><div class="sr-n"><span data-count="71">0</span>%</div><div class="sr-d">マーケティング担当者のうち今後3年以内に生成AIへ約15億円以上を投資予定（BCG調査）</div></div>
+      <div class="sr"><div class="sr-n">23%</div><div class="sr-d">スーパーボウル第60回（2026年）の広告枠のうち生成AIまたはAI関連テーマが占める割合</div></div>
+      <div class="sr"><div class="sr-n">¥1億</div><div class="sr-d">Netflixがフルリモート・国内AI人材を募集した際の年収水準。技術力だけでは通らない採用基準。</div></div>
+    </div>
+
+    <div class="chart-box fi">
+      <div class="chart-lbl">世界 AI動画生成市場規模の推移・予測（億円）</div>
+      <svg class="c-svg" viewBox="0 0 720 270">
+        <line x1="70" y1="42"  x2="680" y2="42"  stroke="#EAE6DC" stroke-width="1"/>
+        <line x1="70" y1="80"  x2="680" y2="80"  stroke="#EAE6DC" stroke-width="1"/>
+        <line x1="70" y1="117" x2="680" y2="117" stroke="#EAE6DC" stroke-width="1"/>
+        <line x1="70" y1="155" x2="680" y2="155" stroke="#EAE6DC" stroke-width="1"/>
+        <line x1="70" y1="192" x2="680" y2="192" stroke="#EAE6DC" stroke-width="1"/>
+        <line x1="70" y1="225" x2="680" y2="225" stroke="#D8D2C8" stroke-width="1.5"/>
+        <text x="62" y="46"  text-anchor="end" font-size="11" fill="#AAA098">500</text>
+        <text x="62" y="84"  text-anchor="end" font-size="11" fill="#AAA098">400</text>
+        <text x="62" y="121" text-anchor="end" font-size="11" fill="#AAA098">300</text>
+        <text x="62" y="159" text-anchor="end" font-size="11" fill="#AAA098">200</text>
+        <text x="62" y="196" text-anchor="end" font-size="11" fill="#AAA098">100</text>
+        <rect class="ba" x="100" y="182" width="68" height="43" fill="#1B3358" opacity="0.45"/>
+        <text x="134" y="174" text-anchor="middle" font-size="11" fill="#3D3830" font-weight="bold">1,200億</text>
+        <text x="134" y="244" text-anchor="middle" font-size="11" fill="#AAA098">2024</text>
+        <rect class="ba" x="272" y="144" width="68" height="81" fill="#1B3358" opacity="0.58" style="transition-delay:.15s"/>
+        <text x="306" y="136" text-anchor="middle" font-size="11" fill="#3D3830" font-weight="bold">2,200億</text>
+        <text x="306" y="244" text-anchor="middle" font-size="11" fill="#AAA098">2027</text>
+        <rect class="ba" x="444" y="88"  width="68" height="137" fill="#1B3358" opacity="0.72" style="transition-delay:.3s"/>
+        <text x="478" y="80"  text-anchor="middle" font-size="11" fill="#3D3830" font-weight="bold">3,700億</text>
+        <text x="478" y="244" text-anchor="middle" font-size="11" fill="#AAA098">2030</text>
+        <rect class="ba" x="614" y="20"  width="68" height="205" fill="#A8821E" opacity="0.82" style="transition-delay:.45s"/>
+        <text x="648" y="12"  text-anchor="middle" font-size="11" fill="#A8821E" font-weight="bold">5,600億</text>
+        <text x="648" y="244" text-anchor="middle" font-size="11" fill="#A8821E">2034</text>
+        <polyline points="134,182 306,144 478,88 648,20" fill="none" stroke="#A8821E" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.4"/>
+      </svg>
+      <p class="chart-note">出典: 市場調査データをもとに著者作成。2027年・2030年は補間推計値。</p>
+    </div>
+
+    <div class="sectors fi">
+      <div class="sec-lbl">業界別 生成AI映像採用率（著者調査・推計）</div>
+      <div class="sector-row"><span class="sec-name">広告・マーケティング</span><div class="sec-bar-wrap"><div class="sec-bar" style="width:78%"></div></div><span class="sec-pct">78%</span></div>
+      <div class="sector-row"><span class="sec-name">エンターテインメント</span><div class="sec-bar-wrap"><div class="sec-bar" style="width:65%"></div></div><span class="sec-pct">65%</span></div>
+      <div class="sector-row"><span class="sec-name">教育・eラーニング</span><div class="sec-bar-wrap"><div class="sec-bar" style="width:52%"></div></div><span class="sec-pct">52%</span></div>
+      <div class="sector-row"><span class="sec-name">EC・小売</span><div class="sec-bar-wrap"><div class="sec-bar" style="width:44%"></div></div><span class="sec-pct">44%</span></div>
+      <div class="sector-row"><span class="sec-name">医療・ヘルスケア</span><div class="sec-bar-wrap"><div class="sec-bar" style="width:31%"></div></div><span class="sec-pct">31%</span></div>
+    </div>
+
+    <div class="evidence fi">
+      <div class="ev"><div class="ev-tag">Coca-Cola</div><p class="ev-b">1995年CMを生成AIでリメイク。<strong>制作期間を約1年→約2か月に短縮。</strong>大企業にとってAIはコスト・スピード両面の必須戦略ツールへ。</p></div>
+      <div class="ev"><div class="ev-tag">スーパーボウル 2026年</div><p class="ev-b">広告枠の<strong>約23%が生成AIテーマ。</strong>世界最高単価・最高視聴率の枠で「主流の手法」に転換した。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ JAPAN ══ -->
+<section id="japan">
+  <div class="w">
+    <div class="chap fi">Chapter 02 — 日本市場</div>
+    <h2 class="sec-h2 fi d1">「日本はまだ早い」は、<br>すでに過去の話だ</h2>
+    <p class="lede fi d2">大手企業の採用事例が相次いでいます。これは実験フェーズではなく、本格導入です。</p>
+    <div class="fi">
+      <div class="jp-item"><div class="jp-meta"><strong>伊藤園</strong>2023年10月</div><p class="jp-b"><strong>日本初のAIタレント起用テレビCM</strong>を放映。AI人物生成が商業広告として成立することを証明した、国内の転換点となった事例。消費者に違和感を与えることなく放映が完了した点で業界に衝撃を与えた。</p></div>
+      <div class="jp-item"><div class="jp-meta"><strong>PARCO / au</strong>三太郎シリーズ</div><p class="jp-b">年始CMでAI映像技術を本格採用。大手ブランドにおける生成AI活用が「実験」から「実戦」へと完全に移行。制作費の大幅削減と制作速度の向上を同時に実現した。</p></div>
+      <div class="jp-item"><div class="jp-meta"><strong>Netflix Japan</strong>制作パートナー</div><p class="jp-b">MAPPA、サイエンスSARU、アニマ&カンパニー、ボンズ、Production I.G、スタジオミールと制作パートナーシップを拡大。<strong>AI統合ワークフローが本格稼働中。</strong>著者はこのパートナーシップ網の一端に関わっている。</p></div>
+      <div class="jp-item"><div class="jp-meta"><strong>Netflix</strong>AI人材募集</div><p class="jp-b"><strong>年収1億円・フルリモート</strong>でAI人材を募集。採用条件は「エンタープライズ水準の実績」が明記。ツールを使えるだけでは採用されない——この事実が、求められる水準を端的に示している。</p></div>
+      <div class="jp-item"><div class="jp-meta"><strong>Netflix</strong>実作品活用</div><p class="jp-b">『The Eternaut』建物崩壊シーン、『Happy Gilmore 2』人物の若返り処理にAIを使用。世界最大のストリーミングサービスが<strong>コンテンツのAI実運用</strong>を公式に認めた。</p></div>
+    </div>
+    <div class="callout fi"><p>市場が拡大するほど、<strong>「誰でも参入できる低単価市場」</strong>と<strong>「企業が信頼して発注できる高単価市場」</strong>の二極化が加速します。どちらに立つかを、今決める必要があります。</p></div>
+  </div>
+</section>
+
+<!-- ══ MISCONCEPTIONS ══ -->
+<section id="misconceptions">
+  <div class="w">
+    <div class="chap fi">はじめに確認したいこと</div>
+    <h2 class="sec-h2 fi d1">「自分には無理」の<br>正体を、解剖する</h2>
+    <p class="lede fi d2">行動を止めているのは能力でも環境でもなく、「思い込み」です。よくある5つと、その実態を照らし合わせてみてください。</p>
+
+    <div class="mis-grid fi">
+      <div class="mis-card">
+        <div class="mis-myth">思い込み 01</div>
+        <div class="mis-q">高性能なPCがないとAI動画は作れない</div>
+        <div class="mis-div"></div>
+        <div class="mis-reality">現実</div>
+        <p class="mis-a">処理を行うのは手元のPCではなくクラウドサーバーです。スマートフォンや数年前のノートPCから指示を送り、サーバー側で動画が生成される——これは今日から使える仕組みです。本書で紹介したMさんは、<strong>古いノートPC1台で企業SNS広告を受注</strong>しています。</p>
+      </div>
+      <div class="mis-card">
+        <div class="mis-myth">思い込み 02</div>
+        <div class="mis-q">映像の知識やセンスがないと受注できない</div>
+        <div class="mis-div"></div>
+        <div class="mis-reality">現実</div>
+        <p class="mis-a">企業の発注担当者が制作会社を選ぶとき、最初に確認するのは映像センスではありません。「<strong>ビジネスの課題を映像で解決できるか</strong>」という一点です。業界理解とビジネス提案力が、映像スキルよりも先に問われます。</p>
+      </div>
+      <div class="mis-card">
+        <div class="mis-myth">思い込み 03</div>
+        <div class="mis-q">実績・ポートフォリオがないと相手にされない</div>
+        <div class="mis-div"></div>
+        <div class="mis-reality">現実</div>
+        <p class="mis-a">「実績を作ってから動く」は逆順です。企業が安心して発注できる条件を整えることが先決。<strong>権利処理の透明性・納品体制・対応スピード</strong>——この3点が揃えば、実績より先に「信頼」が機能します。</p>
+      </div>
+      <div class="mis-card">
+        <div class="mis-myth">思い込み 04</div>
+        <div class="mis-q">副業・育児中・地方在住では限界がある</div>
+        <div class="mis-div"></div>
+        <div class="mis-reality">現実</div>
+        <p class="mis-a">月収を決めるのは、時間の量でも居住地でもなく<strong>「どの市場に入るか」</strong>です。クラウドソーシングで月収20万円の人が、企業案件に切り替えた瞬間に同じ稼働量で月収が10倍になる——これはスキルの変化ではなく、<strong>市場選択だけの変化</strong>で起きます。</p>
+      </div>
+      <div class="mis-card wide">
+        <div class="mis-myth">思い込み 05</div>
+        <div class="mis-q">AIは陳腐化が速い。今から始めても競争が激しすぎる</div>
+        <div class="mis-div"></div>
+        <div class="mis-reality">現実</div>
+        <p class="mis-a" style="max-width:560px;">陳腐化するのは<strong>ツールの操作スキル</strong>だけです。市場を読む力・企業との信頼構築・ビジネス提案力——これらはAIツールが進化しても消えません。そして企業案件市場はいまだに未開拓のままです。「AIを使える人」は増えても、<strong>「企業が発注できる体制を持つ人」</strong>は今もほとんどいません。</p>
+      </div>
+    </div>
+
+    <div class="callout fi"><p>心当たりがありましたか？それは能力の問題ではなく、<strong>「正しい情報に触れていなかった」</strong>だけです。次の章からは、この思い込みを生んでいる構造の正体を解説します。</p></div>
+  </div>
+</section>
+
+<!-- ══ WALLS ══ -->
+<section id="walls">
+  <div class="w">
+    <div class="chap fi">Chapter 03</div>
+    <h2 class="sec-h2 fi d1">企業案件への道を阻む、<br>3つの壁</h2>
+    <p class="lede fi d2">技術力は必要条件ですが、十分条件ではありません。この構造を理解しない限り、どれだけ磨いても企業案件は来ません。</p>
+
+    <!-- WALL 1 -->
+    <div class="wall-block fi">
+      <div class="wb-header">
+        <div class="wb-num">01</div>
+        <div class="wb-title-wrap">
+          <div class="wb-title">希少性の壁</div>
+          <div class="wb-en">Rarity Wall</div>
+          <p class="wb-lead">「AI動画を作れる人」は何万人もいる。しかし「ビジネスに使える動画を作れる人」は少ない。この差が、単価の差になる。</p>
+        </div>
+      </div>
+      <div class="wb-body">
+        <div class="wb-text">
+          <p>ツールの民主化は参入障壁を下げ、必然的に価格競争を生みます。RunwayもKlingもSoraも、1年後には「誰でも使えるツール」になっています。<strong>「使える」というスキル自体の価値は、ツールが普及するほど下がり続ける。</strong></p>
+          <p>企業の調達担当者が発注先を探すとき、最初に確認するのはツールスキルではありません。「この人に頼んで、ビジネスとして成立する成果物が来るか」という一点です。そのためには、業界知識・演出センス・プロジェクトマネジメント・ビジネス提案力が、AI技術と掛け合わさっている必要があります。</p>
+          <p>クラウドソーシングの市場は「誰でもできること」の価格を表示しています。<strong>企業案件の市場は「この人にしかできないこと」に対して支払います。</strong>同じ「AI動画」という言葉が、まったく異なる価値軸で評価されているのです。</p>
+          <div class="w-insight"><p><strong>突破の鍵：</strong> AI技術×自分固有の強み（業界知識・専門性・コミュニケーション力）という「希少な組み合わせ」を意識的に作ること。「AI×医療コンテンツの専門家」「AI×広告クリエイター」というポジションが価格競争からの出口になります。</p></div>
+        </div>
+        <div class="wb-visual">
+          <div class="w1-spectrum">
+            <div class="ws-title">市場ポジション別 実勢単価</div>
+            <div class="ws-row">
+              <span class="ws-label">ツール操作<br>（コモディティ）</span>
+              <div class="ws-bar-outer"><div class="ws-bar-inner" style="width:15%;background:#888;"><span class="ws-bar-text">低</span></div></div>
+              <span class="ws-price low">¥500〜<br>2,000/本</span>
+            </div>
+            <div class="ws-row">
+              <span class="ws-label">業界知識<br>+AI技術</span>
+              <div class="ws-bar-outer"><div class="ws-bar-inner" style="width:45%;background:var(--navy);"><span class="ws-bar-text">中</span></div></div>
+              <span class="ws-price mid">¥3万〜<br>10万/本</span>
+            </div>
+            <div class="ws-row">
+              <span class="ws-label">プロ体制<br>+希少性</span>
+              <div class="ws-bar-outer"><div class="ws-bar-inner" style="width:100%;background:var(--gold);"><span class="ws-bar-text">希少価値あり</span></div></div>
+              <span class="ws-price high">¥50万〜<br>100万+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WALL 2 -->
+    <div class="wall-block fi">
+      <div class="wb-header">
+        <div class="wb-num">02</div>
+        <div class="wb-title-wrap">
+          <div class="wb-title">権利の壁</div>
+          <div class="wb-en">Rights Wall</div>
+          <p class="wb-lead">企業は法的リスクに対して個人より何倍も敏感だ。どれほど優秀なポートフォリオも、権利処理が不明瞭なら「検討対象外」になる。</p>
+        </div>
+      </div>
+      <div class="wb-body">
+        <div class="wb-text">
+          <p>個人クリエイターが見落としがちなのが、<strong>企業の「法務チェック」という壁</strong>です。大手企業への納品物は必ず法務部門の確認を経ます。著作権・肖像権・学習データの二次利用——これらへの無頓着が、品質以前に「採用不可」の判断を下させます。</p>
+          <p>実際に、企業との契約が破談になったケースのほとんどは「権利の問題が解決できなかった」ためです。どれだけ映像が美しくても、権利処理の証明ができなければ、大企業は発注できません。</p>
+          <p>Netflixが制作パートナーに提示するAI利用のガイドラインは、業界全体が向かう方向を示しています。このガイドラインをクリアできる制作体制を持っていることが、エンタープライズ案件の最低条件です。</p>
+          <div class="w-insight"><p><strong>突破の鍵：</strong> 権利処理済みの素材ライブラリと、企業の法務が安心できる契約体制を整えた環境にアクセスすること。個人で整備するには時間とコストがかかりすぎますが、既存のプロ環境を活用することで解決できます。</p></div>
+        </div>
+        <div class="wb-visual">
+          <div class="netflix-check">
+            <div class="nc-header">
+              <span class="nc-logo">NETFLIX</span>
+              <span class="nc-title">AI利用ガイドライン（要旨）</span>
+            </div>
+            <div class="nc-item"><div class="nc-icon req">!</div><div class="nc-text"><strong>著作権侵害・特定作品模倣の回避</strong><br>既存作品に類似した生成物の使用禁止</div></div>
+            <div class="nc-item"><div class="nc-icon req">!</div><div class="nc-text"><strong>入出力の学習用途利用禁止</strong><br>制作物をAIの学習データに使用しないこと</div></div>
+            <div class="nc-item"><div class="nc-icon req">!</div><div class="nc-text"><strong>エンタープライズ環境の使用推奨</strong><br>個人アカウントではなく企業契約ツールを使用</div></div>
+            <div class="nc-item"><div class="nc-icon req">!</div><div class="nc-text"><strong>最終成果物へのAI生成物非使用</strong><br>AI素材は一時利用のみ、最終納品物には不可</div></div>
+            <div class="nc-item"><div class="nc-icon req">!</div><div class="nc-text"><strong>出演者・組合関係者の無断置き換え禁止</strong><br>人物のAI生成による代替は事前合意が必要</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WALL 3 -->
+    <div class="wall-block fi">
+      <div class="wb-header">
+        <div class="wb-num">03</div>
+        <div class="wb-title-wrap">
+          <div class="wb-title">環境の壁</div>
+          <div class="wb-en">Environment Wall</div>
+          <p class="wb-lead">同じ動画1本。家庭用PCで50分、業務用GPUで10分。この差は速度だけでなく、受注できる仕事の量・質・利益率すべてに影響する。</p>
+        </div>
+      </div>
+      <div class="wb-body">
+        <div class="wb-text">
+          <p>多くの人が見落とすのが、<strong>インフラの差が生む収入格差</strong>です。家庭用PCのGPU（最大24GB）と業務用サーバーGPU（48GB以上）では、処理できる映像の解像度・長さ・品質すべてが異なります。1日に処理できる本数が5倍違えば、月収も5倍変わります。</p>
+          <p>さらに重要なのは「チーム」です。企業案件は、個人一人の力では対応しきれない要件が出てきます。急な修正依頼、複数素材の同時処理、権利確認のための法務連携——これらには専門性を持つ複数人のチーム体制が必要です。</p>
+          <p><strong>「一人で全部やる」という前提が、そもそも企業案件に対応できない構造を作っています。</strong>インフラとチームを自前で整備しようとすれば、膨大な初期投資が必要になります。しかし、すでに整備された環境を「借りる」ことで、この壁は一気に低くなります。</p>
+          <div class="w-insight"><p><strong>突破の鍵：</strong> 個人で一から整備しようとせず、GPUサーバー・権利処理済み素材・チーム体制が揃ったプロダクション環境へのアクセス権を得ること。</p></div>
+        </div>
+        <div class="wb-visual">
+          <div class="gpu-compare">
+            <div class="gc-title">処理能力の比較 — 同一の動画1本を生成する場合</div>
+            <div class="gc-row">
+              <span class="gc-label">家庭用PC<br>RTX 3060<br>（最大24GB）</span>
+              <div class="gc-bar-outer"><div class="gc-bar-inner" style="width:100%;background:#888;"><span class="gc-bar-txt">50分 ████████████████████</span></div></div>
+              <span class="gc-meta">50分/本</span>
+            </div>
+            <div class="gc-row">
+              <span class="gc-label">業務用サーバー<br>（48GB+）</span>
+              <div class="gc-bar-outer"><div class="gc-bar-inner" style="width:20%;background:var(--gold);"><span class="gc-bar-txt">10分</span></div></div>
+              <span class="gc-meta" style="color:var(--gold);font-weight:700;">10分/本</span>
+            </div>
+            <div class="gc-bottom">
+              処理時間が <strong>5分の1</strong> になると、1日に処理できる本数は最大5倍。同じ稼働時間で <strong>月収差は3〜5倍</strong> になるケースも。
+            </div>
+          </div>
+          <div style="margin-top:12px;padding:14px 16px;background:var(--white);border:1px solid var(--rule);">
+            <div style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">クラウドゲーミング市場参考データ</div>
+            <p style="font-size:.8rem;color:var(--body);line-height:1.7;">2032年市場規模予測：<strong style="color:var(--ink);">約6兆円</strong><br>年平均成長率：<strong style="color:var(--ink);">45.32%</strong><br>2030年ユーザー数予測：<strong style="color:var(--ink);">6,500万人</strong><br><span style="font-size:.72rem;color:var(--muted);">クラウドGPU環境は「ゲーム」だけでなく映像制作の基盤インフラへ</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mid-cta fi">
+      <div><div class="mc-h">3つの壁を越える「実際の手順」を、ウェビナーで初公開します</div><p class="mc-p">本書では構造を解説しましたが、具体的な越え方の詳細はウェビナーで。参加無料。</p></div>
+      <a href="#cta" class="mc-btn">詳細を見る →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASES ══ -->
+<section id="cases">
+  <div class="w">
+    <div class="chap fi">Chapter 04</div>
+    <h2 class="sec-h2 fi d1">3つの壁を越えた人たちの、<br>リアルな話</h2>
+    <p class="lede fi d2">特別な才能があったわけではありません。「どこで戦うか」の構造を変えただけです。</p>
+
+    <!-- CASE 1 -->
+    <div class="case-item fi">
+      <div class="case-eyebrow">Case Study 01</div>
+      <div class="case-name">Kさん（30代・男性）</div>
+      <div class="case-role">元 YouTubeフリーランス動画編集者</div>
+
+      <div class="journey">
+        <div class="j-label">転換の軌跡</div>
+        <div class="j-steps">
+          <div class="j-step"><div class="j-step-n">出発点</div><div class="j-step-t">¥3,000/本の編集者</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">挑戦</div><div class="j-step-t">AI動画を学習・参入</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">壁</div><div class="j-step-t">同じ市場で玉砕</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">転機</div><div class="j-step-t">プロ環境へアクセス</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">成果</div><div class="j-step-t">単価10倍以上</div></div>
+        </div>
+      </div>
+
+      <div class="case-body">
+        <div class="case-narrative">
+          <p>クラウドソーシングで低単価の動画編集を月に数十本こなしていたKさん。月収は約20万円。「AI動画を習得すれば変われる」と信じてスクールに通い、RunwayもKlingも使いこなせるようになりました。</p>
+          <p>しかし現実は厳しかった。AIツールを使えるようになっても、参入したのは同じクラウドソーシングの市場。そこには同じようにAIを学んだ人たちが殺到しており、<strong>価格はむしろ下がっていました。</strong>「AI動画編集¥2,000」という案件が溢れ、月収はかえって下がる始末。</p>
+          <p>転機は、プロ仕様のComfyUIノードとGPUサーバーを備えた既存の制作環境へのアクセス権を得たことです。自分が「道具を使う人」ではなく、<strong>「道具を持つ工場の運営者」</strong>として市場に立つことで、企業からの問い合わせが来るようになりました。</p>
+          <blockquote>
+            <p>「単価が変わったのではなく、相手が変わった。企業の担当者と話すようになってから、金額の桁が違うことに気づいた」</p>
+            <cite>— K さん、転換後6ヶ月時点でのコメント</cite>
+          </blockquote>
+        </div>
+        <div class="case-data">
+          <div class="transform">
+            <div class="tr-row"><span class="tr-lbl">転換前 — 月収</span><span class="tr-val">約 ¥20万</span></div>
+            <div class="tr-row after"><span class="tr-lbl">転換後 — 月収</span><span class="tr-val">約 ¥200万+</span></div>
+          </div>
+          <div class="transform" style="margin-top:2px;">
+            <div class="tr-row"><span class="tr-lbl">転換前 — 単価</span><span class="tr-val">¥3,000 /本</span></div>
+            <div class="tr-row after"><span class="tr-lbl">転換後 — 単価</span><span class="tr-val">¥30,000+ /本</span></div>
+          </div>
+          <div class="case-insight" style="margin-top:16px;">
+            ポジションの変化が単価を変えた。<strong>「作れる人」から「工場を持つ人」</strong>へ。価格競争から構造的に外れることで、交渉の土台そのものが変わった。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 2 -->
+    <div class="case-item fi">
+      <div class="case-eyebrow">Case Study 02</div>
+      <div class="case-name">Mさん（40代・女性）</div>
+      <div class="case-role">専業主婦・映像制作経験なし</div>
+
+      <div class="journey">
+        <div class="j-label">転換の軌跡</div>
+        <div class="j-steps">
+          <div class="j-step"><div class="j-step-n">出発点</div><div class="j-step-t">古いPC・経験ゼロ</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">思い込み</div><div class="j-step-t">「自分には無理」</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">発見</div><div class="j-step-t">クラウドGPUの存在</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">実行</div><div class="j-step-t">隙間時間で着手</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">成果</div><div class="j-step-t">企業案件受注</div></div>
+        </div>
+      </div>
+
+      <div class="case-body">
+        <div class="case-narrative">
+          <p>映像制作の経験ゼロ、購入から5年以上経った古いノートPC、育児と家事で自由な時間は1日2〜3時間——あらゆる「できない理由」が揃っていたMさん。「高性能なPCがないとAI動画は作れない」という思い込みが、長らく行動を止めていました。</p>
+          <p>状況が変わったのは、<strong>クラウドGPUサーバーという仕組みを知った</strong>ときです。「処理は全部サーバー側がやる。自分のPCはリモコンにすぎない」——この発想の転換が、すべてのブロックを解除しました。</p>
+          <p>スマートフォンから指示を出し、子どもが寝た深夜の2時間に作業する。育児中の専業主婦が、<strong>初期投資ゼロで企業のSNS広告制作を受注</strong>するに至るまで、最初の問い合わせから3ヶ月でした。</p>
+          <blockquote>
+            <p>「道具がなかったのではなく、道具へのアクセス方法を知らなかっただけだった」</p>
+            <cite>— M さん、初受注後のコメント</cite>
+          </blockquote>
+        </div>
+        <div class="case-data">
+          <div class="transform">
+            <div class="tr-row"><span class="tr-lbl">転換前</span><span class="tr-val" style="font-size:.95rem;">高性能環境なし</span></div>
+            <div class="tr-row after"><span class="tr-lbl">転換後</span><span class="tr-val" style="font-size:.95rem;">企業SNS広告受注</span></div>
+          </div>
+          <div style="margin-top:16px;padding:14px 16px;background:var(--bg-alt);border:1px solid var(--rule);">
+            <div style="font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">環境の比較</div>
+            <div style="font-size:.82rem;color:var(--body);line-height:1.8;">
+              使用端末：古いノートPC + スマートフォン<br>
+              処理環境：クラウドGPUサーバー（月額数千円〜）<br>
+              作業時間：1日2〜3時間（育児の隙間）<br>
+              <strong style="color:var(--ink);">初受注まで：約3ヶ月</strong>
+            </div>
+          </div>
+          <div class="case-insight" style="margin-top:12px;">
+            「道具がないからできない」ではなく、<strong>「道具へのアクセス権を得る」</strong>という発想の転換が最初の突破口だった。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE 3 -->
+    <div class="case-item fi">
+      <div class="case-eyebrow">Case Study 03</div>
+      <div class="case-name">Tさん（30代・男性）</div>
+      <div class="case-role">元 法人営業職 → AI動画副業 → 独立</div>
+
+      <div class="journey">
+        <div class="j-label">転換の軌跡</div>
+        <div class="j-steps">
+          <div class="j-step"><div class="j-step-n">出発点</div><div class="j-step-t">年収480万の営業職</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">副業開始</div><div class="j-step-t">AI動画を独学</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">壁</div><div class="j-step-t">実績なし・環境なし</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">転機</div><div class="j-step-t">スキルと環境を統合</div></div>
+          <div class="j-arrow"></div>
+          <div class="j-step"><div class="j-step-n">独立</div><div class="j-step-t">副業月収 → 本業超え</div></div>
+        </div>
+      </div>
+
+      <div class="case-body">
+        <div class="case-narrative">
+          <p>法人営業として8年間働いてきたTさんの強みは、企業のニーズを聞き出し、解決策を提案するコミュニケーション力でした。しかし「映像制作のスキルがない自分が、AI動画で稼ぐのは難しい」という思い込みが、行動を止めていました。</p>
+          <p>副業として独学を始めたものの、最初の6ヶ月は案件ゼロ。「ツールは使えるのに、なぜ仕事にならないのか」——その答えは、<strong>制作の品質を担保する環境と、企業が信頼できる実績の体裁</strong>が揃っていなかったことにありました。</p>
+          <p>転機は、プロ水準の制作環境と、企業担当者との接点が生まれる仕組みを手に入れたことです。Tさんの法人営業経験が、企業のニーズを正確に把握する武器として機能し始めました。副業での月収が本業を超えたのは、転換から7ヶ月後。その3ヶ月後に独立を決断しました。</p>
+          <blockquote>
+            <p>「自分のスキルが問題なのではなく、そのスキルを活かせる環境に身を置いていなかっただけだった」</p>
+            <cite>— T さん、独立後のコメント</cite>
+          </blockquote>
+        </div>
+        <div class="case-data">
+          <div class="transform">
+            <div class="tr-row"><span class="tr-lbl">転換前 — 月収（本業）</span><span class="tr-val">約 ¥40万</span></div>
+            <div class="tr-row after"><span class="tr-lbl">転換後 — 副業月収</span><span class="tr-val">約 ¥55万+</span></div>
+          </div>
+          <div class="transform" style="margin-top:2px;">
+            <div class="tr-row"><span class="tr-lbl">副業開始から独立まで</span><span class="tr-val">約 10ヶ月</span></div>
+            <div class="tr-row after"><span class="tr-lbl">独立後1年の年収換算</span><span class="tr-val">¥1,000万+</span></div>
+          </div>
+          <div class="case-insight" style="margin-top:16px;">
+            <strong>「法人営業スキル × AI制作環境」</strong>という掛け合わせが、企業から見た唯一無二のポジションを作った。スキルは最初から持っていた。
+          </div>
+        </div>
+      </div>
+
+      <!-- 実際の案件サンプル -->
+      <div class="proj-sample">
+        <div class="proj-sample-head">実際の案件サンプル — T さん 受注案件（再現例）</div>
+        <div class="proj-sample-body">
+          <div class="proj-brief">
+            <div class="proj-line"><span class="proj-lbl">クライアント</span><span class="proj-val">人材サービス会社（東証プライム上場）</span></div>
+            <div class="proj-line"><span class="proj-lbl">案件種別</span><span class="proj-val">採用動画 × 3本（新卒・中途・インターン）</span></div>
+            <div class="proj-line"><span class="proj-lbl">受注金額</span><span class="proj-val">¥1,050,000（税別）</span></div>
+            <div class="proj-line"><span class="proj-lbl">納期</span><span class="proj-val">初回ヒアリングから22日</span></div>
+            <div class="proj-line"><span class="proj-lbl">使用環境</span><span class="proj-val">Kling / RunwayML / ComfyUI（クラウドGPU）</span></div>
+          </div>
+          <div class="proj-result">
+            <div class="proj-line"><span class="proj-lbl">その後の展開</span><span class="proj-val" style="color:var(--gold);font-weight:700;">継続受注 × 4クール（計 ¥4,200,000）</span></div>
+            <div class="proj-line"><span class="proj-lbl">担当者コメント</span><span class="proj-val">「スピードと対応力が制作会社と比べて圧倒的」</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SOLUTION ══ -->
+<section id="solution" class="dark">
+  <div class="w">
+    <div class="chap fi">Chapter 05</div>
+    <h2 class="sec-h2 fi d1">「個人で全部やる」という前提を、捨てる</h2>
+    <p class="lede fi d2">2026年以降の競争は「個人スキル競争」ではなく「インフラとチームを持つ者が勝つ競争」へシフトしています。</p>
+    <div class="fi">
+      <div class="sol-step"><div class="ss-n">01</div><div><div class="ss-t">市場の構造を正しく認識する</div><p class="ss-b">クラウドソーシングは「練習の場」。企業が発注先を選ぶ判断基準——実績、権利処理能力、体制、対応スピード——を理解することが戦略の出発点です。ツールスキルと企業案件の間には、この認識の差があります。</p></div></div>
+      <div class="sol-step"><div class="ss-n">02</div><div><div class="ss-t">既存のプロフェッショナル環境を活用する</div><p class="ss-b">GPUサーバー・権利処理済み素材・確立されたワークフロー——これらを個人で整備するのは非現実的です。すでに整備されたエンタープライズ水準の環境を「借りる」ことで、個人の限界を超えた仕事が可能になります。</p></div></div>
+      <div class="sol-step"><div class="ss-n">03</div><div><div class="ss-t">「AI×自分固有の強み」で希少性を作る</div><p class="ss-b">業界知識・特定分野の専門性・コミュニケーション力——AI技術と掛け合わせて希少性を生む自分固有の強みを特定してください。「AI×〇〇の専門家」という立ち位置が価格競争からの根本的な出口です。</p></div></div>
+      <div class="sol-step"><div class="ss-n">04</div><div><div class="ss-t">企業クライアントへの直接経路を確立する</div><p class="ss-b">クラウドソーシングを経由せず、企業の意思決定者に直接価値を届ける経路を持つこと。実績・権利処理の透明性を担保した状態で企業と向き合える体制が、高単価受注の鍵です。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SYSTEM ══ -->
+<section id="system">
+  <div class="w">
+    <div class="chap fi">AI収益化の仕組み</div>
+    <h2 class="sec-h2 fi d1">AIスキルをお金に換える<br>5つのステップ</h2>
+    <p class="lede fi d2">一度仕組みが機能し始めると、案件はリピートで入り続けます。卒業後も収益を得ている受講生が複数いる理由が、ここにあります。</p>
+
+    <div class="sys-flow fi">
+      <div class="sys-step">
+        <div class="sys-step-n">Step 01</div>
+        <div class="sys-step-icon">🧭</div>
+        <div class="sys-step-title">市場構造の<br>理解</div>
+        <div class="sys-step-desc">企業が個人に頼めない理由と、頼める状態になる条件を知る</div>
+      </div>
+      <div class="sys-step">
+        <div class="sys-step-n">Step 02</div>
+        <div class="sys-step-icon">⚙️</div>
+        <div class="sys-step-title">プロ環境への<br>アクセス</div>
+        <div class="sys-step-desc">GPUサーバー・権利処理済みワークフローを活用できる状態を作る</div>
+      </div>
+      <div class="sys-step highlight">
+        <div class="sys-step-n">Step 03</div>
+        <div class="sys-step-icon">🏢</div>
+        <div class="sys-step-title">初の企業案件<br>受注</div>
+        <div class="sys-step-desc">企業が「信頼できる」と判断する体裁が整い、最初の発注が入る</div>
+      </div>
+      <div class="sys-step">
+        <div class="sys-step-n">Step 04</div>
+        <div class="sys-step-icon">🔄</div>
+        <div class="sys-step-title">継続・<br>リピート</div>
+        <div class="sys-step-desc">品質と対応スピードが評価され、継続発注・追加案件に繋がる</div>
+      </div>
+      <div class="sys-step">
+        <div class="sys-step-n">Step 05</div>
+        <div class="sys-step-icon">📈</div>
+        <div class="sys-step-title">収益の<br>安定化</div>
+        <div class="sys-step-desc">複数社との取引が並行し、月収が安定した構造に切り替わる</div>
+      </div>
+    </div>
+
+    <div class="sys-earn-row fi">
+      <div class="sys-earn-box">
+        <div class="sys-earn-label">SNS広告動画</div>
+        <div class="sys-earn-num">¥10万</div>
+        <div class="sys-earn-sub">/ 本<br>月3〜5本で ¥30〜50万</div>
+      </div>
+      <div class="sys-earn-box">
+        <div class="sys-earn-label">採用・HR動画</div>
+        <div class="sys-earn-num">¥35万</div>
+        <div class="sys-earn-sub">/ 本<br>月2本で ¥70万</div>
+      </div>
+      <div class="sys-earn-box dark">
+        <div class="sys-earn-label">自治体・IR（高単価）</div>
+        <div class="sys-earn-num">¥65万+</div>
+        <div class="sys-earn-sub">/ 件<br>月2件で ¥130万+</div>
+      </div>
+      <div class="sys-earn-box">
+        <div class="sys-earn-label">SaaS（月額継続）</div>
+        <div class="sys-earn-num">¥15万</div>
+        <div class="sys-earn-sub">/ 社 / 月<br>5社で ¥75万（固定収入）</div>
+      </div>
+    </div>
+
+    <div class="callout fi" style="margin-top:32px;">
+      <p>卒業後も継続して収益を得ている受講生が複数います。これは「一時的なブーム」ではなく、<strong>企業の映像需要が構造的に続く</strong>ためです。ウェビナーでは、卒業生の現在の状況も具体的にお伝えします。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TEASER ══ -->
+<section id="teaser" class="dark">
+  <div class="w">
+    <div class="chap fi">無料ウェビナー — 本書未公開コンテンツ</div>
+    <h2 class="sec-h2 fi d1">本書では語れなかった<br>「実践の核心」を初公開します</h2>
+    <p class="lede fi d2">構造を理解した次のステップ——「では、具体的にどう動くか」。その答えをウェビナーで余すことなく公開します。</p>
+    <div class="fi">
+      <div class="tl-item-v2">
+        <div class="tl-icon-wrap">
+          <div class="tl-icon-box">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3L3 7v6l7 4 7-4V7L10 3z" stroke="#C9A84C" stroke-width="1.4"/><circle cx="10" cy="10" r="2" fill="#C9A84C" opacity=".5"/></svg>
+          </div>
+          <div class="tl-n">01</div>
+        </div>
+        <div>
+          <div class="tl-hook">企業が<em>¥50万の発注</em>を決める、たった1つの確認事項</div>
+          <div class="tl-detail">ポートフォリオでも実績数でもない。企業の意思決定者が最初に確認する「ある1点」の正体。知っているだけで、問い合わせの返答率が変わります。Kさんはこれを知った後、初回のヒアリングで即日見積もり依頼を受けました。</div>
+          <div class="tl-proof">ウェビナーで初公開 — 具体的なチェックポイントと実例</div>
+        </div>
+      </div>
+      <div class="tl-item-v2">
+        <div class="tl-icon-wrap">
+          <div class="tl-icon-box">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#C9A84C" stroke-width="1.4"/><path d="M7 10h6M10 7v6" stroke="#C9A84C" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="tl-n">02</div>
+        </div>
+        <div>
+          <div class="tl-hook">月額<em>数千円</em>で使えるGPUサーバー — 実際のコスト内訳を公開</div>
+          <div class="tl-detail">「高性能PCが必要」という最大の思い込みを数字で壊します。著者が企業案件で実際に使っているクラウドGPU環境の月額コストを、具体的な金額でお見せします。Mさんも古いノートPCのままで企業SNS広告の制作を受注しています。</div>
+          <div class="tl-proof">実際のダッシュボード画面を見ながら解説</div>
+        </div>
+      </div>
+      <div class="tl-item-v2">
+        <div class="tl-icon-wrap">
+          <div class="tl-icon-box">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h12M4 10h8M4 15h10" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="tl-n">03</div>
+        </div>
+        <div>
+          <div class="tl-hook">単価<em>¥100万超え</em>の企業案件を受注した提案書 — 実際の構成を初公開</div>
+          <div class="tl-detail">「何を、どの順番で、どう伝えるか」。著者が実際に使った企業向け提案書の構成をそのまま公開し、テンプレートとして参加者全員にプレゼントします。制作会社が使えない個人の強みを最大限に活かす構成です。</div>
+          <div class="tl-proof">参加者全員にテンプレート配布（¥30,000相当）</div>
+        </div>
+      </div>
+      <div class="tl-item-v2">
+        <div class="tl-icon-wrap">
+          <div class="tl-icon-box">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5L3 7v5.5C3 15.5 6 17.5 10 18c4-.5 7-2.5 7-5.5V7L10 2.5z" stroke="#C9A84C" stroke-width="1.4"/><path d="M7 10l2 2 4-4" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="tl-n">04</div>
+        </div>
+        <div>
+          <div class="tl-hook">権利問題を<em>完全にゼロ</em>にする契約書の3ポイントとテンプレート</div>
+          <div class="tl-detail">企業法務担当者が「OK」を出す契約書に必ず含まれている3項目を初公開。これがないと、どれだけ品質が高くても「法的リスク」を理由に発注を見送られます。実際に使える契約書テンプレートを参加者全員に配布します。</div>
+          <div class="tl-proof">企業法務が認めた契約書テンプレートを配布</div>
+        </div>
+      </div>
+    </div>
+    <div class="bonus-sec fi">
+      <div class="bonus-lbl">参加者限定 — 3つの特典</div>
+      <div class="bl-item"><div class="bl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="12" height="14" rx="1" stroke="#C9A84C" stroke-width="1.4"/><line x1="4.5" y1="5" x2="11.5" y2="5" stroke="#C9A84C" stroke-width="1.1"/><line x1="4.5" y1="8" x2="11.5" y2="8" stroke="#C9A84C" stroke-width="1.1"/><line x1="4.5" y1="11" x2="9" y2="11" stroke="#C9A84C" stroke-width="1.1"/></svg></div><div><div class="bl-n">プロ仕様 ComfyUIノード 解説資料（PDF）</div><div class="bl-s">著者が企業案件で使用しているノード設定の詳細解説。非売品。</div></div></div>
+      <div class="bl-item"><div class="bl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L1.5 5v5.5C1.5 13.5 4.5 15.5 8 16c3.5-.5 6.5-2.5 6.5-5.5V5L8 1.5z" stroke="#C9A84C" stroke-width="1.4"/><path d="M5 8l2 2 4-4" stroke="#C9A84C" stroke-width="1.4" stroke-linecap="round"/></svg></div><div><div class="bl-n">AI動画制作 権利チェックリスト</div><div class="bl-s">企業に提出できる権利処理確認シート。そのまま使えるフォーマット。</div></div></div>
+      <div class="bl-item"><div class="bl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="2.5" width="14" height="11" rx="1" stroke="#C9A84C" stroke-width="1.4"/><line x1="1" y1="6" x2="15" y2="6" stroke="#C9A84C" stroke-width="1.1"/><line x1="5" y1="2.5" x2="5" y2="13.5" stroke="#C9A84C" stroke-width="1.1"/></svg></div><div><div class="bl-n">企業向け提案書 構成テンプレート</div><div class="bl-s">著者が使用する、企業の決裁者に刺さる提案書のフレームワーク。</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="w">
+    <div class="chap fi">よくある質問</div>
+    <h2 class="sec-h2 fi d1">参加前に気になること、<br>すべてお答えします</h2>
+    <div class="fi">
+      <div class="faq-item"><div class="faq-q">映像制作の経験がゼロでも参加できますか？<svg class="faq-ch" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.5l4.5 5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="faq-a"><div class="faq-ab">はい、問題ありません。本書で紹介したMさんは映像制作の経験がまったくない状態からスタートし、企業SNS広告の案件を受注しています。ウェビナーでも「経験ゼロからのスタートライン」を明確にお伝えします。</div></div></div>
+      <div class="faq-item"><div class="faq-q">高性能なPCがないと難しいですか？<svg class="faq-ch" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.5l4.5 5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="faq-a"><div class="faq-ab">必要ありません。クラウドGPUサーバーを活用すれば、古いノートPCやスマートフォンからでも業務用水準の映像を生成できます。ウェビナーでは具体的な方法と月額コストの実態をお伝えします。想像より大幅に低いです。</div></div></div>
+      <div class="faq-item"><div class="faq-q">会社員・育児中で時間がありません。それでも大丈夫ですか？<svg class="faq-ch" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.5l4.5 5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="faq-a"><div class="faq-ab">むしろ、時間の制約がある方こそクラウド環境の活用が合っています。スマートフォンで指示を出してサーバーが処理する仕組みにより、隙間時間だけで案件を進めることが可能です。</div></div></div>
+      <div class="faq-item"><div class="faq-q">ウェビナーで何かを売られますか？<svg class="faq-ch" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.5l4.5 5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="faq-a"><div class="faq-ab">ウェビナーの主目的は価値提供です。著者のビジネスについてのご案内をする時間はありますが、強引な営業は一切ありません。特典だけ受け取る参加も歓迎しています。</div></div></div>
+      <div class="faq-item"><div class="faq-q">なぜ無料で教えるのですか？<svg class="faq-ch" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.5l4.5 5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="faq-a"><div class="faq-ab">AI動画制作の市場を正しく理解している人を増やすことが、業界全体の底上げになると考えているからです。また「まず価値を提供する」ことが最も効果的な信頼構築の方法です。無料でお伝えできることは惜しみなくお伝えします。</div></div></div>
+      <div class="faq-item"><div class="faq-q">参加後にしつこい連絡が来ませんか？<svg class="faq-ch" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4.5 6.5l4.5 5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="faq-a"><div class="faq-ab">ありません。登録いただいたメールアドレスには関連情報のみをお送りします。高頻度の営業メールは一切なく、配信停止はいつでも可能です。</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OUTCOMES ══ -->
+<section id="outcomes">
+  <div class="w">
+    <p class="outcomes-intro fi">本書を読み、ウェビナーに参加した人の変化</p>
+    <h2 class="sec-h2 fi d1">3ヶ月後、何が<br>どう変わるのか</h2>
+    <p class="lede fi d2">学習量を増やすのではなく、戦略を変える。その一つの判断が、収入構造を根本から書き換えます。</p>
+
+    <div class="outcomes-grid fi">
+      <div class="outcome-month">
+        <div class="om-label">Month 01</div>
+        <div class="om-title">市場の選択を<br>正しく直す</div>
+        <ul class="om-body">
+          <li>クラウドソーシング依存から脱却する思考が整う</li>
+          <li>企業が「誰に頼むか」を決める基準が分かる</li>
+          <li>希少性ポジションの設計ができるようになる</li>
+          <li>権利クリアなAIワークフローが構築できる</li>
+        </ul>
+      </div>
+      <div class="outcome-month">
+        <div class="om-label">Month 02</div>
+        <div class="om-title">最初の企業案件を<br>受注する</div>
+        <ul class="om-body">
+          <li>クラウドGPUを使った業務水準の制作環境が整う</li>
+          <li>企業担当者に刺さる提案書を書けるようになる</li>
+          <li>初回アポイントから受注につなげる提案構造を習得</li>
+          <li>最初の単価交渉で価格主導権を持てる</li>
+        </ul>
+      </div>
+      <div class="outcome-month">
+        <div class="om-label">Month 03</div>
+        <div class="om-title">収入構造が<br>変わる</div>
+        <ul class="om-body">
+          <li>月収が月間単価×案件数の構造に切り替わる</li>
+          <li>リピート発注・契約継続の仕組みが機能し始める</li>
+          <li>1社あたりの単価が30〜100万円水準に入る</li>
+          <li>「学ぶ時間」より「稼ぐ時間」が増える</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="outcomes-foot fi">
+      <p>これは<em>理想論ではなく、再現された実績</em>です。<br>本書で紹介したKさんとMさんが、実際に歩んだ軌跡です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SIMULATOR ══ -->
+<section id="simulator">
+  <div class="w">
+    <div class="chap fi" style="color:rgba(255,255,255,.22);">試算してみてください</div>
+    <h2 class="sec-h2 fi d1" style="color:#fff;">あなたの目標月収は、<br>何本の案件で達成できるか</h2>
+    <p class="lede fi d2">業界と目標月収を選ぶだけで、必要な案件数と年収換算が分かります。</p>
+
+    <div class="sim-grid fi">
+      <div class="sim-controls">
+        <div class="sim-label">Step 1 — 目標月収を選ぶ</div>
+        <div class="sim-options">
+          <button class="sim-btn sim-target-btn" data-val="100000">¥10万</button>
+          <button class="sim-btn sim-target-btn" data-val="300000">¥30万</button>
+          <button class="sim-btn sim-target-btn" data-val="500000">¥50万</button>
+          <button class="sim-btn sim-target-btn" data-val="1000000">¥100万</button>
+        </div>
+
+        <div class="sim-label">Step 2 — 参入業界を選ぶ</div>
+        <div class="sim-options" style="flex-direction:column;gap:5px;">
+          <button class="sim-btn sim-industry-btn" data-key="sns">SNS広告動画（D2C・EC）— 単価 ¥10万/本</button>
+          <button class="sim-btn sim-industry-btn" data-key="recruit">採用・HR動画 — 単価 ¥35万/本</button>
+          <button class="sim-btn sim-industry-btn" data-key="saas">SaaS・IT（月額継続）— 月 ¥15万/社</button>
+          <button class="sim-btn sim-industry-btn" data-key="gov">自治体・官公庁 — 単価 ¥65万/件</button>
+          <button class="sim-btn sim-industry-btn" data-key="ir">IR・上場企業 — 単価 ¥55万/件</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sim-result">
+          <div class="sim-result-label">必要な案件数 / 月</div>
+          <div class="sim-result-num" id="sim-count">—</div>
+          <div class="sim-result-sub" id="sim-unit">業界と目標月収を選んでください</div>
+
+          <div class="sim-breakdown">
+            <div class="sim-row">
+              <span class="sim-row-label">年収換算</span>
+              <span class="sim-row-val" id="sim-annual">—</span>
+            </div>
+            <div class="sim-row">
+              <span class="sim-row-label">1案件の平均単価</span>
+              <span class="sim-row-val" id="sim-price">—</span>
+            </div>
+            <div class="sim-row">
+              <span class="sim-row-label">初受注までの目安</span>
+              <span class="sim-row-val" id="sim-months">—</span>
+            </div>
+          </div>
+
+          <div class="sim-note">※ 業界インサイドガイド・案件リストに基づく参考値です。個人の状況・体制により異なります。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section id="cta">
+  <div class="cta-w">
+    <div class="fi">
+      <div class="cta-mark">無料 WEB説明会</div>
+      <h2 class="cta-h">AIで稼ぐ仕組みの全貌を、<br>今すぐ無料で手に入れてください</h2>
+      <p class="cta-p">ウェビナーでは、本書で解説した3つの壁を越えるための具体的な実践手順をすべてお伝えします。参加費は無料。今日行動した人だけが、明日の選択肢を持てます。</p>
+      <ul class="cta-list">
+        <li>企業があなたを選ぶかどうかを決める「たった1つの判断基準」の正体</li>
+        <li>GPUサーバーへのアクセス方法と実際の月額コストの内訳</li>
+        <li>単価100万円を実現した企業向け提案書の実際の構成</li>
+        <li>権利問題をゼロにする契約書3ポイントと使えるテンプレート</li>
+        <li>参加者限定3大特典（ComfyUIノード資料・権利チェックリスト・提案書テンプレート）</li>
+      </ul>
+      <a href="#" class="cta-btn">無料ウェビナーに今すぐ申し込む</a>
+      <div class="cta-trust">
+        <span class="ct">完全無料</span>
+        <span class="ct">強引な営業なし</span>
+        <span class="ct">配信停止はいつでも可能</span>
+        <span class="ct">特典3点プレゼント</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2024 REDX Tokyo &nbsp;·&nbsp; 著者: やちだ（元映画監督・AI動画事業統括）</p>
+  <p>本書の無断転載・複製を禁じます。</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:0.06});
+  document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+
+  // bars
+  const bars=document.querySelectorAll('.ba');
+  const bio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){bars.forEach(b=>b.classList.add('on'));bio.disconnect();}});},{threshold:0.3});
+  const ch=document.querySelector('.chart-box');if(ch)bio.observe(ch);
+
+  // sector bars
+  const sbars=document.querySelectorAll('.sec-bar');
+  const sio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){sbars.forEach(b=>b.classList.add('on'));sio.disconnect();}});},{threshold:0.3});
+  const sec=document.querySelector('.sectors');if(sec)sio.observe(sec);
+
+  // counters
+  function cnt(el,t,d=1500){const s=performance.now();const r=n=>{const p=Math.min((n-s)/d,1);const e=1-Math.pow(1-p,3);el.textContent=Math.round(e*t).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(r);};requestAnimationFrame(r);}
+  const cio=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){cnt(x.target,+x.target.dataset.count);cio.unobserve(x.target);}}),{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+  // progress + sticky
+  const bar=document.getElementById('bar'),sc=document.getElementById('scta'),cta=document.getElementById('cta');
+  window.addEventListener('scroll',()=>{
+    const total=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(window.scrollY/total*100)+'%';
+    const near=cta&&cta.getBoundingClientRect().top<window.innerHeight;
+    sc.classList.toggle('on',window.scrollY>500&&!near);
+  },{passive:true});
+
+  // simulator
+  const simData = {
+    sns:     { label: 'SNS広告動画',      price: 100000, unit: '本', months: '約2ヶ月' },
+    recruit: { label: '採用・HR動画',     price: 350000, unit: '本', months: '約2〜3ヶ月' },
+    saas:    { label: 'SaaS（月額継続）', price: 150000, unit: '社', months: '約3ヶ月' },
+    gov:     { label: '自治体・官公庁',   price: 650000, unit: '件', months: '約3〜4ヶ月（2〜3月ピーク）' },
+    ir:      { label: 'IR・上場企業',     price: 550000, unit: '件', months: '約2〜3ヶ月（決算期前）' },
+  };
+  function runSim() {
+    const tb = document.querySelector('.sim-target-btn.active');
+    const ib = document.querySelector('.sim-industry-btn.active');
+    if (!tb || !ib) return;
+    const target = parseInt(tb.dataset.val);
+    const d = simData[ib.dataset.key];
+    const count = Math.ceil(target / d.price);
+    const annual = (target * 12 / 10000).toLocaleString('ja-JP');
+    const priceMan = (d.price / 10000).toFixed(0);
+    document.getElementById('sim-count').textContent = count + d.unit;
+    document.getElementById('sim-unit').textContent = d.label + ' で月' + (target/10000) + '万円を達成するケース';
+    document.getElementById('sim-annual').textContent = '¥' + annual + '万円';
+    document.getElementById('sim-price').textContent = '¥' + priceMan + '万円 / ' + d.unit;
+    document.getElementById('sim-months').textContent = d.months;
+  }
+  document.querySelectorAll('.sim-target-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.sim-target-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); runSim();
+    });
+  });
+  document.querySelectorAll('.sim-industry-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.sim-industry-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); runSim();
+    });
+  });
+  // default selection
+  const defTarget = document.querySelector('.sim-target-btn');
+  const defIndustry = document.querySelector('.sim-industry-btn');
+  if (defTarget) defTarget.classList.add('active');
+  if (defIndustry) defIndustry.classList.add('active');
+  runSim();
+
+  // faq
+  document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const it=q.parentElement;const op=it.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!op)it.classList.add('open');});});
+</script>
+</body>
+</html>

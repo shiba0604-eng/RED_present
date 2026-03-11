@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REDスクール ／ 広告クリエイティブ一覧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #1a1a1a; color: #fff; padding: 40px 28px; -webkit-font-smoothing: antialiased; }
+    h1 { font-size: .72rem; color: rgba(255,255,255,.25); letter-spacing: .14em; margin-bottom: 6px; }
+    .page-note { font-size: .7rem; color: rgba(255,255,255,.15); margin-bottom: 48px; line-height: 1.7; }
+    .group { margin-bottom: 72px; }
+    .group-label { font-size: .62rem; color: rgba(255,255,255,.2); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.07); padding-bottom: 10px; }
+    .group-desc { font-size: .72rem; color: rgba(255,255,255,.3); margin-bottom: 20px; line-height: 1.6; }
+    .canvas-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+
+    /* ── クリエイティブ共通ラッパー（1080×1080 → 340px表示） ── */
+    .cv { transform: scale(0.315); transform-origin: top left; flex-shrink: 0; }
+    .cv-wrap { width: 340px; height: 340px; flex-shrink: 0; overflow: hidden; position: relative; }
+
+    /* ════════════════════════════════════════
+       A: チェックリスト型（ROBLOXスタイル参考）
+       カラフル / 強訴求 / 三点チェック
+    ════════════════════════════════════════ */
+    .ca {
+      width: 1080px; height: 1080px;
+      background: linear-gradient(135deg, #1a0033 0%, #3d0080 40%, #800020 80%, #1a0033 100%);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; padding: 80px 80px 0;
+    }
+    .ca-pattern {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 0, transparent 50%);
+      background-size: 30px 30px;
+    }
+    .ca-dots {
+      position: absolute; top: 60px; left: 60px;
+      display: flex; gap: 8px;
+    }
+    .ca-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .ca-eyebrow {
+      font-size: 1.2rem; font-weight: 700; color: rgba(255,255,255,.6);
+      letter-spacing: .14em; margin-bottom: 16px; position: relative; z-index: 1;
+    }
+    .ca-tagline {
+      font-size: 2.8rem; font-weight: 900; color: #fff;
+      line-height: 1.2; margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .ca-tagline em { color: #ffd700; font-style: normal; display: block; }
+    .ca-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 4.8rem; font-weight: 900; line-height: 1.2; color: #fff;
+      margin-bottom: 48px; position: relative; z-index: 1; letter-spacing: -.02em;
+    }
+    .ca-headline em { color: #ff6b6b; font-style: normal; }
+    .ca-checks {
+      display: flex; gap: 20px; margin-bottom: 0; position: relative; z-index: 1; flex-wrap: wrap;
+    }
+    .ca-check {
+      background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: 50px; padding: 14px 28px;
+      font-size: 1.6rem; font-weight: 700; color: #fff;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ca-check::before { content: '✓'; color: #ffd700; font-size: 1.4rem; }
+    .ca-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(255,215,0,.95); padding: 32px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ca-bottom-text { font-size: 2rem; font-weight: 900; color: #1a0033; }
+    .ca-bottom-btn {
+      background: #1a0033; color: #ffd700; font-size: 1.6rem; font-weight: 900;
+      padding: 18px 40px; border-radius: 50px;
+    }
+    .ca-badge {
+      position: absolute; top: 72px; right: 72px; z-index: 2;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: #ffd700; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      font-weight: 900; color: #1a0033;
+    }
+    .ca-badge .b1 { font-size: 1.1rem; }
+    .ca-badge .b2 { font-size: 2rem; line-height: 1; }
+    .ca-badge .b3 { font-size: 1rem; }
+
+    /* ════════════════════════════════════════
+       B: 大数字インパクト型（収益証明スタイル参考）
+       ダーク / 数字で止める / 実績強調
+    ════════════════════════════════════════ */
+    .cb {
+      width: 1080px; height: 1080px;
+      background: radial-gradient(ellipse at 50% 30%, #1a1a2e 0%, #0d0d0d 70%);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; padding: 80px;
+    }
+    .cb-stars {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.3) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,.2) 0%, transparent 100%),
+                        radial-gradient(1px 1px at 80% 60%, rgba(255,255,255,.25) 0%, transparent 100%),
+                        radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,.15) 0%, transparent 100%);
+    }
+    .cb-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; position: relative; z-index: 1; }
+    .cb-logo { font-size: 1.3rem; font-weight: 700; letter-spacing: .16em; color: #c9a84c; }
+    .cb-tag { background: rgba(212,43,43,.25); border: 1px solid rgba(212,43,43,.5); color: #ff6b6b; font-size: 1.1rem; font-weight: 700; padding: 8px 20px; border-radius: 4px; letter-spacing: .08em; }
+    .cb-label { font-size: 1.3rem; color: rgba(255,255,255,.4); letter-spacing: .1em; margin-bottom: 16px; position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
+    .cb-label::before, .cb-label::after { content: '━'; color: rgba(255,255,255,.2); }
+    .cb-pain { font-size: 2rem; font-weight: 700; color: rgba(255,255,255,.5); margin-bottom: 24px; position: relative; z-index: 1; text-decoration: line-through; text-decoration-color: rgba(212,43,43,.6); }
+    .cb-nums { display: flex; align-items: flex-end; gap: 20px; margin-bottom: 32px; position: relative; z-index: 1; }
+    .cb-num-main { font-family: 'Noto Serif JP', serif; font-size: 9rem; font-weight: 900; line-height: 1; color: #fff; letter-spacing: -.04em; }
+    .cb-num-main em { color: #ffd700; font-style: normal; }
+    .cb-num-unit { font-size: 2.8rem; font-weight: 700; color: rgba(255,255,255,.7); padding-bottom: 16px; }
+    .cb-subtitle { font-size: 2rem; font-weight: 700; color: rgba(255,255,255,.8); line-height: 1.4; margin-bottom: 40px; position: relative; z-index: 1; }
+    .cb-subtitle em { color: #ffd700; font-style: normal; }
+    .cb-points { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+    .cb-point { font-size: 1.5rem; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 12px; }
+    .cb-point::before { content: '—'; color: #c9a84c; }
+    .cb-cta-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: #d42b2b; padding: 28px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cb-cta-text { font-size: 1.8rem; font-weight: 900; color: #fff; }
+    .cb-cta-note { font-size: 1.2rem; color: rgba(255,255,255,.6); }
+
+    /* ════════════════════════════════════════
+       C: 写真背景＋ベネフィット型（グローバル留学参考）
+       実写感 / 上昇イメージ / チェックベネフィット
+    ════════════════════════════════════════ */
+    .cc {
+      width: 1080px; height: 1080px;
+      background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,.6) 50%, rgba(0,0,0,.92) 100%),
+                  url('images/谷内田さん公式.png') center/cover no-repeat;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 72px;
+    }
+    .cc-top { position: absolute; top: 64px; left: 72px; right: 72px; }
+    .cc-logo { font-size: 1.2rem; font-weight: 700; letter-spacing: .16em; color: #fff; opacity: .6; }
+    .cc-eyebrow {
+      font-size: 1.4rem; color: rgba(255,255,255,.7); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .cc-hl {
+      background: #d42b2b; color: #fff; padding: 4px 18px;
+      font-size: 1.4rem; font-weight: 700; border-radius: 2px;
+    }
+    .cc-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 4.8rem; font-weight: 900; line-height: 1.25; color: #fff;
+      margin-bottom: 36px; letter-spacing: -.01em;
+    }
+    .cc-headline em { color: #ffd700; font-style: normal; }
+    .cc-benefits { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 44px; }
+    .cc-benefits li {
+      font-size: 1.6rem; color: #fff; display: flex; align-items: center; gap: 14px; line-height: 1.4;
+    }
+    .cc-benefits li::before { content: '✔'; color: #ffd700; font-weight: 900; font-size: 1.4rem; flex-shrink: 0; }
+    .cc-benefits li strong { font-weight: 900; }
+    .cc-bottom {
+      background: rgba(255,255,255,.1); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.2); border-radius: 8px;
+      padding: 24px 32px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .cc-bottom-left { }
+    .cc-free { font-size: 1.1rem; color: rgba(255,255,255,.6); text-decoration: line-through; }
+    .cc-price { font-size: 2.4rem; font-weight: 900; color: #ffd700; }
+    .cc-btn { background: #d42b2b; color: #fff; font-size: 1.6rem; font-weight: 700; padding: 18px 40px; border-radius: 6px; }
+
+    /* ════════════════════════════════════════
+       D: ミニマル＋ハイライト型（en AMBI参考）
+       写真背景 / シンプル / カラーバー強調
+    ════════════════════════════════════════ */
+    .cd {
+      width: 1080px; height: 1080px;
+      background: linear-gradient(160deg, rgba(10,10,20,.75) 0%, rgba(10,10,20,.55) 100%),
+                  url('images/谷内田さん公式.png') 70% center/cover no-repeat;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center; padding: 96px;
+    }
+    .cd-label {
+      font-size: 1.2rem; font-weight: 700; letter-spacing: .16em; color: rgba(255,255,255,.5);
+      margin-bottom: 24px;
+    }
+    .cd-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 5.4rem; font-weight: 900; line-height: 1.2; color: #fff;
+      margin-bottom: 24px; letter-spacing: -.02em; max-width: 700px;
+    }
+    .cd-hl-bar {
+      background: #d42b2b; display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding: 2px 8px;
+    }
+    .cd-sub { font-size: 1.6rem; color: rgba(255,255,255,.6); line-height: 1.7; max-width: 640px; margin-bottom: 48px; }
+    .cd-pills { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+    .cd-pill {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; font-size: 1.3rem; font-weight: 700; padding: 10px 24px; border-radius: 50px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cd-pill::before { content: '▶'; font-size: 1rem; color: #ffd700; }
+    .cd-cta { display: inline-flex; align-items: center; gap: 12px; background: #d42b2b; color: #fff; font-size: 1.8rem; font-weight: 700; padding: 22px 48px; border-radius: 6px; }
+    .cd-cta::after { content: '→'; }
+    .cd-logo { position: absolute; bottom: 60px; right: 80px; font-size: 1.1rem; font-weight: 700; letter-spacing: .14em; color: rgba(255,255,255,.25); }
+
+    /* ════════════════════════════════════════
+       E: 問いかけ＋LINE誘導型（X×AI参考）
+       会社員の本音 / 吹き出し / LINE CTA
+    ════════════════════════════════════════ */
+    .ce {
+      width: 1080px; height: 1080px;
+      background: linear-gradient(180deg, #1a1a1a 0%, #111 100%);
+      display: flex; flex-direction: column; padding: 80px;
+      position: relative; overflow: hidden;
+    }
+    .ce::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 5px; background: #d42b2b;
+    }
+    .ce-eyebrow { font-size: 1.3rem; color: rgba(255,255,255,.4); letter-spacing: .12em; margin-bottom: 24px; text-align: center; }
+    .ce-hook {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 3.2rem; font-weight: 900; color: #fff; text-align: center;
+      margin-bottom: 48px; line-height: 1.4;
+    }
+    .ce-hook em { color: #ff6b6b; font-style: normal; }
+    .ce-bubbles { display: flex; flex-direction: column; gap: 20px; flex: 1; margin-bottom: 40px; }
+    .ce-bubble {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 8px; padding: 24px 28px;
+      font-size: 1.6rem; color: rgba(255,255,255,.75); line-height: 1.5;
+    }
+    .ce-bubble b { color: #fff; }
+    .ce-bubble em { color: #ffd700; font-style: normal; }
+    .ce-divider { height: 1px; background: rgba(255,255,255,.08); margin: 8px 0 32px; }
+    .ce-answer {
+      font-size: 1.5rem; color: rgba(255,255,255,.5); text-align: center; margin-bottom: 32px; line-height: 1.7;
+    }
+    .ce-answer em { color: #fff; font-weight: 700; font-style: normal; display: block; font-size: 1.8rem; }
+    .ce-cta {
+      background: #06c755; color: #fff; font-size: 2rem; font-weight: 900;
+      padding: 28px; border-radius: 8px; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .ce-cta::before { content: '▶'; }
+
+    /* ════════════════════════════════════════
+       F: プレミアム訴求型（AI電話参考）
+       高単価イメージ / 黒×金 / 圧倒的数字
+    ════════════════════════════════════════ */
+    .cf {
+      width: 1080px; height: 1080px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 50%, #0a0a0a 100%);
+      display: flex; flex-direction: column; justify-content: center; padding: 96px;
+      position: relative; overflow: hidden;
+    }
+    .cf-line { position: absolute; top: 0; left: 0; bottom: 0; width: 5px; background: linear-gradient(to bottom, #c9a84c, #d42b2b); }
+    .cf-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 800px; height: 800px; background: radial-gradient(circle, rgba(212,43,43,.08) 0%, transparent 70%); pointer-events: none; }
+    .cf-eyebrow { font-size: 1.2rem; color: #c9a84c; letter-spacing: .2em; font-weight: 700; margin-bottom: 32px; position: relative; z-index: 1; }
+    .cf-pre { font-size: 1.8rem; color: rgba(255,255,255,.5); margin-bottom: 8px; position: relative; z-index: 1; }
+    .cf-bignum {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 8rem; font-weight: 900; color: #fff; line-height: 1;
+      margin-bottom: 12px; letter-spacing: -.04em; position: relative; z-index: 1;
+    }
+    .cf-bignum em { color: #c9a84c; font-style: normal; }
+    .cf-bignum-unit { font-size: 3rem; color: rgba(255,255,255,.7); }
+    .cf-sub {
+      font-size: 2rem; color: rgba(255,255,255,.6); line-height: 1.5;
+      margin-bottom: 48px; position: relative; z-index: 1;
+    }
+    .cf-sub em { color: #fff; font-weight: 700; font-style: normal; }
+    .cf-points { display: flex; flex-direction: column; gap: 16px; margin-bottom: 52px; position: relative; z-index: 1; }
+    .cf-point { font-size: 1.5rem; color: rgba(255,255,255,.55); display: flex; align-items: flex-start; gap: 14px; }
+    .cf-point-icon { color: #c9a84c; flex-shrink: 0; margin-top: 2px; }
+    .cf-cta { background: #d42b2b; color: #fff; font-size: 2rem; font-weight: 700; padding: 28px 60px; border-radius: 5px; display: inline-block; position: relative; z-index: 1; box-shadow: 0 0 80px rgba(212,43,43,.4); }
+    .cf-note { font-size: 1.2rem; color: rgba(255,255,255,.3); margin-top: 16px; position: relative; z-index: 1; }
+
+    [contenteditable="true"] { outline: 1px dashed rgba(212,43,43,.4); }
+    [contenteditable="true"]:focus { outline: 1px solid #d42b2b; background: rgba(212,43,43,.05); }
+
+    @media(max-width:800px) { body { padding: 20px 12px; } }
+  </style>
+</head>
+<body>
+
+<h1>REDスクール ／ 広告クリエイティブ一覧（1080×1080 → 31%縮小表示）</h1>
+<p class="page-note">各クリエイティブはテキストを直接クリックして編集できます。<br>スクリーンショット後、画像編集ツールで書き出してください。</p>
+
+<!-- ═══ A: チェックリスト型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern A ｜ チェックリスト型（カラフル強訴求）</div>
+  <div class="group-desc">参考：Robloxクリエイター広告スタイル。「副業OK・未経験OK・在宅OK」の三点で一瞬で伝える。派手な色で止める。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="ca">
+          <div class="ca-pattern"></div>
+          <div class="ca-badge">
+            <span class="b1" contenteditable="true">期間</span>
+            <span class="b2" contenteditable="true">限定</span>
+            <span class="b3" contenteditable="true">無料開催</span>
+          </div>
+          <div class="ca-eyebrow" contenteditable="true">次世代動画クリエイター養成</div>
+          <div class="ca-tagline" contenteditable="true">
+            始めるなら、<em>今。</em>
+          </div>
+          <div class="ca-headline" contenteditable="true">
+            AI動画で企業から<br>
+            直接<em>受注</em>する<br>
+            仕組みを公開
+          </div>
+          <div class="ca-checks">
+            <div class="ca-check" contenteditable="true">副業OK</div>
+            <div class="ca-check" contenteditable="true">未経験OK</div>
+            <div class="ca-check" contenteditable="true">在宅OK</div>
+            <div class="ca-check" contenteditable="true">課金ゼロ</div>
+          </div>
+          <div class="ca-bottom">
+            <div class="ca-bottom-text" contenteditable="true">🔴 REDスクール 無料説明会・開催中！</div>
+            <div class="ca-bottom-btn" contenteditable="true">今すぐ参加 →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ B: 大数字インパクト型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern B ｜ 大数字インパクト型（収益実績強調）</div>
+  <div class="group-desc">参考：marketer_osaru スタイル。具体的な金額数字で止める。「一度売り上げても翌月はゼロ」の逆説から入る。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cb">
+          <div class="cb-stars"></div>
+          <div class="cb-top">
+            <div class="cb-logo" contenteditable="true">RED SCHOOL</div>
+            <div class="cb-tag" contenteditable="true">次世代動画クリエイター</div>
+          </div>
+          <div class="cb-label" contenteditable="true">受講生の副業収益</div>
+          <div class="cb-pain" contenteditable="true">AIを学んでも稼げなかった期間</div>
+          <div class="cb-nums">
+            <div class="cb-num-main" contenteditable="true">副業<em>月30万</em></div>
+          </div>
+          <div class="cb-subtitle" contenteditable="true">
+            フルリモートで、<em>午前中に終わる</em>仕事で。<br>
+            営業ゼロ・課金ゼロ・未経験OK
+          </div>
+          <div class="cb-points">
+            <div class="cb-point" contenteditable="true">ComfyUIで「生成→納品」するだけ</div>
+            <div class="cb-point" contenteditable="true">企業から直接AI動画案件を受注</div>
+            <div class="cb-point" contenteditable="true">映画監督・谷内田が直接指導</div>
+            <div class="cb-point" contenteditable="true">最短1ヶ月で初案件参画</div>
+          </div>
+          <div class="cb-cta-bar">
+            <div class="cb-cta-text" contenteditable="true">無料説明会に参加する →</div>
+            <div class="cb-cta-note" contenteditable="true">ZOOM ／ この場での販売なし</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ C: 写真背景＋ベネフィット型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern C ｜ 写真背景＋ベネフィット型（上昇・憧れイメージ）</div>
+  <div class="group-desc">参考：オンライン国内留学広告スタイル。人物写真＋「なりたい姿」のチェックリスト。行動喚起バー。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cc">
+          <div class="cc-top">
+            <div class="cc-logo" contenteditable="true">RED SCHOOL ／ RED MAKER株式会社</div>
+          </div>
+          <div class="cc-eyebrow">
+            <span contenteditable="true">置き去りにした</span>
+            <span class="cc-hl" contenteditable="true">自由な働き方</span>
+            <span contenteditable="true">をもう一度</span>
+          </div>
+          <div class="cc-headline" contenteditable="true">
+            次世代動画クリエイターで、<em>会社不要</em>になる。
+          </div>
+          <ul class="cc-benefits">
+            <li contenteditable="true"><strong>フルリモートで</strong>働きながら月30万を稼ぎたい</li>
+            <li contenteditable="true"><strong>映像×AI</strong>で自分の可能性を広げたい</li>
+            <li contenteditable="true">出社・営業なしで<strong>企業から直接受注</strong>したい</li>
+            <li contenteditable="true">副業から始めて<strong>いつか独立したい</strong></li>
+          </ul>
+          <div class="cc-bottom">
+            <div class="cc-bottom-left">
+              <div class="cc-free" contenteditable="true">通常 ¥〇〇,〇〇〇のスクール説明会</div>
+              <div class="cc-price" contenteditable="true">今だけ 完全無料</div>
+            </div>
+            <div class="cc-btn" contenteditable="true">説明会を予約する →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ D: ミニマル＋ハイライト型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern D ｜ ミニマル＋ハイライト型（高品質ブランド感）</div>
+  <div class="group-desc">参考：en AMBI広告スタイル。写真と太文字のシンプルな組み合わせ。カラーバーで核心を強調。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cd">
+          <div class="cd-label" contenteditable="true">映画監督が教える ／ 次世代動画クリエイター養成</div>
+          <div class="cd-headline" contenteditable="true">
+            企業から直接、<span class="cd-hl-bar">AI動画案件</span>を受注する方法を初公開。
+          </div>
+          <div class="cd-sub" contenteditable="true">
+            フルリモート・出社ゼロ・営業ゼロ・課金ゼロ。<br>
+            動画編集未経験でも、最短1ヶ月で初案件。
+          </div>
+          <div class="cd-pills">
+            <div class="cd-pill" contenteditable="true">週1勤務・リモートOK</div>
+            <div class="cd-pill" contenteditable="true">副業から独立まで</div>
+            <div class="cd-pill" contenteditable="true">競合ゼロの市場</div>
+          </div>
+          <div class="cd-cta" contenteditable="true">無料説明会に参加する</div>
+          <div class="cd-logo" contenteditable="true">RED MAKER Inc.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ E: 問いかけ＋LINE誘導型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern E ｜ 問いかけ＋LINE誘導型（会社員の本音）</div>
+  <div class="group-desc">参考：スケールメディア「X×AIの働き方」スタイル。共感のセリフ吹き出し → 解決策 → LINE登録。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="ce">
+          <div class="ce-eyebrow" contenteditable="true">会社に依存しない生き方に憧れるあなたへ</div>
+          <div class="ce-hook" contenteditable="true">
+            AIが発達したのに、<em>なぜかまだ出社している</em>。
+          </div>
+          <div class="ce-bubbles">
+            <div class="ce-bubble" contenteditable="true">
+              「AIを学んだけど、結局<b>何に使えばいいかわからない</b>まま終わった…」
+            </div>
+            <div class="ce-bubble" contenteditable="true">
+              「フリーランスになりたいけど、<b>営業が怖くてできない</b>…」
+            </div>
+            <div class="ce-bubble" contenteditable="true">
+              「副業で月30万稼いで、<em>いつか会社を辞めたい</em>と思ってる…」
+            </div>
+          </div>
+          <div class="ce-divider"></div>
+          <div class="ce-answer" contenteditable="true">
+            そんなあなたに知ってほしい、<br>
+            <em>「次世代動画クリエイター」という働き方</em>
+          </div>
+          <div class="ce-cta" contenteditable="true">
+            無料説明会の詳細はこちら
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ F: プレミアム訴求型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern F ｜ プレミアム訴求型（高単価・未来へのビジョン）</div>
+  <div class="group-desc">参考：AIビジネス研究所「月商1,000万円超」スタイル。金×黒の高級感。大きな数字と「積み上げ型」の概念。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cf">
+          <div class="cf-line"></div>
+          <div class="cf-glow"></div>
+          <div class="cf-eyebrow" contenteditable="true">RED SCHOOL ／ 次世代動画クリエイター養成</div>
+          <div class="cf-pre" contenteditable="true">副業感覚のまま</div>
+          <div class="cf-bignum" contenteditable="true">月収<em>30万</em><span class="cf-bignum-unit">〜</span></div>
+          <div class="cf-sub" contenteditable="true">
+            AIが稼ぎ続ける<em>「積み上げ型」</em>収益モデル。<br>
+            競合ゼロの市場で、企業から直接受注し続ける。
+          </div>
+          <div class="cf-points">
+            <div class="cf-point"><span class="cf-point-icon">◆</span><span contenteditable="true">最短1ヶ月で企業案件に参画できる仕組み</span></div>
+            <div class="cf-point"><span class="cf-point-icon">◆</span><span contenteditable="true">フルリモート完結・出社ゼロ・営業ゼロ</span></div>
+            <div class="cf-point"><span class="cf-point-icon">◆</span><span contenteditable="true">毎月のAIツール課金ゼロで利益率が落ちない</span></div>
+            <div class="cf-point"><span class="cf-point-icon">◆</span><span contenteditable="true">テレビ局・映画館から依頼が来る、競合ゼロ市場</span></div>
+          </div>
+          <div class="cf-cta" contenteditable="true">無料説明会に参加する →</div>
+          <div class="cf-note" contenteditable="true">ZOOM開催 ／ 完全無料 ／ この場での販売は一切ありません</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

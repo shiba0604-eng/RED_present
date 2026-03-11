@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#b82219;--ink:#1a1a1a;--body:#404040;--muted:#909090;
+      --border:#e2e0dc;--bg:#f8f7f5;--white:#ffffff;--navy:#0a1628;
+      --green:#2c6e31;--amber:#8a5a00;
+    }
+    html,body{height:100%;background:#e8e6e2;font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;
+      display:flex;align-items:center;gap:12px;background:rgba(26,26,26,.9);backdrop-filter:blur(12px);
+      padding:10px 20px;border-radius:40px}
+    .nav-btn{width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;font-size:1rem;transition:.2s}
+    .nav-btn.prev{background:rgba(255,255,255,.12);color:#fff}
+    .nav-btn.next{background:var(--red);color:#fff}
+    .nav-btn:hover{opacity:.8}
+    .nav-counter{color:rgba(255,255,255,.5);font-size:.72rem;font-weight:700;min-width:52px;text-align:center}
+    .nav-dots{display:flex;gap:6px}
+    .nav-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+    .nav-dot.active{background:var(--red);width:20px;border-radius:3px}
+    .nav-edit{height:28px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);
+      background:transparent;color:rgba(255,255,255,.45);cursor:pointer;font-size:.62rem;
+      font-weight:700;letter-spacing:.06em;transition:.2s;white-space:nowrap}
+    .nav-edit.on{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.45);color:#fcd34d}
+    .edit-mode [contenteditable=true]{outline:1.5px dashed rgba(251,191,36,.4)!important;border-radius:2px;cursor:text}
+    .edit-mode [contenteditable=true]:hover{outline-color:rgba(251,191,36,.85)!important;background:rgba(251,191,36,.04)}
+    .edit-mode [contenteditable=true]:focus{outline:2px solid #fcd34d!important;background:rgba(251,191,36,.06);outline-offset:1px}
+    .edit-toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:200;
+      background:rgba(26,26,26,.92);color:#fcd34d;padding:7px 20px;border-radius:24px;
+      font-size:.68rem;font-weight:700;letter-spacing:.06em;pointer-events:none;
+      opacity:0;transition:opacity .3s}
+    .viewer{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px 20px 80px}
+    .slides-wrap{width:1280px}
+    .slide{width:1280px;min-height:720px;display:none;flex-direction:column;
+      background:var(--white);box-shadow:0 4px 32px rgba(0,0,0,.14),0 1px 4px rgba(0,0,0,.08)}
+    .slide.active{display:flex}
+    /* ヘッダーバー */
+    .slide-header{display:flex;align-items:center;justify-content:space-between;
+      padding:14px 48px;border-bottom:1px solid var(--border)}
+    .slide-header-left{display:flex;align-items:center;gap:16px}
+    .chap-num{font-family:'Noto Serif JP',serif;font-size:1.5rem;font-weight:900;
+      color:var(--red);line-height:1}
+    .chap-title{font-size:.62rem;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+    .doc-title{font-size:.6rem;color:var(--muted);letter-spacing:.06em}
+    /* フッター */
+    .slide-footer{display:flex;justify-content:space-between;align-items:center;
+      padding:10px 48px;background:var(--bg);border-top:1px solid var(--border)}
+    .slide-footer span{font-size:.58rem;color:var(--muted);letter-spacing:.06em}
+    /* ラベル */
+    .label-sm{font-size:.55rem;font-weight:700;letter-spacing:.2em;color:var(--muted);display:block}
+    .tag-red{display:inline-block;padding:2px 10px;background:rgba(184,34,25,.08);
+      color:var(--red);border:1px solid rgba(184,34,25,.2);font-size:.6rem;font-weight:700;letter-spacing:.06em}
+    /* ポイントスライド共通 */
+    .pt-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0}
+    .pt-left{padding:40px 52px;border-right:1px solid var(--border)}
+    .pt-right{padding:40px 52px;background:var(--bg)}
+    .pt-num{font-family:'Noto Serif JP',serif;font-size:5.5rem;font-weight:900;
+      color:var(--red);opacity:.07;line-height:1;margin-bottom:-16px;letter-spacing:-.05em}
+    .pt-label{font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:8px}
+    .pt-title{font-family:'Noto Serif JP',serif;font-size:1.3rem;font-weight:900;
+      color:var(--ink);line-height:1.4;margin-bottom:18px}
+    .pt-why{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--red);
+      padding:14px 18px;font-size:.78rem;color:var(--body);line-height:1.9;margin-bottom:12px}
+    .pt-note{background:#fffbf0;border:1px solid #e8d98a;padding:10px 14px;
+      font-size:.72rem;color:var(--amber);line-height:1.75}
+    /* チェックリスト */
+    .ck-section{font-size:.56rem;font-weight:700;letter-spacing:.16em;color:var(--muted);
+      margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+    .ck-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+    .ck-row:last-child{border-bottom:none}
+    .ck-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:.6rem;font-weight:700;flex-shrink:0;margin-top:1px}
+    .ck-icon.ok{background:var(--green);color:#fff}
+    .ck-icon.ng{background:#c62828;color:#fff}
+    .ck-text{font-size:.78rem;color:var(--body);line-height:1.72}
+    .ck-text strong{color:var(--ink)}
+    /* プロのやり方ボックス */
+    .pro-box{background:var(--white);border:1px solid var(--border);padding:14px 18px;margin-top:16px}
+    .pro-box-label{font-size:.54rem;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+    .pro-box-text{font-size:.75rem;color:var(--body);line-height:1.8}
+  </style>
+</head>
+<body>
+<div class="edit-toast" id="toast"></div>
+<div class="nav">
+  <button class="nav-btn prev" onclick="changeSlide(-1)">‹</button>
+  <div class="nav-dots" id="dots"></div>
+  <span class="nav-counter" id="counter">1 / 9</span>
+  <button class="nav-btn next" onclick="changeSlide(1)">›</button>
+  <div style="width:1px;height:20px;background:rgba(255,255,255,.15)"></div>
+  <button class="nav-edit" id="editBtn" onclick="toggleEdit()">✏ 編集</button>
+</div>
+<div class="viewer"><div class="slides-wrap">
+
+<!-- ══ 01: 表紙 ══ -->
+<div class="slide active" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 420px;gap:0">
+
+    <div style="padding:60px 64px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--border)">
+      <div>
+        <div style="margin-bottom:28px">
+          <span class="tag-red">登録者限定プレゼント</span>
+        </div>
+        <div class="label-sm" style="margin-bottom:14px">AI CREATOR PROFESSIONAL KNOWLEDGE</div>
+        <h1 style="font-family:'Noto Serif JP',serif;font-size:2.4rem;font-weight:900;color:var(--ink);line-height:1.2;margin-bottom:12px">
+          企業がAI動画クリエイターに<br>依頼する前に確認する
+        </h1>
+        <div style="font-family:'Noto Serif JP',serif;font-size:3rem;font-weight:900;color:var(--red);line-height:1;margin-bottom:24px">「5つのポイント」</div>
+        <div style="width:48px;height:2px;background:var(--red);margin-bottom:24px"></div>
+        <p style="font-size:.82rem;color:var(--body);line-height:1.95;max-width:500px">
+          企業側が「依頼したい」と思えるクリエイターには、スキル以外に共通した<strong style="color:var(--ink)">5つの条件</strong>があります。<br>
+          これを知っているだけで、同じスキルでも「選ばれる側」と「選ばれない側」に分かれます。
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--border)">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:rgba(255,255,255,.5);flex-shrink:0">YD</div>
+        <div>
+          <div style="font-size:.75rem;font-weight:700;color:var(--ink)">谷内田 彰久（やちだ）</div>
+          <div style="font-size:.62rem;color:var(--muted)">映画監督・生成AI動画プロデューサー</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg);padding:60px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <div class="label-sm" style="margin-bottom:4px">POINT INDEX</div>
+      <div style="display:flex;flex-direction:column;gap:1px">
+        <div style="display:grid;grid-template-columns:44px 1fr;border:1px solid var(--border);background:var(--white)">
+          <div style="background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:.85rem;font-weight:900;color:#fff;padding:14px 0">1</div>
+          <div style="padding:14px 18px">
+            <div style="font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:2px">DATA SECURITY</div>
+            <div style="font-size:.8rem;font-weight:700;color:var(--ink)">データ管理・情報漏洩リスク</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;border:1px solid var(--border);background:var(--white)">
+          <div style="background:rgba(184,34,25,.7);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:.85rem;font-weight:900;color:#fff;padding:14px 0">2</div>
+          <div style="padding:14px 18px">
+            <div style="font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:2px">IP & COPYRIGHT</div>
+            <div style="font-size:.8rem;font-weight:700;color:var(--ink)">著作権・知的財産権</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;border:1px solid var(--border);background:var(--white)">
+          <div style="background:rgba(184,34,25,.5);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:.85rem;font-weight:900;color:#fff;padding:14px 0">3</div>
+          <div style="padding:14px 18px">
+            <div style="font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:2px">PORTFOLIO & QUALITY</div>
+            <div style="font-size:.8rem;font-weight:700;color:var(--ink)">実績・制作品質</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;border:1px solid var(--border);background:var(--white)">
+          <div style="background:rgba(184,34,25,.35);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:.85rem;font-weight:900;color:#fff;padding:14px 0">4</div>
+          <div style="padding:14px 18px">
+            <div style="font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:2px">COMMUNICATION</div>
+            <div style="font-size:.8rem;font-weight:700;color:var(--ink)">修正対応・報告の質</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:44px 1fr;border:1px solid var(--border);background:var(--white)">
+          <div style="background:rgba(184,34,25,.2);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP',serif;font-size:.85rem;font-weight:900;color:var(--red);padding:14px 0">5</div>
+          <div style="padding:14px 18px">
+            <div style="font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:2px">BUSINESS FLOW</div>
+            <div style="font-size:.8rem;font-weight:700;color:var(--ink)">見積・契約・請求書</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>無断転載禁止</span>
+  </div>
+</div>
+
+<!-- ══ 02: はじめに ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num">00</div>
+      <div class="chap-title">INTRODUCTION ／ はじめに</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0">
+    <div style="padding:44px 52px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center">
+      <div style="font-family:'Noto Serif JP',serif;font-size:.7rem;font-weight:700;color:var(--red);letter-spacing:.12em;margin-bottom:16px">なぜこの知識が重要なのか</div>
+      <h2 style="font-family:'Noto Serif JP',serif;font-size:1.55rem;font-weight:900;color:var(--ink);line-height:1.35;margin-bottom:20px">
+        「AI動画を作れる人を探しているのに、<br>なかなか見つからない」
+      </h2>
+      <p style="font-size:.8rem;color:var(--body);line-height:1.95;margin-bottom:14px">
+        これは、企業の担当者からよく聞く言葉です。一方で個人クリエイターからは「どこで仕事をとればいいかわからない」という声を聞きます。
+      </p>
+      <p style="font-size:.8rem;color:var(--body);line-height:1.95">
+        このギャップの正体は、<strong style="color:var(--ink)">「企業が何を重視しているか」をクリエイター側が知らないこと</strong>にあります。スキルより先に確認される条件が、実は5つあります。
+      </p>
+    </div>
+    <div style="padding:44px 52px;background:var(--bg);display:flex;flex-direction:column;justify-content:center">
+      <div class="label-sm" style="margin-bottom:16px">この資料を読むと</div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--border)">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px"></div>
+          <div style="font-size:.8rem;color:var(--body);line-height:1.7">「なぜ企業から選ばれなかったのか」の理由が腑に落ちる</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--border)">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px"></div>
+          <div style="font-size:.8rem;color:var(--body);line-height:1.7">商談の場で「何を準備していけばいいか」が具体的にわかる</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--border)">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px"></div>
+          <div style="font-size:.8rem;color:var(--body);line-height:1.7">同じスキルレベルでも「単価の差」が生まれる理由がわかる</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px"></div>
+          <div style="font-size:.8rem;color:var(--body);line-height:1.7">企業担当者が「安心して任せられる」と感じる相手の共通点がわかる</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>はじめに</span>
+  </div>
+</div>
+
+<!-- ══ 03: POINT 1 ── データ管理 ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num" style="font-size:1.1rem;color:var(--muted)">POINT</div>
+      <div class="chap-num" style="margin-left:-4px">01</div>
+      <div class="chap-title">DATA SECURITY ／ データ管理・情報漏洩リスク</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div class="pt-grid">
+    <div class="pt-left">
+      <div class="pt-num">01</div>
+      <div class="pt-label">POINT 1 ／ DATA SECURITY</div>
+      <div class="pt-title">「どのツール・サーバーを<br>使っていますか？<br>情報は外部に漏れませんか？」</div>
+      <div class="pt-why">
+        企業は発売前の新商品・未公開のキャンペーン情報など<strong>機密データを扱います</strong>。ChatGPTやMidjourneyなどの「クラウド型AI」にこれらを入力すると、そのデータがAIの学習に使われる可能性があります。<br><br>
+        企業担当者が最も恐れているのは<strong>「情報漏洩事故」</strong>です。リスクがある相手には依頼しません。
+      </div>
+      <div class="pt-note">⚠️ 「ChatGPTで作っています」と答えると、多くの場合その時点で候補から外れます。</div>
+    </div>
+    <div class="pt-right">
+      <div class="ck-section">企業が求める回答例</div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「自社管理のGPUサーバーを使用しており、入力データは外部に送信されません」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「エンタープライズ契約のAIを使用し、<strong>学習利用OPT OUTを設定</strong>しています」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「機密情報の取り扱い方針を書面で提示できます（NDA締結可）」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ng">✗</div>
+        <div class="ck-text">「ChatGPTやClaudeをそのまま使っています」→ 高単価案件では不可</div>
+      </div>
+      <div class="pro-box">
+        <div class="pro-box-label">PROFESSIONAL INSIGHT</div>
+        <div class="pro-box-text">ローカル環境またはプライベートサーバーで生成AIを動かすことで、この問題はクリアになります。「どのサーバーを使うか」はクリエイターとしての信頼性に直結します。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>POINT 1 ／ データ管理</span>
+  </div>
+</div>
+
+<!-- ══ 04: POINT 2 ── 著作権 ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num" style="font-size:1.1rem;color:var(--muted)">POINT</div>
+      <div class="chap-num" style="margin-left:-4px">02</div>
+      <div class="chap-title">IP & COPYRIGHT ／ 著作権・知的財産権</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div class="pt-grid">
+    <div class="pt-left" style="background:var(--bg)">
+      <div class="pt-num">02</div>
+      <div class="pt-label">POINT 2 ／ IP & COPYRIGHT</div>
+      <div class="pt-title">「著作権・肖像権・商標権は<br>クリアできますか？<br>第三者のIPを使用していませんか？」</div>
+      <div class="pt-why">
+        有名人の顔・人気キャラクター・既存楽曲などを無断で使ったAI動画は、<strong>法的トラブルの直接原因</strong>になります。Netflixも制作パートナーに対し「著作権を侵害しないこと」「特定作品を模倣しないこと」を公式ガイドラインで明示しています。
+      </div>
+      <div class="pt-note">💡 SNSで拡散されるディープフェイク映像やアニメキャラのAI動画は、企業案件では絶対NGです。</div>
+    </div>
+    <div class="pt-right">
+      <div class="ck-section">権利関係をクリアする回答例</div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「使用するAI生成素材はすべて<strong>商用利用可能なものです</strong>。第三者IPは使用しません」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「<strong>学習データの権利についても</strong>、商用ライセンスが確認できるツールのみ使用しています」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「Netflixのガイドライン（5つのチェック項目）に準拠した制作フローを取っています」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ng">✗</div>
+        <div class="ck-text">「人気キャラクターに似せて作れます」→ 即アウト、提案以前に信頼を失います</div>
+      </div>
+      <div class="pro-box">
+        <div class="pro-box-label">PROFESSIONAL INSIGHT</div>
+        <div class="pro-box-text">制作フロー自体を「権利クリア済みのワークフロー」で設計することが重要です。「何がOKで何がNGか」の判断基準を言語化できるかどうかで、信頼度が大きく変わります。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>POINT 2 ／ 著作権・権利</span>
+  </div>
+</div>
+
+<!-- ══ 05: POINT 3 ── 実績・品質 ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num" style="font-size:1.1rem;color:var(--muted)">POINT</div>
+      <div class="chap-num" style="margin-left:-4px">03</div>
+      <div class="chap-title">PORTFOLIO ／ 実績・制作品質</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div class="pt-grid">
+    <div class="pt-left">
+      <div class="pt-num">03</div>
+      <div class="pt-label">POINT 3 ／ PORTFOLIO & QUALITY</div>
+      <div class="pt-title">「企業向けのAI動画制作実績を<br>見せてもらえますか？」</div>
+      <div class="pt-why">
+        企業が求める動画は「SNSでバズる動画」ではありません。<strong>ブランドを守り、ビジネス成果につながる動画</strong>です。「すごいAI動画が作れます」と言っても、ビジネス用途での実績がなければ信頼されません。
+      </div>
+      <div class="pt-note">💡 「TikTokで10万再生されました」は、企業向けの実績にはなりません。求められるのは「目的達成の実績」です。</div>
+    </div>
+    <div class="pt-right">
+      <div class="ck-section">実績・ポートフォリオの正しい見せ方</div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「<strong>企業PR動画・社内研修動画</strong>の制作実績があります（ポートフォリオご提示可）」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「実績はまだ少ないですが、<strong>プロ監修のデモリール</strong>をご覧いただけます」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「大型プロジェクトへの参加実績があります（制作チームとして参加）」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ng">✗</div>
+        <div class="ck-text">「これが初めての案件です（一人で）」→ 個人実績がゼロなら「チームとして受ける」形を先に整える</div>
+      </div>
+      <div class="pro-box">
+        <div class="pro-box-label">PROFESSIONAL INSIGHT</div>
+        <div class="pro-box-text">個人実績がゼロでも、「チームの実績」を持つ組織の一員として提案できれば、その問題はクリアになります。最初から「一人で受ける」必要はありません。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>POINT 3 ／ 実績・品質</span>
+  </div>
+</div>
+
+<!-- ══ 06: POINT 4 ── 修正対応 ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num" style="font-size:1.1rem;color:var(--muted)">POINT</div>
+      <div class="chap-num" style="margin-left:-4px">04</div>
+      <div class="chap-title">COMMUNICATION ／ 修正対応・報告の質</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div class="pt-grid">
+    <div class="pt-left" style="background:var(--bg)">
+      <div class="pt-num">04</div>
+      <div class="pt-label">POINT 4 ／ COMMUNICATION</div>
+      <div class="pt-title">「修正・リテイクへの<br>対応スピードと<br>報告はどうですか？」</div>
+      <div class="pt-why">
+        企業の動画制作には<strong>厳しい締め切りとリテイクの繰り返し</strong>があります。「修正に3日かかります」では仕事として成立しません。また担当者が社内で上司に説明できるよう、<strong>進捗報告・修正意図の説明</strong>など丁寧なコミュニケーションも重要です。
+      </div>
+      <div class="pt-note">💡 実際には「技術スキル」より「対応の速さ・報告の丁寧さ」で高評価されるケースが多いです。</div>
+    </div>
+    <div class="pt-right">
+      <div class="ck-section">対応力を示す具体的な提案・回答例</div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「<strong>基本的な修正は24時間以内</strong>に対応します。高速生成環境があるため再生成も素早く行えます」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「週次の進捗報告と方向性確認を都度行い、<strong>最終納品前に必ず承認</strong>をいただきます」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「修正回数○回までは追加費用なし、とした形でのご提案も可能です」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ng">✗</div>
+        <div class="ck-text">「できたら送ります」→ プロセスを事前に設計し、書面で明示することが重要</div>
+      </div>
+      <div class="pro-box">
+        <div class="pro-box-label">PROFESSIONAL INSIGHT</div>
+        <div class="pro-box-text">進捗報告書・修正依頼書・納品チェックリストをあらかじめ準備しておくことで、「プロと仕事をしている」という安心感を与えられます。クライアントワークのテンプレート化が重要です。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>POINT 4 ／ 修正対応</span>
+  </div>
+</div>
+
+<!-- ══ 07: POINT 5 ── 見積・契約 ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num" style="font-size:1.1rem;color:var(--muted)">POINT</div>
+      <div class="chap-num" style="margin-left:-4px">05</div>
+      <div class="chap-title">BUSINESS FLOW ／ 見積・契約・請求書</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div class="pt-grid">
+    <div class="pt-left">
+      <div class="pt-num">05</div>
+      <div class="pt-label">POINT 5 ／ BUSINESS FLOW</div>
+      <div class="pt-title">「見積書・契約書・請求書を<br>発行できますか？」</div>
+      <div class="pt-why">
+        企業が外部に発注する際、必ず<strong>社内承認プロセス</strong>があります。「見積書」「業務委託契約書」「請求書」が発行できないと、経理・法務的に取引ができません。<strong>個人・フリーランスでも、書類を整えることは必須条件</strong>です。
+      </div>
+      <div class="pt-note">💡 freee・Misocaなどの無料ツールで即日発行できます。インボイス番号の取得も忘れずに。</div>
+    </div>
+    <div class="pt-right">
+      <div class="ck-section">ビジネス書類の対応力を示す回答例</div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「見積書・業務委託契約書・請求書の発行が可能です。<strong>インボイス登録事業者</strong>です」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「初回打合せ後、<strong>3営業日以内</strong>に見積書をご提示します」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ok">✓</div>
+        <div class="ck-text">「業務委託契約のひな形をご用意しています。貴社のひな形への対応も可能です」</div>
+      </div>
+      <div class="ck-row">
+        <div class="ck-icon ng">✗</div>
+        <div class="ck-text">「個人なので請求書は出せません」→ freee等に登録すれば今日から解決できる問題</div>
+      </div>
+      <div class="pro-box">
+        <div class="pro-box-label">PROFESSIONAL INSIGHT</div>
+        <div class="pro-box-text">見積書・業務委託契約書・請求書はテンプレートを1度作れば、あとはコピーして使い回すだけです。「書類が出せないクリエイター」は、そもそも選考対象から外れます。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>POINT 5 ／ 見積・契約</span>
+  </div>
+</div>
+
+<!-- ══ 08: まとめ ══ -->
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-header-left">
+      <div class="chap-num">06</div>
+      <div class="chap-title">SUMMARY ／ まとめ</div>
+    </div>
+    <div class="doc-title">企業がAI動画クリエイターに依頼する前に確認する5つのポイント</div>
+  </div>
+  <div style="flex:1;padding:40px 52px">
+    <h2 style="font-family:'Noto Serif JP',serif;font-size:1.3rem;font-weight:900;color:var(--ink);margin-bottom:6px">5つのポイント ─ 早見表</h2>
+    <p style="font-size:.72rem;color:var(--muted);margin-bottom:24px">「全部を今日から始める必要はない」。まず知ること、次に整えること。</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px">
+      <div style="border:1px solid var(--border);background:var(--bg)">
+        <div style="background:var(--red);padding:10px 14px">
+          <div style="font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;color:#fff;line-height:1">01</div>
+          <div style="font-size:.6rem;color:rgba(255,255,255,.75);margin-top:2px">データ管理</div>
+        </div>
+        <div style="padding:14px">
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:6px">情報漏洩対策</div>
+          <div style="font-size:.65rem;color:var(--muted);line-height:1.7">ローカル/プライベートサーバーで生成することで解決</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);background:var(--bg)">
+        <div style="background:rgba(184,34,25,.78);padding:10px 14px">
+          <div style="font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;color:#fff;line-height:1">02</div>
+          <div style="font-size:.6rem;color:rgba(255,255,255,.75);margin-top:2px">著作権</div>
+        </div>
+        <div style="padding:14px">
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:6px">権利クリア</div>
+          <div style="font-size:.65rem;color:var(--muted);line-height:1.7">使用する全素材のライセンスを確認・文書化する</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);background:var(--bg)">
+        <div style="background:rgba(184,34,25,.56);padding:10px 14px">
+          <div style="font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;color:#fff;line-height:1">03</div>
+          <div style="font-size:.6rem;color:rgba(255,255,255,.75);margin-top:2px">実績・品質</div>
+        </div>
+        <div style="padding:14px">
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:6px">ポートフォリオ</div>
+          <div style="font-size:.65rem;color:var(--muted);line-height:1.7">個人実績ゼロでも「チームの実績」を活用できる</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);background:var(--bg)">
+        <div style="background:rgba(184,34,25,.34);padding:10px 14px">
+          <div style="font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;color:rgba(255,255,255,.9);line-height:1">04</div>
+          <div style="font-size:.6rem;color:rgba(255,255,255,.6);margin-top:2px">修正対応</div>
+        </div>
+        <div style="padding:14px">
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:6px">コミュニケーション</div>
+          <div style="font-size:.65rem;color:var(--muted);line-height:1.7">テンプレートと高速生成環境で対応スピードを上げる</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);background:var(--bg)">
+        <div style="background:rgba(184,34,25,.15);padding:10px 14px;border-bottom:1px solid var(--border)">
+          <div style="font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;color:var(--red);line-height:1">05</div>
+          <div style="font-size:.6rem;color:var(--red);opacity:.6;margin-top:2px">見積・契約</div>
+        </div>
+        <div style="padding:14px">
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:6px">書類の整備</div>
+          <div style="font-size:.65rem;color:var(--muted);line-height:1.7">見積・契約・請求書テンプレートを今日のうちに準備</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--red);padding:18px 24px;display:flex;align-items:flex-start;gap:16px">
+      <div style="font-family:'Noto Serif JP',serif;font-size:1.5rem;font-weight:900;color:var(--red);flex-shrink:0;line-height:1;margin-top:2px">"</div>
+      <div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--ink);line-height:1.6;margin-bottom:4px">これらを一人でゼロから揃えるのは大変ですが、「正しい環境と仲間」があれば、最初から全部クリアした状態でスタートできます。</div>
+        <div style="font-size:.7rem;color:var(--muted)">「知っている」だけで大きく変わります。次は「実際に動く」だけです。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント</span>
+    <span>まとめ</span>
+  </div>
+</div>
+
+<!-- ══ 09: 次のステップ ══ -->
+<div class="slide">
+  <div style="height:5px;background:var(--red)"></div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 400px;gap:0">
+    <div style="padding:56px 64px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center">
+      <div class="label-sm" style="margin-bottom:16px">NEXT STEP</div>
+      <h2 style="font-family:'Noto Serif JP',serif;font-size:1.6rem;font-weight:900;color:var(--ink);line-height:1.3;margin-bottom:20px">
+        「知識」を持つだけでなく<br>「動ける環境」を手に入れる
+      </h2>
+      <p style="font-size:.82rem;color:var(--body);line-height:1.95;margin-bottom:20px">
+        この5つのポイントを「知っている」のと「実際に整えた状態でいる」のでは、大きな差があります。
+      </p>
+      <p style="font-size:.82rem;color:var(--body);line-height:1.95;margin-bottom:28px">
+        無料WEB説明会では、<strong>「企業案件を取るための全フロー」</strong>を公開しています。セキュリティ対応の制作環境・権利クリアなワークフロー・実際の提案書の見せ方まで、具体的な話をします。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px">
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--body)"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span>参加費無料、1時間</div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--body)"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span>参加者限定で「0→3ヶ月ロードマップ」資料をプレゼント</div>
+        <div style="display:flex;gap:10px;align-items:flex-start;font-size:.78rem;color:var(--body)"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span>個別相談の時間を確保しています</div>
+      </div>
+      <div style="background:var(--ink);color:#fff;padding:14px 28px;display:inline-block;font-weight:700;font-size:.82rem;cursor:pointer;width:fit-content">
+        無料WEB説明会を確認する →
+      </div>
+    </div>
+    <div style="background:var(--bg);padding:56px 44px;display:flex;flex-direction:column;justify-content:center">
+      <div class="label-sm" style="margin-bottom:20px">AUTHOR</div>
+      <img src="images/谷内田さん公式.png" alt="谷内田 彰久" style="width:80px;height:80px;border-radius:50%;border:2px solid var(--border);object-fit:cover;margin-bottom:16px;background:var(--border)" onerror="this.style.display='none'">
+      <div style="font-family:'Noto Serif JP',serif;font-size:1.1rem;font-weight:900;color:var(--ink);margin-bottom:3px">谷内田 彰久</div>
+      <div style="font-size:.6rem;color:var(--muted);letter-spacing:.1em;margin-bottom:16px">AKIHISA YACHIDA</div>
+      <div style="font-size:.7rem;color:var(--body);line-height:1.85;margin-bottom:20px">
+        映画監督・生成AI動画プロデューサー<br>
+        Netflix・AmazonPrime・イオンシネマ等への<br>AI動画制作実績
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:16px">
+        <div class="label-sm" style="margin-bottom:8px">説明会でお伝えすること</div>
+        <div style="font-size:.7rem;color:var(--body);line-height:1.85">
+          ・企業案件の実際の取り方<br>
+          ・セキュアな制作環境の作り方<br>
+          ・提案書・書類の準備方法<br>
+          ・個別相談（参加者限定）
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>企業がAI動画クリエイターに依頼する前に確認する5つのポイント ／ 無断転載禁止</span>
+    <span>谷内田 彰久</span>
+  </div>
+</div>
+
+</div></div>
+<script>
+  const slides=document.querySelectorAll('.slide'),counter=document.getElementById('counter'),dots=document.getElementById('dots');
+  let c=0;
+  slides.forEach((_,i)=>{const d=document.createElement('div');d.className='nav-dot'+(i===0?' active':'');d.onclick=()=>goTo(i);dots.appendChild(d);});
+  function goTo(n){slides[c].classList.remove('active');dots.children[c].classList.remove('active');c=Math.max(0,Math.min(n,slides.length-1));slides[c].classList.add('active');dots.children[c].classList.add('active');counter.textContent=(c+1)+' / '+slides.length;window.scrollTo({top:0,behavior:'smooth'});}
+  function changeSlide(d){goTo(c+d);}
+  document.addEventListener('keydown',e=>{
+    if(document.activeElement&&document.activeElement.isContentEditable)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')changeSlide(1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp')changeSlide(-1);
+    if((e.ctrlKey||e.metaKey)&&e.key==='e'){e.preventDefault();toggleEdit();}
+  });
+
+  /* ── 編集モード ── */
+  let editMode=false;
+  const editBtn=document.getElementById('editBtn');
+  const toast=document.getElementById('toast');
+  const SELS='h1,h2,h3,h4,p,li,span.label-sm,span.tag-red,.ck-text,.pt-title,.pt-why,.pt-note,.pro-box-text,.chap-title,.doc-title,.month-title,.month-week,.slide-label';
+
+  function toggleEdit(){
+    editMode=!editMode;
+    editBtn.classList.toggle('on',editMode);
+    editBtn.textContent=editMode?'✓ 編集中':'✏ 編集';
+    document.body.classList.toggle('edit-mode',editMode);
+    document.querySelectorAll('.slide '+SELS).forEach(el=>{
+      if(editMode){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');}
+      else el.removeAttribute('contenteditable');
+    });
+    showToast(editMode?'編集モード ON — テキストをクリックして直接編集できます':'編集モード OFF');
+  }
+
+  function showToast(msg){
+    toast.textContent=msg;toast.style.opacity='1';
+    clearTimeout(toast._t);toast._t=setTimeout(()=>toast.style.opacity='0',2400);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ウェビナー型ビデオファネル設計書 | RED SCHOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#b82219;--ink:#1c1c1c;--body:#3d3d3d;--muted:#888;
+      --border:#e2ddd7;--bg:#f8f6f3;--cream:#fdf9f5;--white:#fff;
+      --line:#06c755;--navy:#0a1628;--gold:#c9963a;
+      --track-a:#c94040;--track-b:#1565c0;--video:#6a1b9a;
+    }
+    body{font-family:'Noto Sans JP',sans-serif;background:#e8e4de;color:var(--ink);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:960px;margin:0 auto;padding:40px 24px}
+
+    /* カード */
+    .card{background:var(--white);border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:28px;overflow:hidden}
+    .card-head{padding:16px 26px;display:flex;align-items:center;gap:12px}
+    .card-head.navy{background:var(--navy)}
+    .card-head.red{background:var(--red)}
+    .card-head.line-green{background:var(--line)}
+    .card-head.video-purple{background:var(--video)}
+    .card-head.track-a{background:var(--track-a)}
+    .card-head.track-b{background:var(--track-b)}
+    .card-head.gold{background:linear-gradient(90deg,#7a5218,var(--gold),#7a5218)}
+    .card-head-num{font-size:1.4rem;font-weight:900;color:rgba(255,255,255,.3);font-family:'Noto Serif JP',serif;min-width:28px;flex-shrink:0}
+    .card-head-label{font-size:.56rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.5);display:block;margin-bottom:2px}
+    .card-head-title{font-size:.92rem;font-weight:700;color:#fff;line-height:1.35}
+    .card-body{padding:26px}
+
+    /* タイムライングリッド */
+    .tl-grid{display:grid;grid-template-columns:88px 1fr;gap:0}
+    .tl-day{padding:12px 12px 12px 0;font-size:.7rem;font-weight:700;color:var(--muted);text-align:right;border-right:2px solid var(--border);position:relative}
+    .tl-day::after{content:'';position:absolute;right:-5px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--border)}
+    .tl-day.active::after{background:var(--red)}
+    .tl-day.video::after{background:var(--video)}
+    .tl-day.open::after{background:var(--gold)}
+    .tl-day.seminar::after{background:var(--track-b)}
+    .tl-content{padding:10px 0 20px 20px}
+    .tl-badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.58rem;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+    .tl-badge.welcome{background:#e8f5e9;color:#2e7d32}
+    .tl-badge.video-badge{background:#f3e5f5;color:var(--video)}
+    .tl-badge.open-badge{background:#fff8e1;color:#e65100}
+    .tl-badge.seminar-badge{background:#e3f2fd;color:var(--track-b)}
+    .tl-badge.track-a-badge{background:#fce4ec;color:var(--track-a)}
+    .tl-badge.track-b-badge{background:#e3f2fd;color:var(--track-b)}
+    .tl-title{font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+    .tl-desc{font-size:.75rem;color:var(--body);line-height:1.75}
+
+    /* メッセージボックス */
+    .msg-block{margin-bottom:20px}
+    .msg-label{font-size:.58rem;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
+    .line-bubble{background:#e8f5e9;border:1px solid #c8e6c9;border-radius:8px;padding:16px 18px;white-space:pre-line;font-size:.83rem;line-height:1.9;color:var(--ink)}
+    .line-bubble.track-a{background:#fce4ec;border-color:#f48fb1}
+    .line-bubble.track-b{background:#e3f2fd;border-color:#90caf9}
+    .timing-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:.65rem;font-weight:700;color:var(--muted);margin-bottom:10px}
+    
+    /* 動画スクリプト */
+    .video-card{border:1.5px solid #ce93d8;border-radius:4px;overflow:hidden;margin-bottom:16px}
+    .video-head{background:var(--video);color:#fff;padding:12px 18px;font-size:.82rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+    .video-head span{font-size:.65rem;font-weight:400;color:rgba(255,255,255,.55)}
+    .video-body{padding:18px;background:var(--white)}
+    .video-section{margin-bottom:14px}
+    .video-section-title{font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--video);margin-bottom:6px}
+    .video-section-text{font-size:.8rem;color:var(--body);line-height:1.85;white-space:pre-line}
+    
+    /* タグ */
+    .tag{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.58rem;font-weight:700;letter-spacing:.06em;margin-right:4px}
+    .tag.a{background:#fce4ec;color:var(--track-a)}
+    .tag.b{background:#e3f2fd;color:var(--track-b)}
+    .tag.line{background:#e8f5e9;color:#2e7d32}
+    
+    /* 注釈 */
+    .memo{background:#fffde7;border-left:3px solid #fbc02d;padding:10px 14px;font-size:.75rem;color:#5d4037;margin:12px 0;line-height:1.7}
+    .rule{height:1px;background:var(--border);margin:18px 0}
+    .note{background:var(--bg);border:1px solid var(--border);padding:10px 14px;font-size:.72rem;color:var(--muted);line-height:1.7;margin:8px 0}
+
+    /* 2カラム */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+
+    /* ページタイトル */
+    .page-title{background:var(--white);padding:40px 28px 28px;margin-bottom:28px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+    .page-title-label{font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:8px}
+    .page-title h1{font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:900;margin-bottom:6px}
+    .page-title p{font-size:.8rem;color:var(--muted)}
+    .diff-badge{display:inline-block;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;padding:3px 10px;letter-spacing:.08em;margin-bottom:12px}
+    
+    [contenteditable="true"]{outline:1px dashed rgba(184,34,25,.2);border-radius:2px}
+    [contenteditable="true"]:focus{outline:1.5px solid var(--red);background:rgba(184,34,25,.02)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ページタイトル -->
+<div class="page-title">
+  <div class="diff-badge">BOOK LAUNCH とは別の導線</div>
+  <div class="page-title-label">VIDEO WEBINAR FUNNEL</div>
+  <h1>ウェビナー型ビデオファネル<br>完全設計書</h1>
+  <p>広告オプト → 別LINE → 短尺動画3本 → WEB説明会申込 → 当日リマインド<br>
+  Track A（未申込追いかけ）× Track B（申込者リマインド）並行運用</p>
+</div>
+
+<!-- ════ 全体構造の違い ════ -->
+<div class="card">
+  <div class="card-head navy">
+    <div><div class="card-head-label">FUNNEL TYPE COMPARISON</div><div class="card-head-title">ブックローンチとの違い ／ この導線のポジション</div></div>
+  </div>
+  <div class="card-body">
+    <div class="two-col">
+      <div style="border:1.5px solid var(--border);padding:18px">
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:8px">📚 BOOK LAUNCH FUNNEL（既存）</div>
+        <ul style="font-size:.75rem;color:var(--body);line-height:2;padding-left:16px">
+          <li>電子書籍を軸にした「教育型」</li>
+          <li>12日間かけてじっくり育てる</li>
+          <li>読み込んでから説明会へ</li>
+          <li>高関与・長尺コンテンツ向き</li>
+          <li>熟考ユーザー向け</li>
+        </ul>
+      </div>
+      <div style="border:1.5px solid var(--red);padding:18px">
+        <div style="font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--red);margin-bottom:8px">🎬 VIDEO WEBINAR FUNNEL（今回）</div>
+        <ul style="font-size:.75rem;color:var(--body);line-height:2;padding-left:16px">
+          <li>短尺動画を軸にした「スピード型」</li>
+          <li>月オプト→木曜申込解放（3日間）</li>
+          <li>視聴 → 感情が高まったまま申込へ</li>
+          <li>短時間で熱量を上げる</li>
+          <li>即行動ユーザー向け</li>
+        </ul>
+      </div>
+    </div>
+    <div class="memo" style="margin-top:16px">
+      💡 <strong>運用イメージ：</strong>同じ広告からの流入でも「読むのが好きな人」はブックローンチへ、「動画で見たい人」はビデオファネルへ振り分ける、または同時並行で両方を走らせるのが効果的です。
+    </div>
+  </div>
+</div>
+
+<!-- ════ ファネル全体タイムライン ════ -->
+<div class="card">
+  <div class="card-head navy">
+    <div><div class="card-head-label">FULL TIMELINE （月曜オプトの場合）</div><div class="card-head-title">7日間タイムライン ／ 全体の流れ</div></div>
+  </div>
+  <div class="card-body">
+    <div class="tl-grid">
+
+      <div class="tl-day active">月<br><small>Day 0</small></div>
+      <div class="tl-content">
+        <div class="tl-badge welcome">オプト直後</div>
+        <div class="tl-title">広告 → オプト → 本LINE登録</div>
+        <div class="tl-desc">本LINEから<strong>別LINE</strong>（特典専用アカウント）へ誘導。<br>① 別LINEウェルカムメッセージ<br>② 特典（限定PDF／チェックリスト）をプレゼント<br>③ 「明日から3日間、動画をお届けします」と予告</div>
+      </div>
+
+      <div class="tl-day video">火<br><small>Day 1</small></div>
+      <div class="tl-content">
+        <div class="tl-badge video-badge">🎬 動画 #1 配信</div>
+        <div class="tl-title">動画1：「AI動画市場の本当の姿」— 現状認識</div>
+        <div class="tl-desc">尺：5〜8分。コカ・コーラ・Netflix・スーパーボウルの事例で「市場は確実にある」を証明。<br>視聴リンク付きLINEを配信。</div>
+      </div>
+
+      <div class="tl-day video">水<br><small>Day 2</small></div>
+      <div class="tl-content">
+        <div class="tl-badge video-badge">🎬 動画 #2 配信</div>
+        <div class="tl-title">動画2：「3つの壁と突破口」— 問題提起と解決策</div>
+        <div class="tl-desc">尺：5〜8分。なぜ学んでも稼げないのか、3つの壁を映像で解説。<br>「明日、申込フォームを開きます」と予告しWEB説明会への期待を高める。</div>
+      </div>
+
+      <div class="tl-day open">木<br><small>Day 3</small></div>
+      <div class="tl-content">
+        <div class="tl-badge open-badge">🔓 申込解放 ＋ 動画 #3 配信</div>
+        <div class="tl-title">動画3：「環境を手に入れた人たちの実例」— 事例紹介</div>
+        <div class="tl-desc">尺：5〜8分。Kさん・Mさんなど5事例をリアルに紹介。<br>動画視聴後に申込フォームが開く（感情が高まったままCTAへ）。<br><strong>Track A（未申込者）/ Track B（申込者）に分岐開始。</strong></div>
+      </div>
+
+      <div class="tl-day" style="--tl-dot:#c94040">金<br><small>Day 4</small></div>
+      <div class="tl-content">
+        <div class="tl-badge track-a-badge">A：追いかけ①</div><div class="tl-badge track-b-badge">B：リマインド①</div>
+        <div class="tl-title">Track A：まだ申し込んでいない人への追いかけ開始<br>Track B：申込者へ「参加の準備」メッセージ</div>
+        <div class="tl-desc">A → 「まだ見ていますか？」再視聴＋申込リンク<br>B → 「登録ありがとうございます。当日の準備についてお伝えします」</div>
+      </div>
+
+      <div class="tl-day">土<br><small>Day 5</small></div>
+      <div class="tl-content">
+        <div class="tl-badge track-a-badge">A：追いかけ②</div><div class="tl-badge track-b-badge">B：リマインド②</div>
+        <div class="tl-title">A：「残席X名」緊急性の訴求<br>B：「明日が説明会です」前日リマインド</div>
+      </div>
+
+      <div class="tl-day seminar">日<br><small>Day 6</small></div>
+      <div class="tl-content">
+        <div class="tl-badge seminar-badge">🎯 WEB説明会 開催日</div>
+        <div class="tl-title">説明会当日：Track B リマインド × 3通</div>
+        <div class="tl-desc">
+          B-1：朝（8:00）「今日が説明会です」<br>
+          B-2：2時間前「本日XX:XX〜 まもなくです」<br>
+          B-3：<strong>1時間前「あと1時間！参加URLはこちら」</strong>
+        </div>
+      </div>
+
+      <div class="tl-day">月<br><small>Day 7</small></div>
+      <div class="tl-content">
+        <div class="tl-badge track-a-badge">A：最終追いかけ</div>
+        <div class="tl-title">A：説明会は終了。次回案内 or 特別オファー</div>
+        <div class="tl-desc">「今回の説明会は終了しました。次回の先行案内を希望する方はこちら」または個別相談への誘導。</div>
+      </div>
+
+    </div>
+    <div class="memo">⚙️ <strong>Lステップ推奨設定：</strong>木曜（Day 3）の「申込フォーム送信完了」タグを起点にTrack A / Track B を自動で分岐させます。申込者はTrack Aの配信を停止し、Track Bに自動移行。</div>
+  </div>
+</div>
+
+
+<!-- ════ オプト直後・別LINE誘導 ════ -->
+<div class="card">
+  <div class="card-head line-green">
+    <div><div class="card-head-label">DAY 0 ／ 即時配信</div><div class="card-head-title">本LINE → 別LINE誘導 ＋ 特典プレゼント ＋ 動画予告</div></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>本LINEから別LINE（特典・動画配信専用アカウント）へ移動させる。特典を渡すことで返報性を発動し、3日間の動画への期待感を作る。</div>
+
+    <div class="msg-block">
+      <div class="timing-badge">⚡ 登録直後・即時配信（本LINE）</div>
+      <div class="msg-label">💬 本LINEから別LINEへの誘導メッセージ</div>
+      <div class="line-bubble" contenteditable="true">谷内田です！
+
+登録ありがとうございます🙌
+
+特典の受け取りと、
+これからの動画コンテンツ配信は
+こちらの専用アカウントで行います👇
+
+━━━━━━━━━━━━━
+🎁 特典＋動画配信専用LINE
+→ [別LINE公式アカウントURL]
+━━━━━━━━━━━━━
+
+こちらに登録すると、
+
+✅ 限定特典（今すぐプレゼント）
+✅ 明日から3日間の限定動画
+✅ 無料WEB説明会の先行案内
+
+をお届けします。
+
+まずは↑の専用LINEに登録してください。
+
+谷内田</div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="msg-block">
+      <div class="timing-badge">⚡ 別LINE登録直後・即時配信</div>
+      <div class="msg-label">💬 別LINE ウェルカム ＋ 特典配布</div>
+      <div class="line-bubble" contenteditable="true">登録ありがとうございます！
+
+こちらが「AI動画・企業案件獲得」
+特典専用アカウントです。
+
+まず今すぐ受け取れる特典をどうぞ👇
+
+━━━━━━━━━━━━━━
+🎁 限定特典
+「企業がAI動画クリエイターに
+ 依頼する前に確認する5つの質問」
+チェックリスト（PDF）
+→ [特典URL]
+━━━━━━━━━━━━━━
+
+これは、私が実際に企業の担当者から
+「こういう人を探している」と
+ヒアリングした内容をまとめたものです。
+
+---
+
+明日から3日間、
+限定の短い動画をお届けします。
+
+🎬 動画1（明日）：AI動画市場の本当の姿
+🎬 動画2（明後日）：3つの壁と突破口
+🎬 動画3（3日後）：環境を変えた人たちの話
+
+各動画は5〜8分。
+通勤や隙間時間に見られる長さです。
+
+そして3日後の木曜日に、
+無料WEB説明会の申込を開放します。
+
+楽しみにしていてください👀
+
+谷内田</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 動画3本のスクリプト ════ -->
+<div class="card">
+  <div class="card-head video-purple">
+    <div><div class="card-head-label">VIDEO SCRIPTS ／ DAY 1〜3</div><div class="card-head-title">動画コンテンツ 3本 ── 構成 ＋ 台本</div></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">📹 <strong>撮影メモ：</strong>各動画5〜8分。Loom・iPhoneの自撮り・Zoom録画のいずれでも可。背景はシンプルに（白壁・オフィス）。エディターはCapCutで字幕付きが理想。サムネイルは「タイトル文字 ＋ 谷内田さんの顔写真」のシンプル構成。</div>
+
+    <!-- 動画1 -->
+    <div class="video-card">
+      <div class="video-head">🎬 動画 #1「AI動画市場の本当の姿」<span>尺：5〜8分 ／ Day 1（火曜）配信</span></div>
+      <div class="video-body">
+        <div class="video-section">
+          <div class="video-section-title">🎯 この動画の目的</div>
+          <div class="video-section-text">「市場は確実に動いている」という客観的事実を伝え、「今が参入タイミングだ」という確信を持たせる。難しい話ゼロ。数字とストーリーで見せる。</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">📋 構成（時間配分）</div>
+          <div class="video-section-text">00:00〜00:30　冒頭フック（掴み）
+00:30〜02:00　自己紹介（30秒で完結）
+02:00〜04:30　市場の現実（3つのデータで証明）
+04:30〜06:30　日本への波及事例
+06:30〜07:30　次の動画への予告 ＋ CTA</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">📝 台本</div>
+          <div class="video-section-text" contenteditable="true">【冒頭フック 0:00〜0:30】
+「あなたは今、AIを学んでいますか？
+ それとも、もう学ぶのを諦めましたか？
+
+ 今日の動画を最後まで見れば、
+ これからの5年間で、
+ あなたの選択がどれだけ重要だったか
+ わかるようになります。」
+
+【自己紹介 0:30〜2:00】
+「はじめまして、やちだです。
+ 元映画監督として映像業界にいた私が
+ 今、NetflixやAmazonPrime、
+ イオンシネマからAI動画制作を
+ 委託されています。
+
+ 今日は『業界の内側』から見た
+ AI動画市場の現実をお伝えします。
+ ウソ偽りなく話しますね。」
+
+【市場の現実 2:00〜4:30】
+「まず3つの数字を見てください。
+
+ 1つ目。
+ コカ・コーラは2024年のクリスマスCMを
+ AIで制作しました。
+ 制作期間は従来の1年から2ヶ月に短縮。
+ 使ったツールはLuma、Runway、Kling——
+ 今あなたが無料で触れるものです。
+
+ 2つ目。
+ ボストンコンサルティングの調査で
+ 世界のマーケティング担当者71%が
+ 『今後3年で生成AIに15億円以上投資する』
+ と回答しました。
+ 
+ 3つ目。
+ スーパーボウル2026の広告枠、
+ なんと全体の23%がAI関連テーマ。
+ 世界最大の広告ショーケースで
+ 5本に1本がAI案件です。
+
+ これは実験じゃない。
+ 企業が本当のお金を使い始めている証拠です。」
+
+【日本への波及 4:30〜6:30】
+「海外の話だと思いましたか？
+
+ 伊藤園は2023年に日本初のAIタレントCMを公開。
+ PARCO、auの三太郎シリーズでも事例が出ています。
+ 博報堂・電通・サイバーエージェントが
+ AI映像制作を本格導入し始めています。
+
+ そしてNetflixは今、
+ 日本の制作スタジオと包括契約を結び、
+ 年収1億円でAI人材を募集しています。
+
+ でも——採用できる人がいない。
+ これが現実です。」
+
+【次回予告 ＋ CTA 6:30〜7:30】
+「でも、こう思っていませんか。
+ 『自分には関係ない話でしょ』って。
+
+ 明日の動画で、
+ なぜほとんどのAI学習者が
+ この市場にアクセスできないのか、
+ その理由を話します。
+
+ 動画の下のリンクから
+ 明日の通知を受け取ってください。」</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">💬 配信用LINEメッセージ（Day 1）</div>
+          <div class="line-bubble" contenteditable="true" style="margin-top:6px">谷内田です。
+
+🎬 動画 #1 を公開しました。
+
+「AI動画市場の本当の姿」
+— 世界で何が起きているのか
+
+▼ 今すぐ視聴（約7分）
+→ [動画URL]
+
+コカ・コーラ、Netflix、スーパーボウル…
+企業が実際にお金を使い始めている
+「証拠」をお見せします。
+
+明日は「なぜ学んでも稼げないのか」
+その理由を話します。
+
+谷内田</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 動画2 -->
+    <div class="video-card">
+      <div class="video-head">🎬 動画 #2「3つの壁と突破口」<span>尺：5〜8分 ／ Day 2（水曜）配信</span></div>
+      <div class="video-body">
+        <div class="video-section">
+          <div class="video-section-title">🎯 この動画の目的</div>
+          <div class="video-section-text">「なぜ自分は稼げないのか」の答えを論理的に示し、「でも解決策がある」という希望で終わる。明日の事例動画と説明会申込への橋渡しをする。</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">📋 構成（時間配分）</div>
+          <div class="video-section-text">00:00〜00:30　前回の振り返り ＋ 今日のテーマ
+00:30〜02:00　「誰でもできること」の罠
+02:00〜04:00　3つの壁の解説
+04:00〜06:00　「壁を知った人だけが動ける」理由
+06:00〜07:30　明日の予告（事例） ＋ 説明会ティーザー</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">📝 台本</div>
+          <div class="video-section-text" contenteditable="true">【振り返り ＋ テーマ 0:00〜0:30】
+「昨日の動画、見ましたか？
+ AI動画市場が確実に動いている——
+ それはわかった。
+
+ でも今日の本題はこれです。
+ 『なぜ市場があるのに、
+  ほとんどの人はアクセスできないのか』」
+
+【誰でもできることの罠 0:30〜2:00】
+「クラウドワークスを見てください。
+ AI動画編集：1本500円
+ AIライティング：1記事1,000円
+
+ なぜこんなに安いのか。
+ 答えは簡単です。
+ AIで誰でもできるようになったから。
+
+ ビジネスの原則——
+ 誰でもできることは必ず安くなる。
+
+ AIが進化するほど、
+ 『AIを使えるだけのスキル』は
+ 価値を失っていきます。」
+
+【3つの壁 2:00〜4:00】
+「では企業はなぜ、
+ 個人に高単価で発注するのか。
+
+ それを阻む『3つの壁』があります。
+
+ 1つ目：希少性の壁
+ 企業が求めているのは『AI動画を作れる人』ではない。
+ 『自社のビジネス課題を解決できる人』です。
+ この視点を持っている人がほとんどいない。
+
+ 2つ目：権利の壁
+ Netflixは、AI制作パートナーに5つの条件を求めています。
+ 著作権・肖像権・データ管理——
+ これを理解していない人は企業から相手にされません。
+
+ 3つ目：環境の壁
+ 企業レベルのクオリティを出すには
+ PCスペックや制作環境の問題があります。
+ ここを個人で解決しようとするから詰まる。」
+
+【壁を知った人だけが動ける 4:00〜6:00】
+「でも、この3つの壁を知っている人は
+ 圧倒的に少ないです。
+
+ AIスクールでは教えてくれない。
+ SNSにも出てこない。
+
+ だからこそ——
+ この壁を知って、越え方を学んだ人が
+ 先行者利益を取れるんです。
+
+ 明日、実際に壁を越えた5人を紹介します。
+ 元動画編集者、主婦、会社員、営業マン——
+ 普通の人たちです。」
+
+【説明会ティーザー 6:00〜7:30】
+「そして明日の動画の後、
+ ついに無料WEB説明会の申込を開放します。
+
+ 説明会では、
+ この3つの壁を越える具体的な方法を
+ 全部話します。
+
+ 企業案件の獲得方法、サーバーの仕組み、
+ 実際の見積書レベルまで。
+
+ 明日の動画を見た後、
+ 申込リンクが送られてきます。
+ 楽しみにしていてください。」</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">💬 配信用LINEメッセージ（Day 2）</div>
+          <div class="line-bubble" contenteditable="true" style="margin-top:6px">谷内田です。
+
+🎬 動画 #2 を公開しました。
+
+「3つの壁と突破口」
+— なぜ学んでも稼げないのか
+
+▼ 今すぐ視聴（約7分）
+→ [動画URL]
+
+この動画を見れば、
+「どこで戦えばいいのか」が
+クリアになります。
+
+---
+
+そして明日——
+
+🔓 無料WEB説明会の申込を解放します。
+
+説明会は今週末（日曜日）。
+申込は木曜〜土曜の3日間限定です。
+
+明日の動画と同時にリンクをお送りします。
+谷内田</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 動画3 -->
+    <div class="video-card">
+      <div class="video-head">🎬 動画 #3「環境を変えた人たちの話」＋ 申込解放<span>尺：5〜8分 ／ Day 3（木曜）配信</span></div>
+      <div class="video-body">
+        <div class="video-section">
+          <div class="video-section-title">🎯 この動画の目的</div>
+          <div class="video-section-text">感情が最も高まる動画。「自分と同じ普通の人が変わった」という自己投影で行動意欲を最大化し、動画終了と同時に申込CTAへ誘導。</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">📋 構成（時間配分）</div>
+          <div class="video-section-text">00:00〜00:30　「3日間ありがとう」感謝 ＋ 今日の宣言
+00:30〜04:30　5つの事例（感情的に語る）
+04:30〜06:00　「なぜ彼らは変われたのか」共通点
+06:00〜07:30　説明会への強いCTA ＋ 申込リンク告知</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">📝 台本</div>
+          <div class="video-section-text" contenteditable="true">【感謝 ＋ 宣言 0:00〜0:30】
+「3日間、動画を見てくれてありがとうございます。
+
+ 今日が最後の動画です。
+ 今日は数字やデータではなく、
+ 『人の話』をします。
+
+ 実際に変わった人たちの話を。」
+
+【事例紹介 0:30〜4:30】
+「Kさん、30代男性。
+ 元YouTubeの動画編集者です。
+ 1本3,000円、月収20万円。
+ 腱鞘炎になりながら毎日テロップを打ち続けていました。
+
+ 彼が変わったのは、
+ 高額なPCを買ったからじゃない。
+ すでに整った制作環境に乗っただけです。
+ 今の単価は当時の10倍以上。
+
+ ——
+
+ Mさん、40代女性。主婦。
+ PCはボロいノート一台。
+ AIの知識はゼロ。
+ 子どもが2人います。
+
+ 彼女が企業のSNS広告を受注したのは
+ クラウドサーバーを『借りた』から。
+ 夜中にサーバーが動画を作ってくれる。
+ 朝起きたら完成している。
+
+ ——
+
+ Nさん、50代男性。元営業マン。
+ IT知識もなく、AIも未経験。
+ でも20年の営業経験が武器になった。
+ 企業の課題を引き出す力は
+ どんなAIスキルより価値がある。
+ 4ヶ月で100万円の案件を受注しました。」
+
+【共通点 4:30〜6:00】
+「3人とも特別じゃない。
+
+ 共通しているのはたった一つ。
+ 『戦い方と環境を変えた』こと。
+
+ AIを学び続けることをやめたわけじゃない。
+ でも『一人で全部やろうとする』のをやめた。
+
+ すでにある環境に乗る。
+ すでに案件を持っている組織につく。
+ すでに権利問題をクリアした制作フローを使う。
+
+ それだけで、結果が出た。」
+
+【CTA 6:00〜7:30】
+「今日、無料WEB説明会の申込を開放します。
+
+ 説明会では——
+ この環境の正体を全部お見せします。
+ GPUサーバーの仕組み、
+ 企業案件の獲得方法、
+ 実際の見積書レベルまで。
+
+ 申込は今日から3日間限定。
+ 説明会は今週末です。
+
+ 動画の下に申込リンクを送ります。
+ ぜひ来てください。
+ あなたと話せることを楽しみにしています。」</div>
+        </div>
+        <div class="video-section">
+          <div class="video-section-title">💬 配信用LINEメッセージ（Day 3 ／ 申込解放）</div>
+          <div class="line-bubble" contenteditable="true" style="margin-top:6px">谷内田です。
+
+🎬 動画 #3（最終）を公開しました。
+
+「環境を変えた人たちの話」
+— 普通の人が変わった5つの事例
+
+▼ 今すぐ視聴（約7分）
+→ [動画URL]
+
+---
+
+そして——
+
+🔓 無料WEB説明会の申込を
+    本日より受付開始します。
+
+▼ 申込はこちら（3日間限定）
+→ [説明会申込URL]
+
+📅 説明会：今週末（日曜日）XX:00〜
+
+説明会で話すこと：
+✅ 企業案件の獲得方法（実例付き）
+✅ GPUサーバーの仕組みと費用感
+✅ 100万円案件の実例
+✅ 参加特典：ComfyUIノード資料
+
+無料・この場での販売なし。
+
+席に限りがあります。
+お早めにどうぞ。
+
+谷内田</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════ TRACK A：未申込者追いかけ ════ -->
+<div class="card">
+  <div class="card-head track-a">
+    <div><div class="card-head-label">TRACK A ／ 未申込者フォローアップ</div><div class="card-head-title">動画を見たが申し込んでいない人への追いかけシーケンス（5通）</div></div>
+    <div style="margin-left:auto"><span class="tag a">Track A</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「動画は見たけど申し込んでいない人」を動かす。緊急性・ベネフィット・反論処理を順番に当てる。Lステップで「申込完了タグなし」の人に自動送信。</div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag a">A-1</span> 木曜夜（動画3配信から6時間後）</div>
+      <div class="msg-label">💬 再視聴促進 ＋ 申込リンク再案内</div>
+      <div class="line-bubble track-a" contenteditable="true">谷内田です。
+
+今日、動画 #3 を配信しました。
+
+まだ見ていない方へ——
+
+▼「環境を変えた人たちの話」
+→ [動画URL]（今日中がおすすめ）
+
+---
+
+無料WEB説明会の申込も
+本日より受付開始しています。
+
+▼ 申込はこちら（3日間限定）
+→ [説明会申込URL]
+
+動画を見て「これは自分の話だ」
+と感じた方はぜひ申し込んでください。
+
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag a">A-2</span> 金曜 午前9:00</div>
+      <div class="msg-label">💬 説明会のベネフィット強調</div>
+      <div class="line-bubble track-a" contenteditable="true">谷内田です。
+
+改めて無料WEB説明会で
+話す内容をお伝えします。
+
+---
+
+説明会で初公開する情報：
+
+🎯 企業案件の獲得方法（実例・営業トーク付き）
+🎯 GPUサーバーの仕組み（費用感まで全部）
+🎯 月100万円案件の実例（見積書レベルで公開）
+🎯 参加特典：ComfyUIノード解説資料
+
+電子書籍には書けなかった
+「裏側の情報」を全部話します。
+
+しかも完全無料です。
+
+▼ 申込はこちら（今週土曜まで）
+→ [説明会申込URL]
+
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag a">A-3</span> 土曜 正午</div>
+      <div class="msg-label">💬 「残席わずか」緊急性 ＋ 反論処理</div>
+      <div class="line-bubble track-a" contenteditable="true">谷内田です。
+
+⚠️ 説明会申込締め切りは
+　 今日の24:00です。
+
+---
+
+「忙しくて時間が取れない」
+「自分には難しそう」
+「まだ準備ができていない」
+
+よく聞きます。
+
+でも考えてください。
+
+AI動画市場は
+「準備が整った時にはもう終わっている」
+可能性がある市場です。
+
+「準備ができてから」ではなく
+「準備の仕方を学ぶために」
+説明会に来てください。
+
+▼ 申込（今日24:00で締め切り）
+→ [説明会申込URL]
+
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag a">A-4</span> 説明会当日の朝（日曜 8:00）</div>
+      <div class="msg-label">💬 当日最終追いかけ（飛び入り枠アリ）</div>
+      <div class="line-bubble track-a" contenteditable="true">谷内田です。
+
+今日が説明会の開催日です。
+
+まだ申し込んでいないあなたへ——
+
+今日の説明会に飛び入りで
+参加できる枠を少し残しています。
+
+▼ 今すぐ申し込む（残席わずか）
+→ [説明会申込URL]
+
+---
+
+次回の開催は未定です。
+
+「今日じゃなくてもいい」と思っていると
+気づいた時には終わっています。
+
+今日の午後XX:00〜
+スマホ一つで参加できます。
+
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag a">A-5</span> 翌月曜 10:00</div>
+      <div class="msg-label">💬 「説明会終了。次回先行案内」フォローアップ</div>
+      <div class="line-bubble track-a" contenteditable="true">谷内田です。
+
+昨日の無料WEB説明会は
+盛況のうちに終了しました。
+
+今回ご参加いただけなかった方へ——
+
+録画・アーカイブ配信はありません。
+
+ただ、次回開催の先行案内を
+希望する方はこちらから：
+
+▼ 次回説明会の先行案内を受け取る
+→ [フォームURL]
+
+または、今すぐ話を聞きたい方は
+個別相談も受け付けています。
+
+▼ 個別相談の申込（無料）
+→ [個別相談URL]
+
+谷内田</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TRACK B：申込者リマインド ════ -->
+<div class="card">
+  <div class="card-head track-b">
+    <div><div class="card-head-label">TRACK B ／ 申込者へのリマインドシーケンス</div><div class="card-head-title">申込完了 → 当日1時間前まで 全7通</div></div>
+    <div style="margin-left:auto"><span class="tag b">Track B</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「申し込んだのに当日忘れた」「気が変わった」を防ぐ。参加への期待感を高め続ける。申込直後〜当日1時間前まで全7通送る。</div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-0</span> 申込直後・即時配信</div>
+      <div class="msg-label">💬 完了メッセージ ＋ カレンダー登録促進 ＋ ZoomURL</div>
+      <div class="line-bubble track-b" contenteditable="true">谷内田です。
+
+無料WEB説明会への申込、
+ありがとうございます！🎉
+
+以下の内容を確認してください。
+
+━━━━━━━━━━━━━━
+📅 開催日時：
+　XX月XX日（日）XX:00〜
+📍 開催方法：
+　Zoom（オンライン）
+🔗 参加URL：
+　→ [ZoomURL]
+━━━━━━━━━━━━━━
+
+⚠️ 参加URLは必ず保存してください。
+　 当日1時間前にも再送します。
+
+今すぐ：
+✅ カレンダーに「WEB説明会」を追加
+✅ 参加URLをブックマーク
+
+楽しみにしていてください！
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-1</span> 申込翌日（金曜 9:00）</div>
+      <div class="msg-label">💬 説明会内容の先出し ＋ 期待感を高める</div>
+      <div class="line-bubble track-b" contenteditable="true">谷内田です。
+
+WEB説明会へのご登録、
+改めてありがとうございます。
+
+説明会で話す内容を少し先出しします。
+
+---
+
+説明会で初めて公開する情報：
+
+① 企業案件獲得の流れ
+　 初回打合せ〜納品〜入金まで
+　 実際の流れを時系列で公開
+
+② 私が使うComfyUIの設計図
+　 実際の画面をそのままお見せします
+
+③ 100万円案件の裏側
+　 何をどう提案して受注したか
+　 クライアントとのやりとりも含めて
+
+こういう話、
+なかなか表に出てこないですよね。
+
+今週日曜のXX:00〜です。
+絶対に来てください！
+
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-2</span> 説明会2日前（土曜 10:00）</div>
+      <div class="msg-label">💬 「明日の準備OK？」チェックリスト</div>
+      <div class="line-bubble track-b" contenteditable="true">谷内田です。
+
+WEB説明会は明日です！
+
+---
+
+当日の準備チェックリスト：
+
+✅ カレンダーに登録済み
+✅ 参加URLを保存済み
+✅ ZoomアプリをPCかスマホに入れた
+✅ 静かに参加できる場所を確保
+
+---
+
+当日、こんな問いを持ってきてください：
+
+「今のAI学習でなぜ稼げないのか」
+「企業案件とは具体的にどういうものか」
+
+この2つを頭の中で
+ぼんやり持っていると
+話がより深く入ってきます。
+
+明日が楽しみです。
+谷内田
+
+---
+参加URL（再掲）→ [ZoomURL]</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-3</span> 説明会当日の朝（日曜 8:00）</div>
+      <div class="msg-label">💬 「今日が説明会です！」朝のリマインド</div>
+      <div class="line-bubble track-b" contenteditable="true">谷内田です。
+
+今日、WEB説明会を開催します！🎬
+
+📅 今日 XX:00〜スタート
+🔗 参加URL → [ZoomURL]
+
+---
+
+今日の説明会、
+かなり本気で話します。
+
+・企業案件の実際の単価
+・採用されるクリエイターとされない人の違い
+・今すぐ動ける人へのご提案
+
+全部出します。
+
+今日のXX:00に
+Zoomで会いましょう！
+
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-4</span> 説明会当日 2時間前</div>
+      <div class="msg-label">💬 「あと2時間」中盤リマインド ＋ 不安払拭</div>
+      <div class="line-bubble track-b" contenteditable="true">谷内田です。
+
+WEB説明会まで、
+あと2時間です⏰
+
+📅 本日 XX:00〜
+🔗 参加URL → [ZoomURL]
+
+---
+
+「どうせセールスでしょ」
+と思っている方もいるかもしれません。
+
+今日は本当に売ることが目的じゃない。
+AI動画市場の現実と
+参入方法の具体的な手順を
+全部話します。
+
+判断はそれを聞いてからでいい。
+
+2時間後、Zoomで会いましょう。
+谷内田</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-5 ⭐️ 最重要</span> 説明会当日 1時間前</div>
+      <div class="msg-label">💬 「あと1時間！」参加URLを再送する最終リマインド</div>
+      <div class="line-bubble track-b" contenteditable="true" style="border:2px solid #1565c0">谷内田です。
+
+⏰ WEB説明会まであと1時間！
+
+▼ 参加URLはこちら（タップで参加できます）
+→ [ZoomURL]
+
+📅 本日 XX:00〜スタート
+
+---
+
+入室は開始5〜10分前がおすすめです。
+Zoomアプリが入っていない方は
+今すぐインストールをお願いします。
+
+今日お会いできることを
+楽しみにしています。
+
+谷内田 彰久
+━━━━━━━━━━━━━━
+参加URL（再掲）：
+→ [ZoomURL]
+━━━━━━━━━━━━━━</div>
+    </div>
+
+    <div class="msg-block">
+      <div class="timing-badge"><span class="tag b">B-6</span> 説明会終了後 当日夜 or 翌朝</div>
+      <div class="msg-label">💬 「ありがとう」＋ 個別相談・スクール誘導</div>
+      <div class="line-bubble track-b" contenteditable="true">谷内田です。
+
+今日の説明会、
+ありがとうございました！
+
+今日の話の中で
+特に印象に残ったことはありましたか？
+
+---
+
+説明会の後にできること：
+
+▼ 個別相談を申し込む（無料）
+　 今日の話をさらに深く聞きたい方
+→ [個別相談URL]
+
+▼ スクールの詳細を見る
+→ [スクールLPのURL]
+
+▼ 谷内田のSNSをフォロー
+　 日々のAI動画情報を発信中
+→ [SNSリンク]
+
+---
+
+今日来てくれた方は
+本気で変わろうとしている方だと思います。
+
+あとは「動くかどうか」だけ。
+
+個別相談でお待ちしています。
+谷内田</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ 運用設定まとめ ════ -->
+<div class="card">
+  <div class="card-head navy">
+    <div><div class="card-head-label">OPERATION SETTINGS</div><div class="card-head-title">Lステップ / Liny 自動化設定まとめ ＋ チェックリスト</div></div>
+  </div>
+  <div class="card-body">
+    <div class="two-col">
+      <div style="border:1px solid var(--border);padding:16px">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--navy);margin-bottom:10px">⚙️ 配信スケジュール一覧</div>
+        <table style="width:100%;border-collapse:collapse;font-size:.71rem">
+          <thead><tr style="background:var(--bg)">
+            <th style="padding:5px 8px;text-align:left;border-bottom:1px solid var(--border)">配信</th>
+            <th style="padding:5px 8px;text-align:left;border-bottom:1px solid var(--border)">タイミング</th>
+            <th style="padding:5px 8px;text-align:left;border-bottom:1px solid var(--border)">対象</th>
+          </tr></thead>
+          <tbody>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">本LINE → 別LINE誘導</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">登録直後・即時</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">全員</td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">別LINE ウェルカム＋特典</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">別LINE登録直後</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">全員</td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">動画 #1</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">翌日（火）朝8時</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">全員</td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">動画 #2</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">翌々日（水）朝8時</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">全員</td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">動画 #3 ＋ 申込解放</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">3日後（木）朝8時</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">全員</td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">A-1（再視聴促進）</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">木曜夜（動画3の6時間後）</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag a">A</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">B-0（申込完了）</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">申込直後・即時</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">A-2 ／ B-1</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">金曜 9:00</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag a">A</span> <span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">A-3 ／ B-2</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">土曜 12:00</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag a">A</span> <span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">A-4 ／ B-3</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">日曜 8:00</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag a">A</span> <span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">B-4（2時間前）</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">日曜 開始-2時間前</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border);font-weight:700">B-5 ⭐️ 1時間前</td><td style="padding:5px 8px;border-bottom:1px solid var(--border);font-weight:700">日曜 開始-1時間前</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px;border-bottom:1px solid var(--border)">B-6（終了後）</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)">説明会終了後〜翌朝</td><td style="padding:5px 8px;border-bottom:1px solid var(--border)"><span class="tag b">B</span></td></tr>
+            <tr><td style="padding:5px 8px">A-5（終了翌日）</td><td style="padding:5px 8px">月曜 10:00</td><td style="padding:5px 8px"><span class="tag a">A</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div style="border:1.5px solid var(--red);padding:16px;margin-bottom:12px">
+          <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--red);margin-bottom:8px">🔀 Track分岐のトリガー設定（Lステップ）</div>
+          <ul style="font-size:.74rem;color:var(--body);line-height:1.95;padding-left:14px">
+            <li>申込フォーム送信 → 「申込済み」タグ付与</li>
+            <li>「申込済み」タグ → Track A配信を<strong>停止</strong></li>
+            <li>「申込済み」タグ → Track B配信に<strong>自動移行</strong></li>
+            <li>B-5送信 → それ以降のB配信は自動停止</li>
+          </ul>
+        </div>
+        <div style="border:1px solid var(--border);padding:16px;margin-bottom:12px">
+          <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-bottom:8px">📋 URL差し替えチェックリスト</div>
+          <ul style="font-size:.72rem;color:var(--body);line-height:2;padding-left:14px">
+            <li>[ ] 本LINE → 別LINE誘導URL</li>
+            <li>[ ] 特典チェックリスト（PDF）URL</li>
+            <li>[ ] 動画#1〜#3 の視聴URL</li>
+            <li>[ ] 説明会申込フォームURL</li>
+            <li>[ ] ZoomミーティングURL</li>
+            <li>[ ] 個別相談申込URL</li>
+            <li>[ ] スクールLP URL</li>
+            <li>[ ] 次回説明会先行案内フォームURL</li>
+          </ul>
+        </div>
+        <div style="border:1px solid var(--border);padding:16px">
+          <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:#2e7d32;margin-bottom:8px">📈 KPI 目安</div>
+          <ul style="font-size:.72rem;color:var(--body);line-height:2;padding-left:14px">
+            <li>動画視聴率：50〜70%目標</li>
+            <li>説明会申込率：10〜25%目標</li>
+            <li>当日参加率：50〜70%目標</li>
+            <li>参加→個別相談：30〜50%目標</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>

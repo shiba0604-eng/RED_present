@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI動画ビジネス 業界インサイドガイド | やちだ特典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #0C1A2E;
+      --navy2:  #152338;
+      --gold:   #A8821E;
+      --gold-lt:#C9A84C;
+      --bg:     #FAFAF7;
+      --bg-alt: #F3F0E9;
+      --white:  #FFFFFF;
+      --ink:    #0F0E0D;
+      --muted:  #7A7068;
+      --rule:   #D8D2C8;
+      --green:  #1A5C3A;
+      --red:    #B83232;
+    }
+    @page { size: A4; margin: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #E8E5DF;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+    }
+
+    /* ── toolbar ── */
+    .toolbar {
+      width: 210mm;
+      margin: 20px auto 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar button {
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-edit  { background: #2563eb; color: #fff; }
+    .btn-save  { background: #16a34a; color: #fff; display: none; }
+    .btn-print { background: var(--navy); color: #fff; }
+    .btn-edit:hover  { background: #1d4ed8; }
+    .btn-save:hover  { background: #15803d; }
+    .btn-print:hover { background: var(--navy2); }
+    .edit-hint { font-size: 11px; color: #666; display: none; }
+
+    /* ── page ── */
+    .page {
+      width: 210mm;
+      margin: 0 auto 16px;
+      background: var(--bg);
+      overflow: hidden;
+      page-break-after: always;
+    }
+    .page:last-of-type { page-break-after: auto; }
+    @media print {
+      body { background: none; }
+      .toolbar { display: none; }
+      .page { margin: 0; }
+    }
+    .editing [contenteditable]:hover {
+      outline: 2px dashed #2563eb;
+      outline-offset: 1px;
+      cursor: text;
+    }
+    .editing [contenteditable]:focus {
+      outline: 2px solid #2563eb;
+      background: rgba(37,99,235,.04);
+    }
+
+    /* ── page header ── */
+    .page-header {
+      background: var(--navy);
+      padding: 20px 26px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'INSIDER';
+      position: absolute;
+      right: -4px; top: -3px;
+      font-size: 54px;
+      font-weight: 700;
+      color: rgba(255,255,255,.03);
+      letter-spacing: .06em;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .ph-eyebrow {
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 6px;
+    }
+    .ph-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.02em;
+      margin-bottom: 5px;
+    }
+    .ph-title em { font-style: normal; color: var(--gold-lt); }
+    .ph-sub {
+      font-size: 8.5px;
+      color: rgba(255,255,255,.4);
+      line-height: 1.75;
+      max-width: 420px;
+    }
+    .ph-badge {
+      position: absolute;
+      right: 26px; bottom: 16px;
+      text-align: right;
+      font-size: 7.5px;
+      color: rgba(255,255,255,.25);
+      line-height: 1.7;
+    }
+    .ph-badge strong { color: rgba(255,255,255,.45); font-weight: 500; }
+
+    /* mini header */
+    .page-header-mini {
+      background: var(--navy);
+      padding: 9px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phm-title { font-size: 8.5px; font-weight: 700; color: rgba(255,255,255,.35); letter-spacing: .08em; }
+    .phm-badge { font-size: 7.5px; color: rgba(255,255,255,.2); }
+
+    .body { padding: 13px 22px 14px; }
+
+    /* section head */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 0;
+      margin-bottom: 7px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sec-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .sec-name { font-size: 7.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+
+    /* ── 需要カレンダー ── */
+    .cal-wrap { margin-bottom: 11px; }
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7px;
+    }
+    .cal-table th {
+      background: var(--navy);
+      color: rgba(255,255,255,.6);
+      padding: 4px 3px;
+      text-align: center;
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .cal-table th.ind-col {
+      text-align: left;
+      background: var(--navy2);
+      padding-left: 8px;
+      width: 80px;
+    }
+    .cal-table td {
+      padding: 4px 2px;
+      text-align: center;
+      border: 1px solid var(--rule);
+      font-size: 6.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .cal-table td.ind-name {
+      text-align: left;
+      padding-left: 8px;
+      font-size: 7px;
+      font-weight: 700;
+      background: var(--bg-alt);
+      color: var(--ink);
+      border-right: 2px solid var(--rule);
+    }
+    .dem-h  { background: #1B3358; color: #fff; }
+    .dem-m  { background: #D4E3F5; color: #1B3358; }
+    .dem-l  { background: var(--bg); color: #C0B8B0; }
+    .dem-peak { background: var(--gold); color: #fff; }
+
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    .leg-item { display: flex; align-items: center; gap: 4px; font-size: 6px; color: var(--muted); }
+    .leg-box { width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
+
+    /* ── 業界早見表 ── */
+    .ov-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.5px;
+    }
+    .ov-table thead th {
+      background: var(--navy);
+      color: rgba(255,255,255,.6);
+      padding: 4px 6px;
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-align: left;
+    }
+    .ov-table tbody tr:nth-child(odd)  { background: var(--white); }
+    .ov-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+    .ov-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+      line-height: 1.45;
+    }
+    .ov-table td:first-child { font-weight: 700; }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .diff-tag {
+      display: inline-block;
+      font-size: 6px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 1px;
+    }
+    .diff-l { background: rgba(26,92,58,.1); color: var(--green); }
+    .diff-m { background: rgba(168,130,30,.12); color: #7A5B10; }
+    .diff-h { background: rgba(184,50,50,.1); color: var(--red); }
+
+    /* ── インサイドカード (page 2) ── */
+    .insider-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .ic {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-top: 2.5px solid var(--navy);
+      padding: 9px 10px 8px;
+    }
+    .ic.c-gold   { border-top-color: var(--gold); }
+    .ic.c-green  { border-top-color: var(--green); }
+    .ic.c-red    { border-top-color: var(--red); }
+    .ic.c-teal   { border-top-color: #1A4A5C; }
+
+    .ic-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ic-en {
+      font-size: 6px;
+      color: var(--muted);
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+    .ic-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .ic-lbl {
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      width: 50px;
+      text-transform: uppercase;
+    }
+    .ic-val {
+      font-size: 7.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .ic-val strong { font-weight: 700; }
+    .ic-chance {
+      margin-top: 7px;
+      background: rgba(168,130,30,.07);
+      border-left: 2px solid var(--gold);
+      padding: 4px 7px;
+      font-size: 7px;
+      color: #7A5B10;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .ic-chance span { font-weight: 400; color: #5A430C; }
+
+    /* wide card */
+    .ic-wide { grid-column: 1 / -1; }
+    .ic-wide .ic-grid-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 20px;
+    }
+
+    /* ── page 3 ── */
+    .cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.5px;
+      margin-bottom: 9px;
+    }
+    .cost-table thead th {
+      padding: 4px 8px;
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-align: left;
+    }
+    .cost-table thead .th-type { background: var(--navy); color: rgba(255,255,255,.6); }
+    .cost-table thead .th-old  { background: #6B7280; color: #fff; }
+    .cost-table thead .th-new  { background: var(--gold); color: #fff; }
+    .cost-table thead .th-cut  { background: var(--green); color: #fff; }
+    .cost-table tbody tr:nth-child(odd)  { background: var(--white); }
+    .cost-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+    .cost-table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+    .cost-table td:first-child { font-weight: 700; }
+    .cost-table .old { color: var(--muted); }
+    .cost-table .new { color: var(--navy); font-weight: 700; }
+    .cost-table .cut { color: var(--green); font-weight: 700; }
+
+    /* why grid */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .why-box {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-top: 2px solid #9CA3AF;
+      padding: 8px 9px;
+    }
+    .why-num { font-size: 18px; font-weight: 700; color: #E5DDD5; font-family: 'Noto Serif JP', serif; line-height: 1.1; }
+    .why-title { font-size: 8px; font-weight: 700; color: var(--ink); margin: 2px 0 4px; }
+    .why-text { font-size: 6.5px; color: var(--muted); line-height: 1.65; }
+    .why-arrow {
+      margin-top: 6px;
+      font-size: 7px;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* market numbers */
+    .market-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .market-box {
+      background: var(--navy);
+      padding: 10px 10px 8px;
+      text-align: center;
+    }
+    .market-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-lt);
+      line-height: 1.15;
+    }
+    .market-unit { font-size: 8px; color: rgba(255,255,255,.35); }
+    .market-label { font-size: 6.5px; color: rgba(255,255,255,.4); margin-top: 3px; line-height: 1.5; }
+
+    /* mistake boxes */
+    .mistake-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mistake-box {
+      background: rgba(184,50,50,.04);
+      border: 1px solid rgba(184,50,50,.2);
+      border-top: 2px solid var(--red);
+      padding: 8px 9px;
+    }
+    .mistake-x {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      opacity: .5;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .mistake-title { font-size: 8px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .mistake-text { font-size: 6.5px; color: var(--muted); line-height: 1.65; }
+    .mistake-why {
+      margin-top: 5px;
+      font-size: 7px;
+      color: var(--red);
+      font-weight: 700;
+      line-height: 1.4;
+      opacity: .8;
+    }
+
+    /* transition arrow */
+    .route-transition {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .rt-line { flex: 1; height: 1px; background: var(--rule); }
+    .rt-label {
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--gold);
+      white-space: nowrap;
+      padding: 3px 8px;
+      background: rgba(168,130,30,.08);
+      border: 1px solid rgba(168,130,30,.2);
+    }
+
+    /* school steps */
+    .school-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .school-box {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--gold);
+      padding: 8px 9px;
+    }
+    .school-num { font-size: 18px; font-weight: 700; color: #E5DDD5; font-family: 'Noto Serif JP', serif; line-height: 1.1; }
+    .school-title { font-size: 8px; font-weight: 700; color: var(--ink); margin: 2px 0 4px; line-height: 1.4; }
+    .school-text { font-size: 6.5px; color: var(--muted); line-height: 1.65; }
+    .school-point { margin-top: 5px; font-size: 7px; color: var(--gold); font-weight: 700; line-height: 1.4; }
+
+    /* footer */
+    .page-footer {
+      background: var(--navy2);
+      padding: 8px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pf-left { font-size: 7px; color: rgba(255,255,255,.22); line-height: 1.6; }
+    .pf-left strong { color: rgba(255,255,255,.4); font-weight: 500; }
+    .pf-num { font-size: 10px; color: rgba(255,255,255,.2); font-family: 'Noto Serif JP', serif; }
+
+    .mb8 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+<!-- ツールバー -->
+<div class="toolbar">
+  <button class="btn-edit"  onclick="enableEdit()">✏️ 編集モード ON</button>
+  <button class="btn-save"  onclick="saveHTML()">💾 HTMLとして保存</button>
+  <button class="btn-print" onclick="window.print()">↓ PDFに保存</button>
+  <span class="edit-hint">クリックしたテキストを直接編集できます</span>
+</div>
+
+
+<!-- ════════════ PAGE 1 — カレンダー＋早見表 ════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="ph-eyebrow">Bonus Material — Industry Insight Guide for AI Video Creators</div>
+    <div class="ph-title">なぜ今、企業動画の予算が<em>あなたに流れる</em>のか</div>
+    <div class="ph-sub">業界の構造・予算サイクル・AIによる変化を理解すれば、案件は「探す」ものではなく「予測できる」ものになる。</div>
+    <div class="ph-badge"><strong>やちだ</strong><br>REDX Tokyo 代表</div>
+  </div>
+
+  <div class="body">
+
+    <!-- 需要カレンダー -->
+    <div class="sec-head">
+      <div class="sec-dot" style="background:var(--navy);"></div>
+      <div class="sec-name" style="color:var(--navy);">Annual Demand — 業界別 動画需要カレンダー</div>
+    </div>
+    <div class="cal-wrap">
+      <table class="cal-table">
+        <thead>
+          <tr>
+            <th class="ind-col">業界</th>
+            <th>1月</th><th>2月</th><th>3月</th>
+            <th>4月</th><th>5月</th><th>6月</th>
+            <th>7月</th><th>8月</th><th>9月</th>
+            <th>10月</th><th>11月</th><th>12月</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ind-name" contenteditable="false">D2C・EC広告</td>
+            <td class="dem-m">中</td><td class="dem-peak">高</td><td class="dem-m">中</td>
+            <td class="dem-l">低</td><td class="dem-m">中</td><td class="dem-l">低</td>
+            <td class="dem-peak">高</td><td class="dem-m">中</td><td class="dem-l">低</td>
+            <td class="dem-m">中</td><td class="dem-peak">高</td><td class="dem-peak">高</td>
+          </tr>
+          <tr>
+            <td class="ind-name" contenteditable="false">自治体・官公庁</td>
+            <td class="dem-m">中</td><td class="dem-peak">高</td><td class="dem-peak">高</td>
+            <td class="dem-l">低</td><td class="dem-m">中</td><td class="dem-m">中</td>
+            <td class="dem-m">中</td><td class="dem-l">低</td><td class="dem-m">中</td>
+            <td class="dem-l">低</td><td class="dem-l">低</td><td class="dem-m">中</td>
+          </tr>
+          <tr>
+            <td class="ind-name" contenteditable="false">IR・上場企業</td>
+            <td class="dem-m">中</td><td class="dem-peak">高</td><td class="dem-l">低</td>
+            <td class="dem-m">中</td><td class="dem-peak">高</td><td class="dem-m">中</td>
+            <td class="dem-l">低</td><td class="dem-peak">高</td><td class="dem-l">低</td>
+            <td class="dem-l">低</td><td class="dem-peak">高</td><td class="dem-m">中</td>
+          </tr>
+          <tr>
+            <td class="ind-name" contenteditable="false">採用・HR動画</td>
+            <td class="dem-m">中</td><td class="dem-m">中</td><td class="dem-m">中</td>
+            <td class="dem-peak">高</td><td class="dem-peak">高</td><td class="dem-m">中</td>
+            <td class="dem-m">中</td><td class="dem-m">中</td><td class="dem-peak">高</td>
+            <td class="dem-peak">高</td><td class="dem-m">中</td><td class="dem-m">中</td>
+          </tr>
+          <tr>
+            <td class="ind-name" contenteditable="false">SaaS・IT企業</td>
+            <td class="dem-m">中</td><td class="dem-m">中</td><td class="dem-peak">高</td>
+            <td class="dem-peak">高</td><td class="dem-m">中</td><td class="dem-m">中</td>
+            <td class="dem-m">中</td><td class="dem-m">中</td><td class="dem-peak">高</td>
+            <td class="dem-peak">高</td><td class="dem-m">中</td><td class="dem-m">中</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cal-legend">
+        <div class="leg-item"><div class="leg-box" style="background:var(--gold);"></div>需要ピーク（最重要）</div>
+        <div class="leg-item"><div class="leg-box" style="background:#1B3358;"></div>需要高</div>
+        <div class="leg-item"><div class="leg-box" style="background:#D4E3F5;"></div>需要中</div>
+        <div class="leg-item"><div class="leg-box" style="background:var(--bg); border:1px solid var(--rule);"></div>需要低</div>
+      </div>
+    </div>
+
+    <!-- 業界早見表 -->
+    <div class="sec-head">
+      <div class="sec-dot" style="background:var(--gold);"></div>
+      <div class="sec-name" style="color:#7A5B10;">Industry Overview — 業界別 概要早見表</div>
+    </div>
+    <table class="ov-table">
+      <thead>
+        <tr>
+          <th style="width:80px;">業界</th>
+          <th>主な動画用途</th>
+          <th style="width:90px;">予算目安（1本）</th>
+          <th style="width:60px;">最重要時期</th>
+          <th style="width:52px;">難易度</th>
+          <th style="width:52px;">継続性</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="false">D2C・EC</td>
+          <td contenteditable="false">SNS広告動画・ABテスト用</td>
+          <td contenteditable="false">5〜20万円/本</td>
+          <td contenteditable="false">2月・7月・11〜12月</td>
+          <td><span class="diff-tag diff-l">低</span></td>
+          <td><span class="stars">★★★</span></td>
+        </tr>
+        <tr>
+          <td contenteditable="false">自治体</td>
+          <td contenteditable="false">PR・観光・告知動画</td>
+          <td contenteditable="false">20〜130万円</td>
+          <td contenteditable="false">2〜3月（予算消化）</td>
+          <td><span class="diff-tag diff-l">低</span></td>
+          <td><span class="stars">★★</span></td>
+        </tr>
+        <tr>
+          <td contenteditable="false">IR・上場企業</td>
+          <td contenteditable="false">決算説明・株主向け動画</td>
+          <td contenteditable="false">30〜100万円</td>
+          <td contenteditable="false">5月・8月・11月（決算期）</td>
+          <td><span class="diff-tag diff-m">中</span></td>
+          <td><span class="stars">★★★</span></td>
+        </tr>
+        <tr>
+          <td contenteditable="false">採用・HR</td>
+          <td contenteditable="false">新卒向け・社内研修動画</td>
+          <td contenteditable="false">15〜80万円</td>
+          <td contenteditable="false">4〜5月・9〜10月</td>
+          <td><span class="diff-tag diff-l">低</span></td>
+          <td><span class="stars">★★</span></td>
+        </tr>
+        <tr>
+          <td contenteditable="false">SaaS・IT</td>
+          <td contenteditable="false">マニュアル・チュートリアル</td>
+          <td contenteditable="false">10〜50万円</td>
+          <td contenteditable="false">リリース時・年度末</td>
+          <td><span class="diff-tag diff-l">低</span></td>
+          <td><span class="stars">★★★</span></td>
+        </tr>
+        <tr>
+          <td contenteditable="false">製造・BtoB</td>
+          <td contenteditable="false">展示会映像・製品紹介</td>
+          <td contenteditable="false">50〜200万円</td>
+          <td contenteditable="false">展示会前（3月・10月）</td>
+          <td><span class="diff-tag diff-m">中</span></td>
+          <td><span class="stars">★★</span></td>
+        </tr>
+        <tr>
+          <td contenteditable="false">OTT・映像制作</td>
+          <td contenteditable="false">VFX・プリビズ・背景生成</td>
+          <td contenteditable="false">100万円〜</td>
+          <td contenteditable="false">通年（企画次第）</td>
+          <td><span class="diff-tag diff-h">高</span></td>
+          <td><span class="stars">★</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">1 / 3</div>
+  </div>
+</div>
+
+
+<!-- ════════════ PAGE 2 — 業界の裏事情 ════════════ -->
+<div class="page">
+
+  <div class="page-header-mini">
+    <div class="phm-title">業界インサイドガイド — 裏事情と構造</div>
+    <div class="phm-badge">やちだ / REDX Tokyo</div>
+  </div>
+
+  <div class="body">
+
+    <div class="sec-head mb8">
+      <div class="sec-dot" style="background:var(--red);"></div>
+      <div class="sec-name" style="color:var(--red);">Industry Insider — 業界別 裏事情と動画需要の仕組み</div>
+    </div>
+
+    <div class="insider-grid">
+
+      <!-- D2C -->
+      <div class="ic c-navy">
+        <div class="ic-title">D2C・EC広告</div>
+        <div class="ic-en">Direct-to-Consumer / E-Commerce</div>
+        <div class="ic-row">
+          <div class="ic-lbl">仕組み</div>
+          <div class="ic-val">広告動画は<strong>2〜4週間で「広告疲れ」</strong>が起き効果が落ちる。CPA（顧客獲得コスト）を維持するため、企業は毎月10〜30本の新しい動画を入れ替え続けなければならない。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">予算の実態</div>
+          <div class="ic-val">1本あたり<strong>30〜80万円で月10本制作</strong>＝月500万円超の制作費。コストに悩む担当者が多い。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">AIの変化</div>
+          <div class="ic-val">AIで1本<strong>5〜20万円</strong>に。同予算で量産・ABテストの速度が格段に上がる。</div>
+        </div>
+        <div class="ic-chance">→ チャンス：<span>制作費の高さに悩む広告担当者からのAIクリエイターへの依頼が増えている。月20〜40万円の継続案件として動いているケースが多い業界。</span></div>
+      </div>
+
+      <!-- 自治体 -->
+      <div class="ic c-green">
+        <div class="ic-title">自治体・官公庁</div>
+        <div class="ic-en">Local Government / Public Sector</div>
+        <div class="ic-row">
+          <div class="ic-lbl">仕組み</div>
+          <div class="ic-val">日本の行政は<strong>単年度予算制</strong>。余った予算は翌年度に繰り越せず削減される。そのため2〜3月に「使い切り発注」が集中する。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">予算の実態</div>
+          <div class="ic-val"><strong>随意契約（上限130万円）</strong>なら入札不要。少額案件が多く、個人・小規模でも受注可能。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">AIの変化</div>
+          <div class="ic-val">少予算で高品質・<strong>多言語対応</strong>も実現できるAI動画は採用されやすい。</div>
+        </div>
+        <div class="ic-chance">→ チャンス：<span>2〜3月は競合が少ないにも関わらず予算が集中して動く時期。条件が揃えば随意契約で受注でき、翌年度以降も継続になりやすい案件が多い。</span></div>
+      </div>
+
+      <!-- IR -->
+      <div class="ic c-gold">
+        <div class="ic-title">IR・上場企業</div>
+        <div class="ic-en">Investor Relations / Listed Companies</div>
+        <div class="ic-row">
+          <div class="ic-lbl">仕組み</div>
+          <div class="ic-val">上場企業には<strong>投資家・株主への情報開示義務</strong>がある。四半期決算（年4回）のたびに決算説明動画・統合報告書用動画の需要が定期発生。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">予算の実態</div>
+          <div class="ic-val">IR予算は<strong>年間数百万〜数千万円</strong>を計上している企業が多い。動画は重要な投資家向けツール。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">AIの変化</div>
+          <div class="ic-val">決算ごとに数字が変わるため<strong>AIで素早く作り直せる</strong>ことが高く評価される。</div>
+        </div>
+        <div class="ic-chance">→ チャンス：<span>「定期発注・競合少・高単価」の三拍子。5月・8月・11月の決算期前後に案件が動きやすいタイミングが定期的に訪れる。</span></div>
+      </div>
+
+      <!-- SaaS -->
+      <div class="ic c-teal">
+        <div class="ic-title">SaaS・IT企業</div>
+        <div class="ic-en">Software-as-a-Service / Tech Companies</div>
+        <div class="ic-row">
+          <div class="ic-lbl">仕組み</div>
+          <div class="ic-val">SaaS製品は毎月機能がアップデートされる。<strong>マニュアル動画がすぐ古くなり放置</strong>される問題がある。カスタマーサクセス部門が「動画を作りたいが外注コストが高すぎる」状態。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">予算の実態</div>
+          <div class="ic-val">従来1本50〜100万円が障壁だったが、<strong>AIで10〜30万円</strong>に。ようやく「使えるコスト」に。</div>
+        </div>
+        <div class="ic-row">
+          <div class="ic-lbl">AIの変化</div>
+          <div class="ic-val">アップデートのたびに<strong>安く・素早く更新</strong>できるAI動画の相性が最高。</div>
+        </div>
+        <div class="ic-chance">→ チャンス：<span>製品アップデートのたびに動画需要が自動的に発生する構造上、月額での継続依頼が生まれやすい。チュートリアル・操作説明は仕様が明確で取り組みやすい案件。</span></div>
+      </div>
+
+      <!-- OTT/大型 - wide card -->
+      <div class="ic c-red ic-wide">
+        <div class="ic-title">OTT・映像制作・大型案件</div>
+        <div class="ic-en">Netflix / Amazon / Film / Large-Scale Production</div>
+        <div class="ic-grid-inner">
+          <div>
+            <div class="ic-row">
+              <div class="ic-lbl">仕組み</div>
+              <div class="ic-val">Netflix・Amazon Primeなど<strong>OTTの年間制作予算は兆円規模</strong>。VFX・背景生成・プリビズ（事前映像化）でAIの実績が公式に認められている。Netflix×WIT STUDIOの「犬と少年」でAI背景生成を公式採用。</div>
+            </div>
+            <div class="ic-row">
+              <div class="ic-lbl">予算の実態</div>
+              <div class="ic-val">VFX 1シーンで<strong>数百万円</strong>が相場。AIで同品質を30〜70%のコストで実現できる領域が拡大中。</div>
+            </div>
+          </div>
+          <div>
+            <div class="ic-row">
+              <div class="ic-lbl">AIの変化</div>
+              <div class="ic-val">業界最大手が<strong>AIを正式採用</strong>したことで「AI＝低品質」という偏見が崩れた。伊藤園のAIタレントCM・auのAI活用CMなど国内でも事例が急増。</div>
+            </div>
+            <div class="ic-chance" style="margin-top:8px;">→ チャンス：<span>この領域への参加には段階がある。インディーズ映画・自主制作のVFXで動ける実績を持つことが入口になる。正しい環境に身を置くことができれば、最終的に最も高単価になる領域。</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">2 / 3</div>
+  </div>
+</div>
+
+
+<!-- ════════════ PAGE 3 — なぜ今がチャンスか ════════════ -->
+<div class="page">
+
+  <div class="page-header-mini">
+    <div class="phm-title">業界インサイドガイド — なぜ今がチャンスか</div>
+    <div class="phm-badge">やちだ / REDX Tokyo</div>
+  </div>
+
+  <div class="body">
+
+    <!-- コスト革命 -->
+    <div class="sec-head mb8">
+      <div class="sec-dot" style="background:var(--green);"></div>
+      <div class="sec-name" style="color:var(--green);">Cost Revolution — AI導入によるコスト革命</div>
+    </div>
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th class="th-type" style="width:110px;">動画タイプ</th>
+          <th class="th-old">従来の制作費</th>
+          <th class="th-new">AI活用後</th>
+          <th class="th-cut" style="width:70px;">削減率</th>
+          <th class="th-type" style="width:130px;">変わったこと</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SNS広告動画（15〜30秒）</td>
+          <td class="old">30〜80万円/本</td>
+          <td class="new">5〜20万円/本</td>
+          <td class="cut">▼ 70〜75%</td>
+          <td>量産・ABテストが現実的に</td>
+        </tr>
+        <tr>
+          <td>採用動画（3〜5分）</td>
+          <td class="old">50〜150万円</td>
+          <td class="new">15〜50万円</td>
+          <td class="cut">▼ 65〜70%</td>
+          <td>中小企業でも制作可能に</td>
+        </tr>
+        <tr>
+          <td>展示会・製品紹介映像</td>
+          <td class="old">80〜200万円</td>
+          <td class="new">30〜80万円</td>
+          <td class="cut">▼ 60〜65%</td>
+          <td>修正・多言語化が容易に</td>
+        </tr>
+        <tr>
+          <td>マニュアル・チュートリアル</td>
+          <td class="old">30〜100万円</td>
+          <td class="new">8〜30万円</td>
+          <td class="cut">▼ 70〜75%</td>
+          <td>アップデート対応が低コストに</td>
+        </tr>
+        <tr>
+          <td>VFX・特殊映像（1シーン）</td>
+          <td class="old">100〜500万円</td>
+          <td class="new">30〜150万円</td>
+          <td class="cut">▼ 65〜70%</td>
+          <td>個人でも高品質VFXが可能に</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- なぜ制作会社が移行できないか -->
+    <div class="sec-head mb8">
+      <div class="sec-dot" style="background:#6B7280;"></div>
+      <div class="sec-name" style="color:#6B7280;">Why Incumbents Can't Move — 既存制作会社がAIに移行できない3つの理由</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-box">
+        <div class="why-num">01</div>
+        <div class="why-title">設備・人材への既存投資</div>
+        <div class="why-text">カメラ・スタジオ・編集ソフトへの投資、専門スタッフの雇用がある。AIに完全移行すると「自分たちの資産と人員を否定する」ことになる。</div>
+        <div class="why-arrow">→ 参入障壁がないあなたには有利</div>
+      </div>
+      <div class="why-box">
+        <div class="why-num">02</div>
+        <div class="why-title">「AI使用」開示への抵抗</div>
+        <div class="why-text">大手制作会社ほど「AIで作りました」とクライアントに言いにくい。従来の見積もりとの整合性が取れなくなるため、価格破壊を自ら行えない。</div>
+        <div class="why-arrow">→ AI前提で動ける人材へのニーズが生まれている</div>
+      </div>
+      <div class="why-box">
+        <div class="why-num">03</div>
+        <div class="why-title">組織の意思決定の遅さ</div>
+        <div class="why-text">新技術の採用には社内承認が必要。「品質が安定しない」「著作権が不明確」という懸念が先行し、検討だけで6〜12ヶ月が過ぎる企業も多い。</div>
+        <div class="why-arrow">→ 組織の制約がない立場は、構造的に有利な位置にある</div>
+      </div>
+    </div>
+
+    <!-- 市場規模 -->
+    <div class="sec-head mb8">
+      <div class="sec-dot" style="background:var(--gold);"></div>
+      <div class="sec-name" style="color:#7A5B10;">Market Data — 市場規模・成長データ</div>
+    </div>
+    <div class="market-row">
+      <div class="market-box">
+        <div class="market-num">6,000億</div>
+        <div class="market-unit">円（2023年）</div>
+        <div class="market-label">国内 動画広告市場規模<br>（2027年に1兆円超予測）</div>
+      </div>
+      <div class="market-box">
+        <div class="market-num">CAGR<br>+52%</div>
+        <div class="market-unit">年成長率</div>
+        <div class="market-label">世界 AI動画生成ツール市場<br>2023→2030年の年平均成長率</div>
+      </div>
+      <div class="market-box">
+        <div class="market-num">70%</div>
+        <div class="market-unit">コスト削減</div>
+        <div class="market-label">AI活用時の平均制作コスト削減率<br>企業側の「採用理由」の最大要因</div>
+      </div>
+    </div>
+
+    <!-- よくある間違い -->
+    <div class="sec-head mb8">
+      <div class="sec-dot" style="background:var(--red);"></div>
+      <div class="sec-name" style="color:var(--red);">Common Mistakes — よくある間違い（通常ルート）</div>
+    </div>
+    <div class="mistake-row">
+      <div class="mistake-box">
+        <div class="mistake-x">✗</div>
+        <div class="mistake-title">ツールを磨けば稼げる</div>
+        <div class="mistake-text">RunwayやKlingを使いこなせれば仕事が来ると思い込み、ひたすら学習を続ける。しかし「使える」スキルはツールが普及するほど価値が下がる。スキルアップと収益化は別の話。</div>
+        <div class="mistake-why">→ 学習ループから抜け出せない</div>
+      </div>
+      <div class="mistake-box">
+        <div class="mistake-x">✗</div>
+        <div class="mistake-title">まずクラウドソーシングから</div>
+        <div class="mistake-text">CrowdWorksやランサーズで経験を積もうとする。実際は価格競争の中で500〜3,000円/本の世界に引きずり込まれる。この市場で単価を上げることはほぼ不可能。</div>
+        <div class="mistake-why">→ 消耗するだけで実力も収入も上がらない</div>
+      </div>
+      <div class="mistake-box">
+        <div class="mistake-x">✗</div>
+        <div class="mistake-title">準備が整ってから営業する</div>
+        <div class="mistake-text">「ポートフォリオが完成したら」「もう少しスキルが上がったら」と先送りし続ける。しかし企業が見ているのはスキルより「対応力と信頼性」。永遠に準備中のまま。</div>
+        <div class="mistake-why">→ 完璧主義が最大の収益化障壁になる</div>
+      </div>
+    </div>
+
+    <!-- 区切り -->
+    <div class="route-transition">
+      <div class="rt-line"></div>
+      <div class="rt-label">▼ スクールが教える正しいルート</div>
+      <div class="rt-line"></div>
+    </div>
+
+    <!-- スクールの4ステップ -->
+    <div class="sec-head mb8">
+      <div class="sec-dot" style="background:var(--gold);"></div>
+      <div class="sec-name" style="color:#7A5B10;">School Method — 3つの壁を越える4ステップ</div>
+    </div>
+    <div class="school-row">
+      <div class="school-box">
+        <div class="school-num">01</div>
+        <div class="school-title">「企業が個人に依頼できない」構造を理解する</div>
+        <div class="school-text">企業がフリーランスへの発注を避けるのは、スキルや価格の問題ではない。著作権処理・納品体制・法務リスクの問題から、<strong>構造的に個人へ発注できない</strong>仕組みになっている。この構造の正体を知ることが、戦略の出発点。</div>
+        <div class="school-point">→ 「なぜ依頼されないか」を構造で理解する</div>
+      </div>
+      <div class="school-box">
+        <div class="school-num">02</div>
+        <div class="school-title">プロと同じやり方を自分のものにする</div>
+        <div class="school-text">企業が安心して発注できる「権利処理・納品フォーマット・進行管理」のやり方は、業界にすでに確立されている。一から作り上げるのではなく、<strong>その型を自分のやり方として再現する</strong>ことで、企業の信頼基準をクリアできる。</div>
+        <div class="school-point">→ プロの型を学び、自分で再現する</div>
+      </div>
+      <div class="school-box">
+        <div class="school-num">03</div>
+        <div class="school-title">企業から信頼される状態を整える</div>
+        <div class="school-text">市場の構造を理解した上で、企業の「安心して発注できる相手」という基準を満たす状態を準備する。スキルを磨く前に<strong>「信頼の担保」を整えること</strong>が、高単価受注への最短経路。</div>
+        <div class="school-point">→ 信頼が整えば、案件は自然と動き始める</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">3 / 3</div>
+  </div>
+</div>
+
+
+<script>
+  function enableEdit() {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('editing'));
+    const sel = [
+      '.ph-eyebrow','.ph-title','.ph-sub',
+      '.phm-title',
+      '.ic-title','.ic-val','.ic-chance',
+      '.why-title','.why-text','.why-arrow',
+      '.action-step-title','.action-step-text','.action-step-point',
+      '.market-label',
+      '.pf-left'
+    ].join(',');
+    document.querySelectorAll(sel).forEach(el =>
+      el.setAttribute('contenteditable','true')
+    );
+    document.querySelector('.btn-edit').style.display = 'none';
+    document.querySelector('.btn-save').style.display = 'inline-block';
+    document.querySelector('.edit-hint').style.display = 'inline';
+  }
+
+  function saveHTML() {
+    document.querySelectorAll('[contenteditable]').forEach(el =>
+      el.removeAttribute('contenteditable')
+    );
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('editing'));
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ai_video_insider_edited.html';
+    a.click();
+    setTimeout(() => {
+      document.querySelector('.btn-edit').style.display = 'inline-block';
+      document.querySelector('.btn-save').style.display = 'none';
+      document.querySelector('.edit-hint').style.display = 'none';
+    }, 500);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成AI動画を仕事にする方法 | REDスクール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #e91e8c; --pink-dark: #b5156d;
+      --green: #27a84a; --green-dark: #1a7a35;
+      --gold: #f59e0b; --dark: #1a1a1a; --gray: #555;
+      --max-w: 720px;
+    }
+    body { font-family: 'Noto Serif JP','Hiragino Mincho ProN',Georgia,serif; color: var(--dark); background: #fff; font-size: 17px; line-height: 1.8; }
+
+    /* ── アニメーション ── */
+    .fade-up { opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+    .fade-up-d1{transition-delay:.12s} .fade-up-d2{transition-delay:.22s} .fade-up-d3{transition-delay:.32s}
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    mark { background: #fff176; padding: 0 3px; }
+    .red { color: #c0392b; }
+    .center { text-align: center; }
+
+    /* 編集モード */
+    [contenteditable="true"] { outline: 2px dashed rgba(233,30,140,0.35); border-radius: 3px; }
+    [contenteditable="true"]:focus { outline: 2px solid var(--pink); background: rgba(233,30,140,0.04); }
+
+    /* ─── 緊急バー ─── */
+    .urgency { background: linear-gradient(135deg,var(--pink),#c2185b); color:#fff; text-align:center; padding:12px 16px; font-size:0.88rem; font-weight:700; }
+    .urgency span { background:#fff; color:var(--pink); padding:2px 10px; border-radius:4px; margin-left:8px; }
+
+    /* ─── HERO ─── */
+    .hero { background:#fff; padding:48px 0 40px; border-bottom:1px solid #eee; }
+    .hero-tag { display:inline-block; background:var(--pink); color:#fff; font-size:0.78rem; font-weight:700; padding:5px 16px; border-radius:20px; margin-bottom:18px; font-family:sans-serif; }
+    .hero-headline { font-size:clamp(1.5rem,3.8vw,2.2rem); font-weight:700; line-height:1.5; text-align:center; margin-bottom:12px; }
+    .hero-sub { font-size:1rem; text-align:center; color:var(--gray); border-top:1px solid #eee; border-bottom:1px solid #eee; padding:10px 0; margin-bottom:32px; }
+    .hero-body { display:flex; gap:32px; align-items:flex-start; margin-bottom:32px; }
+    .book-cover { flex:0 0 200px; width:200px; height:270px; background:#1a237e; border-radius:4px; overflow:hidden; box-shadow:4px 4px 20px rgba(0,0,0,0.2); display:flex; align-items:center; justify-content:center; font-size:0.8rem; color:#fff; }
+    .book-cover img { width:100%; height:100%; object-fit:cover; }
+    .hero-copy p { margin-bottom:12px; }
+    .promise-box { background:#f0faf3; border-left:5px solid var(--green); padding:14px 18px; margin:18px 0; font-size:1rem; font-weight:700; color:#1a5c2e; }
+    .check-list { list-style:none; margin:12px 0; }
+    .check-list li { padding:6px 0 6px 26px; position:relative; font-size:0.95rem; }
+    .check-list li::before { content:'✓'; position:absolute; left:0; color:var(--green); font-weight:700; }
+
+    .btn-cta { display:block; max-width:480px; margin:0 auto; padding:20px 28px; background:linear-gradient(180deg,#34c75a,var(--green)); color:#fff; font-size:1.2rem; font-weight:900; text-align:center; text-decoration:none; border-radius:10px; border:none; cursor:pointer; box-shadow:0 6px 0 var(--green-dark),0 8px 24px rgba(39,168,74,.35); transition:transform .15s,box-shadow .15s; line-height:1.4; font-family:'Noto Sans JP',sans-serif; position:relative; overflow:hidden; }
+    .btn-cta::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent); transform:translateX(-100%); animation:btn-shine 2.8s infinite; }
+    @keyframes btn-shine { 60%{transform:translateX(100%)} 100%{transform:translateX(100%)} }
+    .btn-cta:hover { transform:translateY(-2px); box-shadow:0 8px 0 var(--green-dark),0 12px 28px rgba(39,168,74,.4); }
+    .btn-cta small { display:block; font-size:0.78rem; font-weight:400; margin-top:6px; opacity:.85; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 56px 0; }
+    .section-label { display:inline-block; background:var(--pink); color:#fff; font-size:0.78rem; font-weight:700; padding:5px 16px; border-radius:20px; margin-bottom:16px; font-family:sans-serif; }
+    h2.section-title { font-size:clamp(1.3rem,3.2vw,1.9rem); font-weight:700; line-height:1.5; margin-bottom:24px; }
+
+    /* ─── PAIN ─── */
+    .pain-section { background:#fafaf7; }
+    .pain-list { list-style:none; margin:24px 0; }
+    .pain-list li { padding:14px 18px 14px 52px; position:relative; background:#fff; border:1px solid #eee; border-radius:6px; margin-bottom:10px; box-shadow:0 2px 4px rgba(0,0,0,0.04); }
+    .pain-list li::before { content:'☑'; position:absolute; left:14px; color:var(--pink); font-size:1.2rem; }
+    .pain-closing { background:#fff5f8; border:2px solid var(--pink); border-radius:8px; padding:18px 22px; margin-top:24px; font-weight:700; color:var(--pink-dark); }
+
+    /* ─── PROMISE ─── */
+    .promise-section { background:#f8fffe; }
+    .merit-list { list-style:none; margin:20px 0; display:grid; gap:14px; }
+    .merit-list li { padding:18px 20px 18px 56px; position:relative; background:#fff; border:1px solid #d4edda; border-radius:8px; box-shadow:0 2px 8px rgba(39,168,74,0.08); }
+    .merit-list li::before { content:'✓'; position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--green); font-weight:700; font-size:1.3rem; }
+    .merit-list li strong { display:block; margin-bottom:4px; }
+    .merit-list li span { font-size:0.9rem; color:var(--gray); }
+
+    /* ─── AUTHOR ─── */
+    .author-section { background:#fafaf7; }
+    .author-card { display:flex; gap:28px; align-items:flex-start; background:#fff; border:1px solid #ddd; border-radius:8px; padding:28px; margin-top:20px; }
+    .author-photo { flex:0 0 120px; width:120px; height:120px; border-radius:50%; overflow:hidden; background:#dde; }
+    .author-photo img { width:100%; height:100%; object-fit:cover; }
+    .author-card h3 { font-size:1.2rem; margin-bottom:4px; }
+    .author-role { color:var(--pink); font-size:0.82rem; margin-bottom:10px; font-family:sans-serif; }
+    .author-card p { font-size:0.9rem; margin-bottom:10px; }
+    .achievement-list { list-style:none; }
+    .achievement-list li { padding:6px 0 6px 20px; position:relative; font-size:0.88rem; border-bottom:1px solid #f0f0f0; }
+    .achievement-list li::before { content:'◆'; position:absolute; left:0; color:var(--pink); font-size:0.7rem; top:10px; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-section { background:#fff; }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:24px; }
+    .testi-card { background:#fafaf7; border:1px solid #eee; border-radius:8px; padding:20px; }
+    .testi-stars { color:#f59e0b; margin-bottom:8px; font-size:0.9rem; }
+    .testi-text { font-size:0.9rem; margin-bottom:12px; }
+    .testi-name { font-size:0.8rem; color:var(--gray); font-family:sans-serif; }
+
+    /* ─── OFFER ─── */
+    .offer-section { background:#fff8f0; }
+    .offer-box { background:#fff; border:2px solid var(--pink); border-radius:10px; overflow:hidden; margin-top:20px; }
+    .offer-box-header { background:var(--pink); color:#fff; padding:14px 24px; font-weight:700; font-family:sans-serif; }
+    .offer-box-body { padding:24px; }
+    .price-original { font-size:0.9rem; color:var(--gray); text-decoration:line-through; }
+    .price-current { font-size:2.4rem; font-weight:900; color:var(--pink); line-height:1.1; }
+    .price-current small { font-size:1rem; }
+    .bonus-list { list-style:none; margin:16px 0; }
+    .bonus-list li { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed #eee; font-size:0.9rem; }
+    .bonus-value { color:var(--pink); font-weight:700; white-space:nowrap; margin-left:12px; font-family:sans-serif; }
+    .total-row { display:flex; justify-content:space-between; padding:14px 0 0; font-weight:700; }
+
+    /* ─── GUARANTEE ─── */
+    .guarantee-section { background:#fafaf7; }
+    .guarantee-box { display:flex; gap:24px; align-items:flex-start; background:#fff; border:2px solid var(--green); border-radius:10px; padding:28px; margin-top:20px; }
+    .guarantee-badge { flex:0 0 90px; width:90px; height:90px; border-radius:50%; background:var(--green); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; text-align:center; font-family:sans-serif; }
+    .guarantee-badge .days { font-size:1.8rem; line-height:1; }
+
+    /* ─── FAQ ─── */
+    .faq-section { background:#fff; }
+    .faq-item { border:1px solid #e0e0e0; border-radius:6px; margin-bottom:12px; overflow:hidden; }
+    .faq-q { background:#fafaf7; padding:16px 20px; font-weight:700; font-size:0.95rem; }
+    .faq-q::before { content:'Q. '; color:#c0392b; }
+    .faq-a { padding:14px 20px 14px 46px; font-size:0.92rem; color:var(--gray); border-top:1px solid #eee; position:relative; }
+    .faq-a::before { content:'A.'; position:absolute; left:20px; color:#1a237e; font-weight:700; }
+
+    /* ─── FINAL CTA ─── */
+    .final-cta { background:linear-gradient(135deg,var(--pink) 0%,#c2185b 60%,#880e4f 100%); padding:72px 0; text-align:center; position:relative; overflow:hidden; }
+    .final-cta::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:500px; height:500px; border-radius:50%; background:rgba(255,255,255,0.06); pointer-events:none; }
+    .final-cta h2 { color:#fff; font-size:clamp(1.4rem,3.5vw,2.1rem); margin-bottom:12px; }
+    .final-cta p { color:rgba(255,255,255,.85); margin-bottom:28px; font-size:1rem; }
+    .final-cta .btn-cta { background:linear-gradient(180deg,#fff,#f5f5f5); color:var(--pink); box-shadow:0 6px 0 rgba(0,0,0,0.2),0 10px 30px rgba(0,0,0,.2); font-size:1.15rem; }
+    .final-cta .btn-cta::after { display:none; }
+
+    /* ─── PS ─── */
+    .ps-section { background:#fff; padding:40px 0; }
+    .ps-box { background:#fafaf7; border-left:4px solid var(--pink); padding:20px 24px; font-size:0.95rem; border-radius:0 8px 8px 0; }
+
+    footer { background:#222; color:#888; text-align:center; padding:24px 20px; font-size:0.78rem; font-family:sans-serif; }
+    footer a { color:#aaa; margin:0 8px; }
+
+    @media(max-width:600px) {
+      .hero-body { flex-direction:column; }
+      .author-card { flex-direction:column; }
+      .guarantee-box { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 緊急バー -->
+  <div class="urgency fade-up visible" contenteditable="true">
+    ⚠ 期間限定・無料公開中 ―― 無料視聴は
+    <span>〔○月○日（○）23:59〕まで</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <div class="center">
+        <span class="hero-tag" contenteditable="true">📘 無料WEB講座・期間限定公開</span>
+      </div>
+      <h1 class="hero-headline" contenteditable="true">
+        AIを学んだのに<mark>なぜか稼げない人</mark>が<br>
+        企業から直接「AI動画案件」を<br>
+        受注し続けられるようになる秘密
+      </h1>
+      <p class="hero-sub" contenteditable="true">
+        〜 映画監督・谷内田が東京タワー真下から公開する「仕事直結型」AI動画マネタイズの全貌 〜
+      </p>
+      <div class="hero-body">
+        <div class="book-cover">
+          <!-- <img src="images/book-cover.png" alt="書影"> -->
+          書影<br>book-cover.png
+        </div>
+        <div class="hero-copy">
+          <p contenteditable="true">あなたは今、<mark>「AIを学んでも収入が変わらない」</mark>という状況にいませんか？</p>
+          <p contenteditable="true">ChatGPT、画像生成、動画生成…さまざまなAIツールを試した。でも、現実の収入は以前と変わらない。それは<strong>あなたのせいではありません。</strong></p>
+          <div class="promise-box" contenteditable="true">
+            📘 本書では、企業案件を受注し続けるための「3つの要素」をすべて公開します
+          </div>
+          <ul class="check-list">
+            <li contenteditable="true">未経験から最短1ヶ月で「企業案件」に参画</li>
+            <li contenteditable="true">営業ゼロで案件が届く「受注の仕組み」</li>
+            <li contenteditable="true">0円で使い放題のAI動画環境の作り方</li>
+          </ul>
+        </div>
+      </div>
+      <a href="#offer" class="btn-cta" contenteditable="true">
+        今すぐ無料で徹底解説WEB講座に参加する →
+        <small>※ 無料期間：〔○月○日（○）23:59〕まで</small>
+      </a>
+    </div>
+  </div>
+
+  <!-- PAIN -->
+  <section class="pain-section">
+    <div class="container">
+      <span class="section-label" contenteditable="true">こんなお悩みはありませんか？</span>
+      <h2 class="section-title red" contenteditable="true">
+        もしあなたが<mark>「AIで稼ぐ」ことに</mark><br>まだ壁を感じているなら…
+      </h2>
+      <ul class="pain-list">
+        <li contenteditable="true">AIスクールで学んだのに、収入は以前と何も変わっていない</li>
+        <li contenteditable="true">ChatGPTや画像生成AIを使いこなせるのに、仕事に繋がらない</li>
+        <li contenteditable="true">「AI動画」に興味があるが、どこから手をつければいいか分からない</li>
+        <li contenteditable="true">副業を始めたいが、クライアントの見つけ方がわからず営業も苦手</li>
+        <li contenteditable="true">AIツールへの課金がかさんで、費用対効果が出ていない</li>
+        <li contenteditable="true">「自分にはセンスがない」と思い込んで、行動できずにいる</li>
+      </ul>
+      <p contenteditable="true">これらは<mark>あなたの努力不足でも、才能のなさでもありません。</mark><br>「学ぶ場所」と「稼ぐ場所」がつながっていなかっただけです。</p>
+      <div class="pain-closing" contenteditable="true">
+        AIを学んでも稼げない「AIマネタイズ難民」が急増している今、<br>
+        求められているのはスキルではなく<strong>「出口設計のある学び」</strong>です。
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="promise-section">
+    <div class="container">
+      <span class="section-label" contenteditable="true">このWEB講座で得られること</span>
+      <h2 class="section-title" contenteditable="true">視聴後に手に入る<mark>４つの確信</mark></h2>
+      <ul class="merit-list">
+        <li contenteditable="true">
+          <strong>「なぜ今、AI動画の企業案件だけが正解なのか」がわかる</strong>
+          <span>ChatGPTやブラウザAIではなく、ComfyUIを使った企業向け生成AI動画が「唯一現実的なマネタイズ手段」である理由を現場データとともに解説。</span>
+        </li>
+        <li contenteditable="true">
+          <strong>企業案件を受注するための「3つの要素」の全貌</strong>
+          <span>①AIスキル（ComfyUI）②映像の文法 ③企業からの信頼。この3つが揃って初めて案件が取れる構造を具体的に学べます。</span>
+        </li>
+        <li contenteditable="true">
+          <strong>営業ゼロで案件が届く「出口設計」の仕組み</strong>
+          <span>RED MAKER株式会社が持つ企業ネットワークを通じて、自分で営業しなくても案件が届く仕組みを初公開。</span>
+        </li>
+        <li contenteditable="true">
+          <strong>月収〔○○〕万円超の受講生が実際に作っている動画と収益モデル</strong>
+          <span>実際にマネタイズしている受講生の事例を公開。「自分にもできる」と確信できるリアルなビフォーアフターを紹介します。</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AUTHOR -->
+  <section class="author-section">
+    <div class="container">
+      <span class="section-label" contenteditable="true">講師紹介</span>
+      <h2 class="section-title" contenteditable="true">なぜ私の話が信頼できるのか</h2>
+      <div class="author-card">
+        <div class="author-photo">
+          <img src="images/谷内田さん公式.png" alt="谷内田" style="object-position:88% 45%;">
+        </div>
+        <div>
+          <h3 contenteditable="true">谷内田 〔フルネーム〕</h3>
+          <div class="author-role" contenteditable="true">RED MAKER株式会社 現場責任者 ／ 映画監督 ／ REDスクール メイン講師</div>
+          <p contenteditable="true">東京タワー真下のデジタルアミューズメントパーク「RED TOKYO」を運営するRED MAKER株式会社で、映像制作・IP事業・AI動画プロジェクトの現場を統括。2022年から生成AI動画に没頭し4年間最前線で活動。</p>
+          <ul class="achievement-list">
+            <li contenteditable="true">映画監督として活動。映像業界キャリア〔○○〕年以上・Wikipedia掲載</li>
+            <li contenteditable="true">テレビ局・映画館・海外企業など多数の企業からAI動画案件を受注中</li>
+            <li contenteditable="true">イオン映画館でのCM上映プロジェクトにスクール生が参画</li>
+            <li contenteditable="true">〔スクール生の実績・人数など〕</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <span class="section-label" contenteditable="true">受講生の声</span>
+      <h2 class="section-title center" contenteditable="true">すでに<mark>〔○○〕名以上</mark>が結果を出しています</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars" contenteditable="true">★★★★★</div>
+          <p class="testi-text" contenteditable="true">〔受講生の声：Before→Afterを具体的に。数字があると説得力UP〕</p>
+          <div class="testi-name" contenteditable="true">〇〇県 ○○さん（○○代・○○職）</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" contenteditable="true">★★★★★</div>
+          <p class="testi-text" contenteditable="true">〔受講生の声：Before→Afterを具体的に。数字があると説得力UP〕</p>
+          <div class="testi-name" contenteditable="true">〇〇県 ○○さん（○○代・○○職）</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" contenteditable="true">★★★★★</div>
+          <p class="testi-text" contenteditable="true">〔受講生の声：Before→Afterを具体的に。数字があると説得力UP〕</p>
+          <div class="testi-name" contenteditable="true">〇〇県 ○○さん（○○代・○○職）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="offer-section" id="offer">
+    <div class="container">
+      <span class="section-label" contenteditable="true">今だけ無料・期間限定</span>
+      <h2 class="section-title" contenteditable="true">今すぐ登録すると<mark>無料で受け取れるもの</mark></h2>
+      <div class="offer-box">
+        <div class="offer-box-header" contenteditable="true">◆ 公式LINE登録者だけに届く２大特典</div>
+        <div class="offer-box-body">
+          <h3 contenteditable="true">🎥 無料WEB講座「AI動画マネタイズの全貌」（〔○○〕分）</h3>
+          <div style="margin:12px 0;">
+            <div class="price-original" contenteditable="true">通常 ¥〇〇,〇〇〇相当のスクール説明会</div>
+            <div class="price-current" contenteditable="true">今だけ<small>完全</small>無料</div>
+          </div>
+          <h4 style="margin-top:20px; margin-bottom:4px;" contenteditable="true">🎁 LINE登録者限定！２大プレゼント</h4>
+          <ul class="bonus-list">
+            <li>
+              <span contenteditable="true">【特典１】〔特典名〕（PDF）</span>
+              <span class="bonus-value" contenteditable="true">¥〇,〇〇〇相当</span>
+            </li>
+            <li>
+              <span contenteditable="true">【特典２】〔特典名〕（PDF）</span>
+              <span class="bonus-value" contenteditable="true">¥〇,〇〇〇相当</span>
+            </li>
+          </ul>
+          <div class="total-row">
+            <span contenteditable="true">合計価値</span>
+            <span style="color:var(--pink); font-size:1.1rem;" contenteditable="true">¥〇〇,〇〇〇相当 → 今だけ完全無料</span>
+          </div>
+        </div>
+      </div>
+      <br>
+      <a href="#" class="btn-cta" contenteditable="true">
+        今すぐ無料で徹底解説WEB講座に参加する →
+        <small>※ 登録後すぐ視聴可。無料期間：〔○月○日〕まで</small>
+      </a>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section class="guarantee-section">
+    <div class="container">
+      <span class="section-label" contenteditable="true">安心の保証</span>
+      <h2 class="section-title" contenteditable="true">もし満足できなければ<mark>全額返金します</mark></h2>
+      <div class="guarantee-box">
+        <div class="guarantee-badge">
+          <span class="days">30</span>
+          <span>日間</span>
+          <span>全額返金</span>
+        </div>
+        <div contenteditable="true">
+          <p>本書を受け取ってから<strong>30日以内</strong>であれば、理由を問わず全額返金します。</p>
+          <br>
+          <p>〔なぜ保証できるのかの理由。製品への自信を示す。〕あなたに損をさせることは絶対にありません。まずはリスクなく試してみてください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <span class="section-label" contenteditable="true">よくある質問</span>
+      <h2 class="section-title" contenteditable="true">FAQ</h2>
+      <div class="faq-item">
+        <div class="faq-q" contenteditable="true">AIや動画の経験がゼロでも大丈夫ですか？</div>
+        <div class="faq-a" contenteditable="true">はい、まったく問題ありません。ComfyUIは要点さえ押さえれば、早い人で3日、普通の人でも1〜2週間で使いこなせます。スクールでは未経験の方を最短で実践に繋げるカリキュラムを提供しています。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" contenteditable="true">自分で営業しないといけませんか？</div>
+        <div class="faq-a" contenteditable="true">REDスクールでは、RED MAKER株式会社の企業ネットワークを通じて案件をご紹介する仕組みがあります。自分で営業しなくても案件が来る環境を用意しています。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" contenteditable="true">高性能なパソコンが必要ですか？</div>
+        <div class="faq-a" contenteditable="true">〔パソコンスペックに関する回答〕</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" contenteditable="true">〔よくある質問を追加〕</div>
+        <div class="faq-a" contenteditable="true">〔回答〕</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 contenteditable="true">まだ迷っているあなたへ</h2>
+      <p style="color:rgba(255,255,255,0.9); margin-bottom:28px; font-size:1rem;" contenteditable="true">
+        AI動画の需要は今この瞬間も増え続けています。<br>
+        受け皿が足りない今が、最大のチャンスです。
+      </p>
+      <a href="#offer" class="btn-cta" contenteditable="true">
+        今すぐ無料WEB講座に参加する →
+        <small>登録無料・いつでも配信停止可能</small>
+      </a>
+    </div>
+  </section>
+
+  <!-- P.S. -->
+  <section class="ps-section">
+    <div class="container">
+      <div class="ps-box" contenteditable="true">
+        <strong>P.S.</strong> この無料WEB講座は、予告なく終了する場合があります。「いつか見ようと思って」そのままにしてきたことが、今のあなたの状況を作っています。今日こそ、最初の一歩を踏み出してください。
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="#" contenteditable="true">プライバシーポリシー</a>
+    <a href="#" contenteditable="true">特定商取引法に基づく表示</a>
+    <a href="#" contenteditable="true">運営会社</a>
+    <br><br>
+    <span contenteditable="true">Copyright © 2025 RED MAKER株式会社. All Rights Reserved.</span>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜAIスクールを卒業した人の99%は稼げないのか | REDスクール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:   #c9281d;
+      --ink:   #111;
+      --gray:  #f7f5f2;
+      --warm:  #fdf8f0;
+      --border:#e5e0d8;
+      --muted: #888;
+      --white: #fff;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white); color: var(--ink);
+      font-size: 16px; line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── アニメーション ── */
+    .r { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+    .r.on { opacity: 1; transform: none; }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--ink); padding: 0 32px; height: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 99;
+    }
+    .header-logo { font-size: .72rem; font-weight: 700; letter-spacing: .16em; color: #c9a84c; }
+    .header-cta { padding: 7px 18px; background: var(--red); color: #fff; font-size: .72rem; font-weight: 700; border-radius: 3px; text-decoration: none; }
+
+    /* ══════════════════════════════
+       HERO ── 新聞一面スタイル
+    ══════════════════════════════ */
+    .hero { background: var(--ink); padding: 80px 0 72px; }
+    .hero-inner { max-width: 760px; margin: 0 auto; padding: 0 32px; text-align: center; }
+    .hero-kicker {
+      font-size: .68rem; font-weight: 700; letter-spacing: .2em; color: var(--red);
+      text-transform: uppercase; margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .hero-kicker::before, .hero-kicker::after { content: ''; display: block; flex: 1; max-width: 48px; height: 1px; background: var(--red); }
+    .hero-stat {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(4rem, 12vw, 9rem); font-weight: 900; line-height: 1;
+      color: var(--red); letter-spacing: -.04em; margin-bottom: 4px;
+    }
+    .hero-stat-label { font-size: .78rem; color: rgba(255,255,255,.35); letter-spacing: .12em; margin-bottom: 36px; }
+    .hero-h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 3.8vw, 2.8rem); font-weight: 900;
+      line-height: 1.35; color: #fff; margin-bottom: 22px; letter-spacing: -.01em;
+    }
+    .hero-h1 em { color: var(--red); font-style: normal; }
+    .hero-deck { font-size: clamp(.88rem, 1.5vw, 1rem); color: rgba(255,255,255,.5); line-height: 1.9; max-width: 560px; margin: 0 auto 44px; }
+    .hero-deck strong { color: rgba(255,255,255,.8); }
+    .btn-hero {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 16px 44px; background: var(--red); color: #fff;
+      font-size: .97rem; font-weight: 700; border-radius: 3px;
+      text-decoration: none; box-shadow: 0 0 48px rgba(201,40,29,.4);
+      transition: background .2s; line-height: 1.3;
+    }
+    .btn-hero small { font-size: .68rem; font-weight: 400; color: rgba(255,255,255,.55); margin-top: 4px; }
+    .btn-hero:hover { background: #a51e15; }
+
+    /* ══════════════════════════════
+       INDICTMENT ── 告発・問題定義
+    ══════════════════════════════ */
+    .indict { padding: 88px 0; background: var(--warm); }
+    .indict-inner { max-width: 680px; margin: 0 auto; padding: 0 32px; }
+    .label {
+      font-size: .62rem; font-weight: 700; letter-spacing: .18em; color: var(--red);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    }
+    .label::before { content: ''; width: 14px; height: 1.5px; background: var(--red); }
+    .indict h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem); font-weight: 900;
+      line-height: 1.35; margin-bottom: 28px;
+    }
+    .indict h2 em { color: var(--red); font-style: normal; }
+    .prose { font-size: .96rem; color: #444; line-height: 2.1; }
+    .prose p { margin-bottom: 20px; }
+    .prose strong { color: var(--ink); font-weight: 700; }
+    .prose em { color: var(--red); font-style: normal; font-weight: 700; }
+
+    /* ══════════════════════════════
+       THREE LIES ── 3つの不完全な真実
+    ══════════════════════════════ */
+    .lies { background: var(--white); padding: 88px 0; }
+    .lies-inner { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+    .lies h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 900; line-height: 1.35; margin-bottom: 48px;
+    }
+    .lies h2 em { color: var(--red); font-style: normal; }
+    .lie-block { margin-bottom: 52px; }
+    .lie-block:last-child { margin-bottom: 0; }
+    .lie-num { font-size: 3.8rem; font-weight: 900; color: rgba(201,40,29,.1); line-height: 1; margin-bottom: 8px; letter-spacing: -.04em; }
+    .lie-claim {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem; font-weight: 900; color: #bbb;
+      margin-bottom: 6px; text-decoration: line-through;
+      text-decoration-color: rgba(201,40,29,.5);
+    }
+    .lie-truth { font-size: .9rem; color: #444; line-height: 2; padding-left: 16px; border-left: 2px solid var(--border); }
+    .lie-truth strong { color: var(--ink); }
+    .lie-truth em { color: var(--red); font-style: normal; font-weight: 700; }
+
+    /* ══════════════════════════════
+       TURNING POINT ── 転換点
+    ══════════════════════════════ */
+    .turn { background: var(--gray); padding: 88px 0; }
+    .turn-inner { max-width: 680px; margin: 0 auto; padding: 0 32px; }
+    .bigquote {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 900;
+      line-height: 1.55; color: var(--ink); margin: 36px 0;
+      padding: 32px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .bigquote em { color: var(--red); font-style: normal; }
+    .bigquote cite { display: block; font-size: .72rem; font-weight: 400; font-style: normal; color: var(--muted); margin-top: 14px; font-family: 'Noto Sans JP', sans-serif; }
+
+    /* ══════════════════════════════
+       SOLUTION ── 解決策
+    ══════════════════════════════ */
+    .solution { background: var(--white); padding: 88px 0; }
+    .solution-inner { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+    .solution h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.45rem, 3vw, 2.2rem); font-weight: 900; line-height: 1.35; margin-bottom: 40px;
+    }
+    .solution h2 em { color: var(--red); font-style: normal; }
+    .sol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 6px; overflow: hidden; margin-top: 48px; }
+    .sol-item { background: var(--white); padding: 32px 28px; }
+    .sol-x { font-size: .7rem; font-weight: 700; color: #bbb; text-decoration: line-through; margin-bottom: 10px; }
+    .sol-o { font-size: .98rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.4; }
+    .sol-o em { color: var(--red); font-style: normal; }
+    .sol-desc { font-size: .82rem; color: var(--muted); line-height: 1.8; }
+
+    /* ══════════════════════════════
+       EVIDENCE ── 根拠・実績
+    ══════════════════════════════ */
+    .evidence { background: var(--ink); padding: 88px 0; }
+    .evidence-inner { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+    .evidence .label { color: #c9a84c; }
+    .evidence .label::before { background: #c9a84c; }
+    .evidence h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 900; color: #fff; line-height: 1.35; margin-bottom: 40px;
+    }
+    .ev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+    .ev-item { text-align: center; }
+    .ev-num { font-family: 'Noto Serif JP', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #fff; line-height: 1; }
+    .ev-unit { font-size: .7rem; }
+    .ev-label { font-size: .72rem; color: rgba(255,255,255,.35); margin-top: 6px; letter-spacing: .06em; }
+    .ev-divider { height: 1px; background: rgba(255,255,255,.08); margin-bottom: 40px; }
+    .ev-voice { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: 28px 24px; margin-bottom: 16px; }
+    .ev-voice-text { font-size: .9rem; color: rgba(255,255,255,.65); line-height: 1.9; margin-bottom: 12px; }
+    .ev-voice-text strong { color: #fff; }
+    .ev-voice-who { font-size: .7rem; color: rgba(255,255,255,.25); display: flex; align-items: center; gap: 8px; }
+    .ev-voice-who::before { content: '—'; }
+
+    /* ══════════════════════════════
+       INSTRUCTOR
+    ══════════════════════════════ */
+    .instructor { background: var(--gray); padding: 88px 0; }
+    .inst-inner { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+    .inst-grid { display: grid; grid-template-columns: 220px 1fr; gap: 52px; align-items: start; }
+    .inst-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: 88% 20%; border-radius: 3px; filter: grayscale(10%); }
+    .inst-photo figcaption { font-size: .68rem; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+    .inst-copy h3 { font-family: 'Noto Serif JP', serif; font-size: 1.3rem; font-weight: 900; line-height: 1.4; margin-bottom: 16px; }
+    .inst-copy h3 em { color: var(--red); font-style: normal; }
+    .inst-copy .prose { font-size: .9rem; }
+
+    /* ══════════════════════════════
+       FINAL CTA
+    ══════════════════════════════ */
+    .final { background: var(--white); padding: 100px 0; }
+    .final-inner { max-width: 600px; margin: 0 auto; padding: 0 32px; text-align: center; }
+    .final h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 900; line-height: 1.5; margin-bottom: 16px;
+    }
+    .final h2 em { color: var(--red); font-style: normal; }
+    .final p { font-size: .93rem; color: #555; line-height: 1.9; margin-bottom: 36px; }
+    .btn-final {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 18px 52px; background: var(--red); color: #fff;
+      font-size: 1.02rem; font-weight: 700; border-radius: 3px;
+      text-decoration: none; box-shadow: 0 0 48px rgba(201,40,29,.3);
+      transition: background .2s; line-height: 1.3;
+    }
+    .btn-final small { font-size: .68rem; font-weight: 400; color: rgba(255,255,255,.6); margin-top: 4px; }
+    .btn-final:hover { background: #a51e15; }
+    .trust-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 18px; }
+    .trust-row span { font-size: .7rem; color: #bbb; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--ink); padding: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .f-logo { font-size: .68rem; font-weight: 700; letter-spacing: .14em; color: rgba(255,255,255,.2); }
+    .f-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .f-links a { font-size: .68rem; color: rgba(255,255,255,.2); text-decoration: none; }
+
+    [contenteditable="true"] { outline: 1px dashed rgba(201,40,29,.3); border-radius: 2px; }
+    [contenteditable="true"]:focus { outline: 1px solid var(--red); background: rgba(201,40,29,.03); }
+
+    @media(max-width:680px) {
+      .header { padding: 0 16px; }
+      .hero-inner, .indict-inner, .lies-inner, .turn-inner, .solution-inner, .evidence-inner, .inst-inner, .final-inner { padding: 0 20px; }
+      .indict, .lies, .turn, .solution, .evidence, .instructor, .final { padding: 64px 0; }
+      .sol-grid { grid-template-columns: 1fr; }
+      .ev-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .inst-grid { grid-template-columns: 1fr; gap: 28px; }
+      .inst-photo img { aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo" contenteditable="true">RED SCHOOL</div>
+  <a href="#cta" class="header-cta" contenteditable="true">無料説明会に参加</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker r" contenteditable="true">REDスクール ／ 問題の核心</div>
+    <div class="hero-stat r d1" contenteditable="true">99%</div>
+    <div class="hero-stat-label r d2" contenteditable="true">── AIスクールを卒業して、月10万以上稼げている人の割合</div>
+    <h1 class="hero-h1 r d2" contenteditable="true">
+      なぜ、AIを学んだ人のほとんどが<br>
+      <em>1円も稼げないまま終わる</em>のか。
+    </h1>
+    <p class="hero-deck r d3" contenteditable="true">
+      スキルの問題ではない。やる気の問題でもない。<br>
+      <strong>「学んだ後の出口」が、最初から設計されていないからだ。</strong><br>
+      この事実を知ったとき、何かが変わる。
+    </p>
+    <div class="r">
+      <a href="#cta" class="btn-hero">
+        無料説明会に参加する →
+        <small>ZOOM開催 ／ この場での販売なし</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INDICTMENT -->
+<section class="indict">
+  <div class="indict-inner">
+    <div class="label r" contenteditable="true">The Problem</div>
+    <h2 class="r d1" contenteditable="true">
+      AIスクール市場は今、<em>奇妙な矛盾</em>の中にある。
+    </h2>
+    <div class="prose r d2">
+      <p contenteditable="true">AI関連のスクールが乱立している。ChatGPT、画像生成、動画生成……新しいコースが毎週のように生まれている。それぞれが「これで稼げる」と言う。</p>
+      <p contenteditable="true">でも、実際に稼いでいる人がいない。</p>
+      <p contenteditable="true">受講生の声を集めると、パターンが見えてくる。<em>「学んだ。でも何に使えばいいかわからなかった」</em>——この一言が、圧倒的に多い。</p>
+      <p contenteditable="true">スクール側に悪意があるわけじゃない。<strong>ただ、「稼ぐ仕組み」ではなく「使い方」しか教えていない。</strong>それだけのことだ。でもそれが、すべての違いになる。</p>
+    </div>
+  </div>
+</section>
+
+<!-- THREE LIES -->
+<section class="lies">
+  <div class="lies-inner">
+    <div class="label r" contenteditable="true">Three Incomplete Truths</div>
+    <h2 class="r d1" contenteditable="true">
+      「正しいけど不完全」な<em>3つの常識</em>が<br>
+      あなたを止めている。
+    </h2>
+
+    <div class="lie-block r">
+      <div class="lie-num">01</div>
+      <div class="lie-claim" contenteditable="true">「AIスキルを磨けば稼げるようになる」</div>
+      <div class="lie-truth" contenteditable="true">スキルは必要条件だが、十分条件ではない。<strong>受け取る仕組み（出口）がなければ、スキルはただの趣味になる。</strong>AIを4年学んでも稼げない人と、<em>1ヶ月で企業案件を受注した人</em>の違いは、スキル量ではなかった。</div>
+    </div>
+
+    <div class="lie-block r">
+      <div class="lie-num">02</div>
+      <div class="lie-claim" contenteditable="true">「競合が多いから、今さら参入しても遅い」</div>
+      <div class="lie-truth" contenteditable="true">参入者は増えているが、<em>「安心して任せられる」レベルに達している人はほぼゼロ</em>に近い。テレビ局・映画館・海外企業から依頼が来ているのに、こなせる外注先がいない——これが今の現場の現実だ。<strong>競合が多いのではなく、質のある人材が存在しない。</strong></div>
+    </div>
+
+    <div class="lie-block r">
+      <div class="lie-num">03</div>
+      <div class="lie-claim" contenteditable="true">「動画はセンスがある人じゃないとできない」</div>
+      <div class="lie-truth" contenteditable="true">従来の動画編集はそうだった。でもComfyUIは違う。<strong>「何を作るか」はクライアントが決める。「どう操作するか」は手順を覚えるだけだ。</strong>センスが問われる場面はほぼない。<em>早い人は3日でマスターしている。</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- TURNING POINT -->
+<section class="turn">
+  <div class="turn-inner">
+    <div class="label r" contenteditable="true">The Turning Point</div>
+    <div class="prose r d1">
+      <p contenteditable="true">私がREDスクールを作ったのは、「稼げるAIスクールを作りたかった」からではない。</p>
+      <p contenteditable="true">東京タワーの真下で映像プロダクションを経営しながら、毎週のように「AI動画を作れる外注先はいないか」という問い合わせを受けていた。テレビ局から、映画館から、海外の企業から。</p>
+    </div>
+    <blockquote class="bigquote r d2" contenteditable="true">
+      需要はある。受け皿がないだけだ。<br>
+      だったら、<em>受け皿を育てればいい。</em>
+      <cite>── 谷内田 / RED MAKER株式会社 現場責任者・映画監督</cite>
+    </blockquote>
+    <div class="prose r d3">
+      <p contenteditable="true">REDスクールはそうして生まれた。「学んだ後にどうするか」を最初から設計した、出口ありきのスクールだ。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="solution-inner">
+    <div class="label r" contenteditable="true">The Solution</div>
+    <h2 class="r d1" contenteditable="true">
+      REDスクールが他と違う、<em>たった一つのこと。</em>
+    </h2>
+    <div class="prose r d2">
+      <p contenteditable="true">学んだ後の「出口」が、最初から決まっている。</p>
+      <p contenteditable="true">RED MAKERが持つ企業ネットワークを通じて、卒業後すぐに案件参画できる仕組みがある。テレビ局・映画館・海外企業との繋がりが、そのまま受講生への案件供給になる。</p>
+    </div>
+    <div class="sol-grid r">
+      <div class="sol-item">
+        <div class="sol-x" contenteditable="true">一般的なAIスクール</div>
+        <div class="sol-o" contenteditable="true">スキルを教えて「あとは自分で」</div>
+        <p class="sol-desc" contenteditable="true">使い方はわかる。でも稼ぎ方がわからない。多くの受講生が「卒業後に迷子」になる。</p>
+      </div>
+      <div class="sol-item">
+        <div class="sol-x" contenteditable="true">REDスクール</div>
+        <div class="sol-o" contenteditable="true"><em>入学前から出口が決まっている</em></div>
+        <p class="sol-desc" contenteditable="true">企業案件受注を前提に設計されたカリキュラム。案件供給ネットワークまで含めて、一本のレールになっている。</p>
+      </div>
+      <div class="sol-item">
+        <div class="sol-x" contenteditable="true">従来の動画編集スキル</div>
+        <div class="sol-o" contenteditable="true">センス・経験・高額ツールが必要</div>
+        <p class="sol-desc" contenteditable="true">参入障壁が高く、稼ぐまでに時間がかかる。毎月の課金も増えていく。</p>
+      </div>
+      <div class="sol-item">
+        <div class="sol-x" contenteditable="true">ComfyUI（REDスクール採用）</div>
+        <div class="sol-o" contenteditable="true"><em>ローカル動作・課金ゼロ・1ミリ単位の制御</em></div>
+        <p class="sol-desc" contenteditable="true">月額費用なし。ガチャ要素ゼロで再現性が高い。企業が求める「修正対応」に確実に応えられる唯一の選択肢。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="evidence">
+  <div class="evidence-inner">
+    <div class="label r" contenteditable="true">Evidence</div>
+    <h2 class="r d1" contenteditable="true">数字と、受講生の声。</h2>
+    <div class="ev-grid r d2">
+      <div class="ev-item">
+        <div class="ev-num" contenteditable="true">最短<span class="ev-unit">1ヶ月</span></div>
+        <div class="ev-label" contenteditable="true">入学〜初案件まで</div>
+      </div>
+      <div class="ev-item">
+        <div class="ev-num" contenteditable="true">¥0</div>
+        <div class="ev-label" contenteditable="true">毎月のツール課金</div>
+      </div>
+      <div class="ev-item">
+        <div class="ev-num" contenteditable="true">〔○○〕<span class="ev-unit">名</span></div>
+        <div class="ev-label" contenteditable="true">受講生数</div>
+      </div>
+    </div>
+    <div class="ev-divider"></div>
+    <div class="r d1">
+      <div class="ev-voice">
+        <p class="ev-voice-text" contenteditable="true">「2年間AIを学んで稼げなかったのが、入学から<strong>38日で初案件を受注</strong>できた。仕組みが違うと、こんなに結果が変わるとは思っていなかった。」</p>
+        <div class="ev-voice-who" contenteditable="true">会社員・〔○○〕代 ／ 副業月〔○○〕万円達成</div>
+      </div>
+      <div class="ev-voice">
+        <p class="ev-voice-text" contenteditable="true">「動画編集は未経験。でも<strong>ComfyUIはボタン操作に近くて、センスより手順だった</strong>。今は在宅で週数時間稼働して、月〔○○〕万円。会社を辞めることを考え始めている。」</p>
+        <div class="ev-voice-who" contenteditable="true">会社員・〔○○〕代 ／ 副業開始〔○〕ヶ月目</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor">
+  <div class="inst-inner">
+    <div class="label r" contenteditable="true">Instructor</div>
+    <div class="inst-grid">
+      <figure class="r">
+        <img src="images/谷内田さん公式.png" alt="谷内田">
+        <figcaption contenteditable="true">谷内田 〔フルネーム〕<br>映画監督 / RED MAKER株式会社 現場責任者</figcaption>
+      </figure>
+      <div class="inst-copy r d2">
+        <h3 contenteditable="true">「スクールを作ったのは、<em>需要を捌くためだ</em>。」</h3>
+        <div class="prose">
+          <p contenteditable="true">映画監督として、そして東京タワー真下のプロダクション経営者として、私は4年間、AI動画の最前線にいた。</p>
+          <p contenteditable="true">テレビ局、映画館、海外クライアントから毎週依頼が来る。でも<strong>「任せられる人がいない」</strong>という問題は、ずっと解決されていなかった。</p>
+          <p contenteditable="true">REDスクールの受講生は、私のネットワークの中で仕事をする。学んだ後の行き先が、最初から決まっている。<strong>これが、このスクールが他と根本的に違う理由だ。</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="cta">
+  <div class="final-inner">
+    <div class="label r" style="justify-content:center;" contenteditable="true">Free Briefing Session</div>
+    <h2 class="r d1" contenteditable="true">
+      99%が稼げない理由を知った今、<br>
+      <em>残りの1%に入る方法を話す。</em>
+    </h2>
+    <p class="r d2" contenteditable="true">無料説明会では、REDスクールの全貌と、企業案件受注の仕組みをすべてお伝えします。この場での販売は一切ありません。「自分にできるか」を判断するための情報だけを、正直にお話しします。</p>
+    <div class="r d3">
+      <a href="#" class="btn-final">
+        無料説明会に参加する →
+        <small>ZOOM ／ 完全無料 ／ この場での販売なし</small>
+      </a>
+      <div class="trust-row">
+        <span contenteditable="true">参加費：無料</span>
+        <span contenteditable="true">販売なし</span>
+        <span contenteditable="true">次回：〔○月○日（○）○○:○○〜〕</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo" contenteditable="true">RED MAKER株式会社</div>
+  <div class="f-links">
+    <a href="#" contenteditable="true">プライバシーポリシー</a>
+    <a href="#" contenteditable="true">特定商取引法</a>
+    <a href="#" contenteditable="true">運営会社</a>
+    <span style="font-size:.68rem;color:rgba(255,255,255,.12);" contenteditable="true">© 2025 RED MAKER株式会社</span>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

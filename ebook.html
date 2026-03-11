@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIを学んでも1円も稼げない理由 | やちだ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--red:#b82219;--ink:#1c1c1c;--body:#3d3d3d;--muted:#888;--border:#e5e0d8;--bg:#f8f6f3;--cream:#fdf9f5;--white:#fff;--gold:#c9963a;--navy:#0a1628;}
+    html{scroll-behavior:smooth}
+    body{font-family:'Noto Serif JP',serif;background:#e8e4de;color:var(--ink);font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased}
+    .page{width:100%;max-width:700px;margin:0 auto 48px;background:var(--white);box-shadow:0 2px 16px rgba(0,0,0,.1);overflow:hidden}
+    @media print{body{background:#fff}.page{box-shadow:none;margin:0;page-break-after:always}}
+    .pad{padding:72px 64px}
+    /* 共通 */
+    .sec-label{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.18em;color:var(--red);margin-bottom:14px}
+    .ch-title{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:900;color:var(--ink);line-height:1.28;margin-bottom:40px;letter-spacing:-.01em}
+    .ch-title em{color:var(--red);font-style:normal}
+    .sec-title{font-size:1rem;font-weight:700;color:var(--ink);margin:40px 0 14px;line-height:1.5;padding-bottom:8px;border-bottom:1.5px solid var(--border)}
+    .sec-title-red{font-size:1rem;font-weight:700;color:var(--ink);margin:40px 0 14px;line-height:1.5;padding-left:12px;border-left:2.5px solid var(--red)}
+    p{font-size:.9rem;color:var(--body);line-height:2.05;margin-bottom:16px}
+    p strong{color:var(--ink);font-weight:700}
+    p em{color:var(--red);font-style:normal;font-weight:700}
+    .lead{font-size:.95rem;color:var(--ink);line-height:2.05;margin-bottom:20px}
+    .quote{margin:28px 0;padding:22px 28px;border-left:2px solid var(--red);background:var(--cream);font-size:.9rem;line-height:1.95;color:var(--ink);font-weight:600}
+    .rule{height:1px;background:var(--border);margin:36px 0}
+    .note-list{list-style:none;padding:0;margin:16px 0 20px}
+    .note-list li{font-family:'Noto Sans JP',sans-serif;font-size:.85rem;color:var(--body);line-height:1.8;padding:7px 0 7px 16px;border-bottom:1px solid var(--border);position:relative}
+    .note-list li:last-child{border-bottom:none}
+    .note-list li::before{content:'—';position:absolute;left:0;color:var(--red);font-weight:700}
+    .check-list{list-style:none;padding:0;margin:16px 0 20px}
+    .check-list li{font-family:'Noto Sans JP',sans-serif;font-size:.85rem;color:var(--body);line-height:1.8;padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px}
+    .check-list li:last-child{border-bottom:none}
+    .check-list li::before{content:'✓';color:var(--red);font-weight:700;flex-shrink:0;margin-top:1px;font-family:'Noto Sans JP',sans-serif}
+    /* 画像 */
+    .full-img{width:100%;display:block}
+    .img-caption{font-family:'Noto Sans JP',sans-serif;font-size:.62rem;color:var(--muted);text-align:center;padding:8px 16px;border-top:1px solid var(--border)}
+    .img-wrap{margin:24px 0}
+    .img-wrap img{width:100%;display:block}
+    .img-ph{margin:20px 0;border:1.5px dashed var(--border);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px;padding:24px;gap:8px}
+    .img-ph-label{font-family:'Noto Sans JP',sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.6}
+    /* 数字 */
+    .big-num-row{display:flex;align-items:flex-end;gap:12px;margin:28px 0}
+    .big-num{font-family:'Noto Serif JP',serif;font-size:4rem;font-weight:900;color:var(--red);line-height:1;letter-spacing:-.04em}
+    .big-num-label{font-family:'Noto Sans JP',sans-serif;font-size:.75rem;color:var(--muted);line-height:1.6;padding-bottom:4px}
+    /* 案件テーブル */
+    .price-table{margin:24px 0;border:1px solid var(--border)}
+    .price-table-head{background:var(--bg);padding:12px 20px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;border-bottom:1px solid var(--border)}
+    .price-table-head span{font-family:'Noto Sans JP',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+    .price-row{padding:13px 20px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;border-bottom:1px solid var(--border);align-items:center}
+    .price-row:last-child{border-bottom:none}
+    .price-row-type{font-family:'Noto Sans JP',sans-serif;font-size:.82rem;font-weight:700;color:var(--ink)}
+    .price-row-range{font-family:'Noto Sans JP',sans-serif;font-size:.82rem;color:var(--red);font-weight:700}
+    .price-row-note{font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--muted);line-height:1.5}
+    /* 比較 */
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:24px 0;border:1px solid var(--border)}
+    .compare-col{padding:22px 20px}
+    .compare-col.col-a{background:var(--bg);border-right:1px solid var(--border)}
+    .compare-col.col-b{background:var(--white)}
+    .compare-col-label{font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+    .compare-col.col-b .compare-col-label{color:var(--red)}
+    .compare-col-title{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.4}
+    .compare-items{list-style:none}
+    .compare-items li{font-family:'Noto Sans JP',sans-serif;font-size:.78rem;color:var(--body);line-height:1.75;display:flex;align-items:flex-start;gap:7px}
+    .compare-col.col-a .compare-items li::before{content:'×';color:#bbb;flex-shrink:0}
+    .compare-col.col-b .compare-items li::before{content:'○';color:var(--red);flex-shrink:0}
+    /* 章扉 */
+    .chapter-cover-page{background:var(--bg);padding:80px 64px;position:relative;overflow:hidden;min-height:44vh;display:flex;flex-direction:column;justify-content:flex-end}
+    .chapter-cover-page::before{content:attr(data-chapter-num);position:absolute;right:40px;top:40px;font-family:'Noto Serif JP',serif;font-size:9rem;font-weight:900;line-height:1;color:rgba(0,0,0,.045);letter-spacing:-.04em}
+    .chap-eyebrow{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:14px}
+    .chap-h{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;line-height:1.25;color:var(--ink)}
+    .chap-h em{color:var(--red);font-style:normal}
+    .chap-deck{font-family:'Noto Sans JP',sans-serif;font-size:.82rem;color:var(--muted);margin-top:16px;line-height:1.7}
+    /* 壁 */
+    .wall-block{margin:32px -64px 32px;padding:28px 64px;background:var(--bg);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border)}
+    .wall-num-label{font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.18em;color:var(--muted);margin-bottom:6px}
+    .wall-h{font-size:1.15rem;font-weight:900;color:var(--ink);line-height:1.3}
+    .wall-h em{color:var(--red);font-style:normal}
+    /* ロードマップ */
+    .roadmap{margin:28px 0}
+    .rm-item{display:flex;gap:20px}
+    .rm-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+    .rm-dot{width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--red);flex-shrink:0;margin-top:4px}
+    .rm-line{width:1px;flex:1;background:var(--border);min-height:24px}
+    .rm-item:last-child .rm-line{display:none}
+    .rm-body{flex:1;padding-bottom:28px}
+    .rm-phase{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;color:var(--red);margin-bottom:3px}
+    .rm-title{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.4}
+    .rm-desc{font-family:'Noto Sans JP',sans-serif;font-size:.8rem;color:var(--body);line-height:1.8}
+    .rm-income{display:inline-block;margin-top:8px;font-family:'Noto Sans JP',sans-serif;font-size:.78rem;font-weight:700;color:var(--red)}
+    /* 事例 */
+    .case{border:1px solid var(--border);margin:20px 0}
+    .case-head{padding:16px 22px;background:var(--bg);border-bottom:1px solid var(--border)}
+    .case-label{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.12em;color:var(--red);margin-bottom:4px}
+    .case-name{font-size:.9rem;font-weight:700;color:var(--ink);line-height:1.4}
+    .case-body{padding:20px 22px}
+    .case-body p{font-size:.83rem}
+    .case-result{padding:16px 22px;background:var(--cream);border-top:1px solid var(--border);display:flex;align-items:center;gap:18px}
+    .case-result-num{font-family:'Noto Serif JP',serif;font-size:2rem;font-weight:900;color:var(--red);line-height:1;white-space:nowrap}
+    .case-result-text{font-family:'Noto Sans JP',sans-serif;font-size:.75rem;color:var(--body);line-height:1.65}
+    /* CTA */
+    .cta-page{background:var(--ink);padding:72px 64px}
+    .cta-eyebrow{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.35);margin-bottom:14px}
+    .cta-h{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:900;color:#fff;line-height:1.4;margin-bottom:24px}
+    .cta-h em{color:var(--red);font-style:normal}
+    .cta-desc{font-family:'Noto Sans JP',sans-serif;font-size:.83rem;color:rgba(255,255,255,.45);line-height:1.9;margin-bottom:32px}
+    .cta-list{list-style:none;margin:0 0 36px;display:flex;flex-direction:column;gap:10px}
+    .cta-list li{font-family:'Noto Sans JP',sans-serif;font-size:.83rem;color:rgba(255,255,255,.6);line-height:1.7;display:flex;align-items:flex-start;gap:12px}
+    .cta-list li::before{content:'—';color:var(--red);flex-shrink:0;margin-top:2px}
+    .cta-btn{display:block;background:var(--red);color:#fff;padding:17px 36px;font-family:'Noto Sans JP',sans-serif;font-size:.92rem;font-weight:700;text-align:center;text-decoration:none;letter-spacing:.04em}
+    .cta-btn small{display:block;font-size:.65rem;font-weight:400;color:rgba(255,255,255,.45);margin-top:4px}
+    .cta-note{font-family:'Noto Sans JP',sans-serif;font-size:.62rem;color:rgba(255,255,255,.2);text-align:center;margin-top:12px}
+    /* ページフッター */
+    .pf{border-top:1px solid var(--border);padding:12px 64px;display:flex;justify-content:space-between}
+    .pf-t{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(0,0,0,.18);letter-spacing:.05em}
+    .pf-n{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(0,0,0,.2)}
+    .pf-dark{border-top:1px solid rgba(255,255,255,.07);background:var(--ink)}
+    .pf-dark .pf-t,.pf-dark .pf-n{color:rgba(255,255,255,.15)}
+    /* 未来像 */
+    .future-page{background:var(--cream);padding:72px 64px}
+    .future-eyebrow{font-family:'Noto Sans JP',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:20px}
+    .future-h{font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:900;line-height:1.3;color:var(--ink);margin-bottom:44px}
+    .future-h em{color:var(--red);font-style:normal}
+    .future-item{display:flex;gap:24px}
+    .future-line-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+    .future-dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px}
+    .future-connector{width:1px;flex:1;background:var(--border);min-height:28px}
+    .future-item:last-child .future-connector{display:none}
+    .future-content{padding-bottom:32px;flex:1}
+    .future-time{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.16em;color:var(--red);margin-bottom:5px}
+    .future-text{font-size:.88rem;color:var(--body);line-height:1.9}
+    .future-text strong{color:var(--ink);font-weight:700}
+    .future-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+    .future-tag{font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--body);border:1px solid var(--border);padding:4px 12px;border-radius:2px}
+    /* 目次 */
+    .toc-page{padding:72px 64px}
+    .toc-label{font-family:'Noto Sans JP',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:28px}
+    .toc-h{font-size:1.6rem;font-weight:900;color:var(--ink);margin-bottom:40px}
+    .toc-list{list-style:none}
+    .toc-item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+    .toc-item:first-child{border-top:1px solid var(--border)}
+    .toc-item-t{font-family:'Noto Sans JP',sans-serif;font-size:.85rem;color:var(--ink);flex:1;line-height:1.5}
+    .toc-item-t small{display:block;font-size:.68rem;color:var(--muted);margin-top:2px}
+    .toc-item-n{font-family:'Noto Sans JP',sans-serif;font-size:.68rem;color:var(--muted);flex-shrink:0}
+    .toc-section{font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.14em;color:var(--red);padding:16px 0 2px;display:block}
+    [contenteditable="true"]{outline:1px dashed rgba(184,34,25,.2);border-radius:2px}
+    [contenteditable="true"]:focus{outline:1.5px solid var(--red);background:rgba(184,34,25,.03)}
+    @media(max-width:660px){
+      .pad,.toc-page,.future-page,.cta-page{padding:48px 28px}
+      .chapter-cover-page{padding:56px 28px}
+      .wall-block{margin:28px -28px;padding:22px 28px}
+      .compare{grid-template-columns:1fr}
+      .pf{padding:12px 28px}
+      .price-table-head,.price-row{grid-template-columns:1fr 1fr}
+      .price-row-note{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     ▼▼▼ 表紙3案 — 気に入った1つを残して他を削除してください ▼▼▼
+     ═══════════════════════════════════ -->
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     表紙 TYPE A ── 参考画像（Generated）スタイル
+     明るい青/金帯 ／ カメラ・動画イメージ
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="page" id="cover-a" style="background:var(--navy);">
+  <!-- 金帯TOP -->
+  <div style="background:linear-gradient(90deg,#c9963a,#f5d98c,#c9963a);padding:10px 28px;text-align:center;">
+    <span style="font-family:'Noto Sans JP',sans-serif;font-size:.72rem;font-weight:700;color:#2a1500;letter-spacing:.08em;" contenteditable="true">AIを学んでも　1円も稼げない理由</span>
+  </div>
+  <!-- メイン画像 -->
+  <img src="images/cover-reference.png" class="full-img" alt="表紙ビジュアル">
+  <!-- 金帯BOTTOM -->
+  <div style="background:linear-gradient(90deg,#c9963a,#f5d98c,#c9963a);padding:14px 28px;text-align:center;">
+    <p style="font-family:'Noto Sans JP',sans-serif;font-size:.75rem;font-weight:700;color:#2a1500;line-height:1.7;margin:0;" contenteditable="true">9割の日本人が知らない　別次元の働き方を手に入れる<br>「3つの壁」の乗り越え方</p>
+  </div>
+  <div class="pf pf-dark"><div class="pf-t">表紙 TYPE A</div><div class="pf-n">RED SCHOOL</div></div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     表紙 TYPE B ── シネマティック東京タワー夜景版
+     インパクト大 ／ AI動画革命ビジュアル
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="page" id="cover-b" style="position:relative;background:#050d1a;overflow:hidden;">
+  <img src="images/book-cover-v3.png" style="width:100%;display:block;opacity:.75;" alt="AI動画革命 東京タワー夜景">
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:44px 48px;background:linear-gradient(to top,rgba(5,13,26,.98) 60%,rgba(5,13,26,.0));">
+    <div style="font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.35);margin-bottom:14px;" contenteditable="true">RED MAKER株式会社 ／ 映画監督 やちだ 著</div>
+    <h1 style="font-size:clamp(1.8rem,5vw,3rem);font-weight:900;line-height:1.2;color:#fff;letter-spacing:-.02em;margin-bottom:16px;" contenteditable="true">AIを学んでも<br><span style="color:#c94040;">1円も稼げない</span><br>理由</h1>
+    <p style="font-family:'Noto Sans JP',sans-serif;font-size:.8rem;color:rgba(255,255,255,.45);line-height:1.7;margin:0;" contenteditable="true">元映画監督が教える、生成動画AIを仕事にする本当の方法<br>未経験から単価100万円超えの実績あり</p>
+  </div>
+  <div style="position:absolute;top:0;left:0;right:0;padding:14px 28px;background:linear-gradient(to bottom,rgba(5,13,26,.7),transparent);display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-family:'Noto Sans JP',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.35);">RED SCHOOL</span>
+    <span style="font-family:'Noto Sans JP',sans-serif;font-size:.6rem;color:rgba(255,255,255,.25);">無料プレゼント電子書籍</span>
+  </div>
+  <div class="pf pf-dark"><div class="pf-t">表紙 TYPE B</div><div class="pf-n">RED SCHOOL</div></div>
+</div>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     表紙 TYPE C ── クリーン×インパクト版（明るい）
+     白地 ／ 大きな赤タイトル ／ モダン編集スタイル
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+<div class="page" id="cover-c" style="background:#fff;">
+  <div style="background:var(--red);height:6px;"></div>
+  <div style="padding:52px 56px 36px;">
+    <div style="font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:28px;" contenteditable="true">RED SCHOOL ／ 無料電子書籍</div>
+    <div style="font-family:'Noto Serif JP',serif;font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.1;color:var(--ink);letter-spacing:-.03em;margin-bottom:8px;" contenteditable="true">AIを学んでも<br><span style="color:var(--red);">1円も</span><br>稼げない<br>理由</div>
+    <div style="height:3px;background:var(--ink);width:100%;margin:28px 0;"></div>
+    <div style="font-family:'Noto Sans JP',sans-serif;font-size:.82rem;color:var(--body);line-height:1.8;margin-bottom:32px;" contenteditable="true">元映画監督が教える、生成動画AIを仕事にする本当の方法<br>未経験から単価100万円超えの実績あり</div>
+  </div>
+  <!-- 帯画像：ヘッダーバナーを横断 -->
+  <img src="images/header-v1.png" class="full-img" alt="RED MAKER 無料WEB講座">
+  <div style="padding:28px 56px 36px;background:var(--bg);">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+      <span style="font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--body);border:1px solid var(--border);padding:4px 12px;" contenteditable="true">日本人がまだ知らない別次元の働き方</span>
+      <span style="font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--body);border:1px solid var(--border);padding:4px 12px;" contenteditable="true">3つの壁の乗り越え方</span>
+      <span style="font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--body);border:1px solid var(--border);padding:4px 12px;" contenteditable="true">未経験から100万円案件受注</span>
+    </div>
+    <div style="font-family:'Noto Sans JP',sans-serif;font-size:.75rem;color:var(--muted);" contenteditable="true">著：やちだ ／ REDX東京 ／ 映画監督・生成AI動画プロデューサー</div>
+  </div>
+  <div class="pf"><div class="pf-t">表紙 TYPE C</div><div class="pf-n">RED SCHOOL</div></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     ▲▲▲ 表紙3案 ここまで ▲▲▲
+     ═══════════════════════════════════ -->
+
+<!-- ══════ 未来像ページ ══════ -->
+<div class="page" id="future">
+  <div class="future-page">
+    <div class="future-eyebrow" contenteditable="true">この本を読んだ6ヶ月後</div>
+    <h2 class="future-h" contenteditable="true">あなたの毎日は、<br>こう<em>変わる</em>。</h2>
+    <div style="display:flex;flex-direction:column;">
+      <div class="future-item">
+        <div class="future-line-col"><div class="future-dot"></div><div class="future-connector"></div></div>
+        <div class="future-content">
+          <div class="future-time" contenteditable="true">07:30 — 朝</div>
+          <div class="future-text" contenteditable="true">コーヒーを淹れながら、昨夜サーバーが自動生成した動画素材30本を確認する。クライアントからの「いいね」通知が3件。<strong>今日の作業は午前中で終わる。</strong></div>
+        </div>
+      </div>
+      <div class="future-item">
+        <div class="future-line-col"><div class="future-dot"></div><div class="future-connector"></div></div>
+        <div class="future-content">
+          <div class="future-time" contenteditable="true">09:00 — 作業</div>
+          <div class="future-text" contenteditable="true">企業からの依頼確認と納品。プロンプトをサーバーに投げるだけ。生成を待つ間、好きな音楽を聴く。<strong>作業時間は2時間足らず。</strong></div>
+        </div>
+      </div>
+      <div class="future-item">
+        <div class="future-line-col"><div class="future-dot"></div><div class="future-connector"></div></div>
+        <div class="future-content">
+          <div class="future-time" contenteditable="true">12:00 — 自由時間</div>
+          <div class="future-text" contenteditable="true">出社もなし、営業もなし。子どもの迎え、趣味、ゆっくり昼食。<strong>月収30〜50万円は、もう「副業感覚」で動いている。</strong></div>
+        </div>
+      </div>
+      <div class="future-item">
+        <div class="future-line-col"><div class="future-dot"></div><div class="future-connector"></div></div>
+        <div class="future-content">
+          <div class="future-time" contenteditable="true">長期的な変化</div>
+          <div class="future-text" contenteditable="true">副業収入の安定とともに、資産形成が加速し始める。競合のいない市場で、好きな人と仕事をして、お金の不安がなくなっていく。辞表を書く日を、自分で決められるようになる。それだけが、本当に欲しかったものだった。</div>
+        </div>
+      </div>
+    </div>
+    <div class="future-tags">
+      <span class="future-tag" contenteditable="true">フルリモート</span>
+      <span class="future-tag" contenteditable="true">競合ゼロの市場</span>
+      <span class="future-tag" contenteditable="true">営業不要</span>
+      <span class="future-tag" contenteditable="true">午前中完結</span>
+      <span class="future-tag" contenteditable="true">月30〜50万円</span>
+      <span class="future-tag" contenteditable="true">好きな人と仕事する</span>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-t">この本を読んだ6ヶ月後</div><div class="pf-n">—</div></div>
+</div>
+
+<!-- ══════ 目次 ══════ -->
+<div class="page" id="toc">
+  <div class="toc-page">
+    <div class="toc-label">Contents</div>
+    <h2 class="toc-h">目次</h2>
+    <ul class="toc-list">
+      <li class="toc-item"><div class="toc-item-t">はじめに<small>AIを学んだのに、何も変わっていないと感じているあなたへ</small></div><div class="toc-item-n">2</div></li>
+      <li class="toc-item"><div class="toc-item-t">限定特典のご案内</div><div class="toc-item-n">8</div></li>
+      <span class="toc-section">第1章 ── AI動画市場で今、何が起きているのか</span>
+      <li class="toc-item"><div class="toc-item-t">世界市場は10年で約5倍に<small>コカ・コーラ、Netflix、スーパーボウルの事例</small></div><div class="toc-item-n">10</div></li>
+      <li class="toc-item"><div class="toc-item-t">日本市場におけるAI活用の実例</div><div class="toc-item-n">18</div></li>
+      <li class="toc-item"><div class="toc-item-t">弊社が実際に受注している案件の種類と単価</div><div class="toc-item-n">24</div></li>
+      <li class="toc-item"><div class="toc-item-t">AI動画は特別な人だけがやる仕事なのか？</div><div class="toc-item-n">27</div></li>
+      <span class="toc-section">第2章 ── 仕事にできる人とそうでない人を分ける「3つの壁」</span>
+      <li class="toc-item"><div class="toc-item-t">【第1の壁】希少性の壁<small>「誰でもできる仕事」には価値がない</small></div><div class="toc-item-n">33</div></li>
+      <li class="toc-item"><div class="toc-item-t">【第2の壁】権利の壁<small>企業が最も警戒していること</small></div><div class="toc-item-n">42</div></li>
+      <li class="toc-item"><div class="toc-item-t">【第3の壁】環境の壁<small>PCスペック・サーバー・人間関係</small></div><div class="toc-item-n">51</div></li>
+      <span class="toc-section">第3章 ── 収益化への最短ロードマップと5つの実例</span>
+      <li class="toc-item"><div class="toc-item-t">月収100万円への3フェーズ成長モデル</div><div class="toc-item-n">60</div></li>
+      <li class="toc-item"><div class="toc-item-t">経験ゼロから「AI映画監督」になった5人の実例</div><div class="toc-item-n">63</div></li>
+      <li class="toc-item"><div class="toc-item-t">おわりに ── 2026年、あなたは「どちら側」にいますか？</div><div class="toc-item-n">70</div></li>
+    </ul>
+  </div>
+  <div class="pf"><div class="pf-t">AIを学んでも1円も稼げない理由</div><div class="pf-n">目次</div></div>
+</div>
+
+<!-- ══════ はじめに ══════ -->
+<div class="page" id="intro">
+  <div class="pad">
+    <div class="sec-label">Introduction</div>
+    <h2 class="ch-title" contenteditable="true">AIを学んだのに、<br>何も変わっていないと<br>感じているあなたへ</h2>
+
+    <p class="lead" contenteditable="true">はじめまして。REDX東京で、生成AIやAI動画に関わる複数の事業を統括している、やちだです。</p>
+
+    <!-- 著者プロフィール写真 -->
+    <div style="display:flex;gap:16px;margin:20px 0 28px;align-items:flex-start;">
+      <img src="images/谷内田さん公式.png" style="width:120px;height:120px;object-fit:cover;object-position:top;flex-shrink:0;border:1px solid var(--border);" alt="やちだ（谷内田彰久）">
+      <div>
+        <div style="font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.14em;color:var(--red);margin-bottom:4px;">Author</div>
+        <div style="font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:4px;" contenteditable="true">谷内田 彰久（やちだ あきひさ）</div>
+        <div style="font-family:'Noto Sans JP',sans-serif;font-size:.75rem;color:var(--muted);line-height:1.7;" contenteditable="true">映画監督 ／ REDX東京 代表 ／ 生成AI動画プロデューサー<br>Netflix・AmazonPrime・イオンシネマ等に作品提供</div>
+      </div>
+    </div>
+
+    <p contenteditable="true">ここ数年、企業から生成AIやAI動画に関する相談を受ける機会が一気に増えました。たとえば、広告やプロモーションにAI動画を使えないか。CMやWEB動画制作の工程にAIを組み込めないか。AIを活用する中でのリスクや注意点は何か。こうした相談です。</p>
+
+    <p contenteditable="true">一方で、個人でAIを学んでいる方や、AIクリエイターとして活動している方から相談を受けることも増えています。そのような中で、ある違和感を持つようになりました。</p>
+
+    <div class="quote" contenteditable="true">それは「企業と個人の認識のズレ」です。</div>
+
+    <h3 class="sec-title" contenteditable="true">なぜ、ちゃんと学んだはずなのに何も変わらないのか</h3>
+
+    <p contenteditable="true">不思議なのは、相談に来る人の多くが「ChatGPTって何ですか？」「AIって何ですか？」という初心者だけではないということです。「AIスクールに高額を支払って一通り学んだ」「SNSやnoteやDiscordコミュニティなどで情報収集をしている」「生成動画AIを触って、動画を作ってみた」——このような、感度が高く行動力もあるアーリーアダプターと呼ばれる人たちでも、</p>
+
+    <div class="quote" contenteditable="true">「どこでどのようにマネタイズしていけば良いのかわからない」という悩みを抱えています。</div>
+
+    <p contenteditable="true">まだ間に合います。思うような結果が出ていないのは、あなたの努力やスキル不足のせいではありません。実はAI業界には「大きな構造的問題がある」ことを多くの人が知らないだけなのです。</p>
+
+    <!-- ブランドバナー：権威性 -->
+    <div class="img-wrap">
+      <img src="images/header-v1.png" class="full-img" alt="RED MAKER × AI動画スクール">
+      <div class="img-caption">AIを学んでも稼げなかった人が1ヶ月で企業案件を受注した理由 ／ RED MAKER株式会社</div>
+    </div>
+
+    <p contenteditable="true">実際に私はNetflixやAmazonPrime、イオンシネマなどの大手企業からAI動画制作を委託される立場にいますが、日常的にAI動画を生成し、AIを仕事にしている「プロの目線」で見た際に、多くの人の目に触れるSNSや情報商材などに出てくる内容は、信頼性に欠けるものが多いと感じざるを得ません。</p>
+
+    <h3 class="sec-title" contenteditable="true">この本でお伝えすること</h3>
+
+    <p contenteditable="true">この本では、どうすればあなたがAI動画を仕事にして、今と同じかそれ以上の収入を得ていくことができるのかを解説します。ただし、AIを使えば誰でも簡単に稼げる方法、再現性のない個人的な成功体験——こういった程度の低い話はしません。その代わり、次のことをお伝えします：</p>
+
+    <ul class="check-list">
+      <li contenteditable="true">あなたが企業から求められる「次世代AI動画クリエイター」になる手順</li>
+      <li contenteditable="true">1案件でサラリーマンの「年収相当の高額フィー」をチャージする方法</li>
+      <li contenteditable="true">午前中の作業だけで、今まで以上の収入を得る「新しい働き方」の秘密</li>
+      <li contenteditable="true">急拡大市場で「先行者利益を逃す人とそうでない人の違い」</li>
+    </ul>
+
+    <p contenteditable="true">これらを、実際に企業からAI動画制作の仕事を請負い、クリエイターから相談に乗ってきた視点や経験を踏まえて解説します。「企業側」と「クリエイター側」——両方を知った上で話ができる人間は、まだまだ少ないです。</p>
+  </div>
+  <div class="pf"><div class="pf-t">はじめに</div><div class="pf-n">2</div></div>
+</div>
+
+<!-- ══════ 限定特典 ══════ -->
+<div class="page" id="tokuten">
+  <div class="pad">
+    <div class="sec-label">Special Offer</div>
+    <h2 class="ch-title" contenteditable="true">限定特典のご案内</h2>
+
+    <p contenteditable="true">私たちは現在、AI動画スクール事業を行っています。正直に言えば、手が足りなくて困っているからです。まだあなたにはAI動画についての知識がないかもしれませんが、この本や私たちの情報発信を通じてAI動画業界の現状や構造を知ることは、今後のあなたの人生にとって大きなプラスになるかもしれません。</p>
+
+    <!-- 映画監督・実績写真グリッド -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:20px 0;">
+      <div style="position:relative;">
+        <img src="images/スクリーンショット 2026-03-09 12.20.51.png" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" alt="映画スタジオにて">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">映画スタジオにて</div>
+      </div>
+      <div style="position:relative;">
+        <img src="images/466769621_10228382301250795_8850091524868979974_n.jpg" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" alt="映画「ママはダメと言うけれど。」公開舞台挨拶">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">映画公開舞台挨拶</div>
+      </div>
+      <div style="position:relative;">
+        <img src="images/スクリーンショット 2026-03-09 12.22.43.png" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" alt="海外ロケ撮影">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">海外ロケ / クルー集合</div>
+      </div>
+      <div style="position:relative;">
+        <img src="images/スクリーンショット 2026-03-09 12.24.56.png" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:top;display:block;" alt="映画祭パネル登壇">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">映画祭 パネル登壇</div>
+      </div>
+    </div>
+
+    <h3 class="sec-title" contenteditable="true">はじめまして。REDX東京のやちだです。</h3>
+
+    <p contenteditable="true">私は元々映画監督として映像業界にいました。しかし数年前、生成AIの登場で全てが変わりました。最初は正直「これは仕事を奪う技術かもしれない」そう思いました。しかし、実際に触ってみると全く違いました。AIは映像制作を別次元の世界に変えてしまう技術だったのです。</p>
+
+    <p contenteditable="true">私は現在、NetflixやAmazonPrimeVideoなどの大手プラットフォーム、あるいはナショナルクライアントと呼ばれる大企業と膝を突き合わせ、「生成動画AI活用による事業支援」を行っています。①業界のコネクションがあり、経験豊富なこと、②2018年にMidjourneyが登場した初期からAIを触っていたこと——この2点から、AI動画制作の仕事依頼が絶え間なく来ている状態です。</p>
+
+    <!-- テレビ出演・実績画像 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:20px 0;">
+      <div style="position:relative;">
+        <img src="images/スクリーンショット 2026-03-09 12.22.32.png" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" alt="テレビ番組出演">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">テレビ番組出演</div>
+      </div>
+      <div style="position:relative;">
+        <img src="images/スクリーンショット 2026-03-09 12.24.25.png" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" alt="自作映画のDVDを手に（台湾にて）">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">自作映画のDVD（台湾リリース）</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-t">限定特典のご案内</div><div class="pf-n">8</div></div>
+</div>
+
+<!-- ══════ 第1章：扉 ══════ -->
+<div class="page" id="ch1-cover">
+  <div class="chapter-cover-page" data-chapter-num="01">
+    <div class="chap-eyebrow" contenteditable="true">Chapter 01</div>
+    <h2 class="chap-h" contenteditable="true">AI動画市場は今、<br>世界で<em>何が起きている</em>のか</h2>
+    <p class="chap-deck" contenteditable="true">コカ・コーラ、Netflix、スーパーボウル——<br>世界の企業が、AI動画に本気でお金を払い始めた。</p>
+  </div>
+  <!-- 章扉画像：「動画編集はもう終わり」バナーでインパクトを追加 -->
+  <img src="images/header-v3.png" class="full-img" alt="動画編集はもう終わり。これからはAI動画監督の時代">
+</div>
+
+<!-- ══════ 第1章：世界市場 ══════ -->
+<div class="page" id="ch1a">
+  <div class="pad">
+    <h3 class="sec-title-red" contenteditable="true">コカ・コーラとスーパーボウルが示す未来</h3>
+    <p contenteditable="true">ほとんどの人が連想するAI動画といえば、SNSのエンタメ動画、AIアニメ、ディープフェイクといったものです。しかし現在、世界の市場では「生成AIを使った映像制作」が急速に広がっています。</p>
+
+    <div class="img-ph"><div class="img-ph-label">コカ・コーラのAI CM「Holidays are coming」参考画像<br>Luma / Runway / Kling使用 ／ 2024年12月放映</div></div>
+
+    <p contenteditable="true">その代表的な例が、米国の飲料メーカーCoca-Cola（コカ・コーラ）の事例です。2024年12月に放映されたクリスマスシーズンのテレビCMでは、1995年に放映された有名なCM「Holidays are coming」をリメイクする形で生成AIを活用した映像制作が行われました。このCMの制作ではLuma・Runway・Klingといった動画生成AIが使われています。特にKlingは人間の自然な動きを再現する部分で大きな役割を果たしたと言われています。映像・テキスト・画像・音声といった素材の多くが生成AIによって制作されました。</p>
+
+    <p contenteditable="true">そして最も象徴的なのが「制作期間」です。従来の方法であればこのようなCMの制作には約1年かかると言われていました。しかし、コカコーラ社はCM制作に生成AIを活用したことで<em>約2か月程度でCMが完成</em>したのです。</p>
+
+    <div class="img-ph"><div class="img-ph-label">Toys"R"Us × Sora ／ スーパーボウル2026 AI広告<br>全広告の約23%がAI関連テーマ（2026年大会）</div></div>
+
+    <p contenteditable="true">また、アメリカの玩具メーカーToys"R"Usは、OpenAIの動画生成AIを活用したブランドフィルムを公開しています。さらに、世界最大級の広告イベントであるスーパーボウル第60回（2026年大会）では「広告枠全体の約23％」が生成AIまたはAI関連のテーマを扱う内容となりました。これは、世界の企業はこれからAIをマーケティングに本格導入していく——そんな未来を示す顕著な事例です。</p>
+
+    <p contenteditable="true">これを裏付けるように、ボストンコンサルティンググループの調査では、世界のマーケティング担当者の71%は、今後3年以内に生成AIに1000万ドル以上（約15億円以上）を投資するということで意見が一致しています。その中でも「特に重点的に投資する対象領域」として選ばれたのが、パーソナライゼーション、AIエージェント、そして<strong>AI動画生成</strong>なのです。</p>
+
+    <h3 class="sec-title-red" contenteditable="true">世界市場は「10年で約5倍」に</h3>
+
+    <div class="big-num-row">
+      <div class="big-num" contenteditable="true">×5</div>
+      <div class="big-num-label" contenteditable="true">世界AI動画市場<br>2024年（約1,200億円）→ 2034年（約5,600億円）<br>調査会社 Exactitude Consultancy</div>
+    </div>
+
+    <p contenteditable="true">想像してみてください。もしあなたがAI動画制作を請け負うクリエイターだったら、この業界について詳しくなるだけで今の5倍の仕事とチャンス、そして大きな見返りが待っているということです。AI動画市場は、あなたの人生を大きく飛躍させる、<em>一生に一度あるかないかのチャンス市場</em>と言えます。</p>
+
+    <p contenteditable="true">重要なのは市場規模の大きさではなく、「企業が実際にお金を払い始めている」という事実です。</p>
+  </div>
+  <div class="pf"><div class="pf-t">第1章 ── AI動画市場は今、世界で何が起きているのか</div><div class="pf-n">10</div></div>
+</div>
+
+<!-- ══════ 第1章：日本市場 ══════ -->
+<div class="page" id="ch1b">
+  <div class="pad">
+    <h3 class="sec-title-red" contenteditable="true">日本市場におけるAI活用の事例</h3>
+
+    <p contenteditable="true">アメリカの流行が5年遅れでやってくる日本でも、すでに生成AIを活用した広告の事例が登場しています。</p>
+
+    <div class="img-ph"><div class="img-ph-label">伊藤園AIタレントCM ／ auの三太郎CM ／ PARCO AI広告<br>各社公式発表より ／ 国内AI活用事例として</div></div>
+
+    <p contenteditable="true">例えば2023年10月、飲料メーカーの伊藤園は日本で初めてAIタレントを起用したテレビCMを公開し、大きな話題になりました。一人の女性の「現在」と「30年後の姿」を生成AIによって表現。従来なら俳優のキャスティング・特殊メイク・長時間の撮影が必要でしたが、AIを活用することで出演料や撮影コストを抑えながら強いインパクトのある映像を作ることに成功しました。2024年4月の第2弾では、映像だけでなく音楽やナレーションの声もAIによって制作されています。</p>
+
+    <p contenteditable="true">他にも、PARCOのAI広告の事例、auの「三太郎シリーズ」の年始CMの事例があります。また、博報堂・電通・サイバーエージェントといった企業でも、生成AIを映像制作や広告制作に活用する事例が増えてきています。</p>
+
+    <p contenteditable="true">こうした流れは広告業界だけの話ではありません。世界最大級の動画配信サービスであるNetflixも、世界中の制作会社との「制作パートナーシップ」を拡大しています。日本の制作スタジオであるアニマ＆カンパニー・サイエンスSARU・MAPPA、2018年にはProduction I.GやボンズPで、2019年にはサブリメイション・デイヴィッドプロダクションなどとも包括的な業務提携を結んでいます。</p>
+
+    <div class="img-ph"><div class="img-ph-label">Netflix × The Eternaut のAI活用シーン<br>またはDisney/Pixar AI活用の参考画像</div></div>
+
+    <p contenteditable="true">実際にNETFLIXが自社オリジナル作品『The Eternaut』で初めて生成AIを建物崩壊シーンに活用したことを発表し、従来のVFXより高速かつ低コストで制作されたとされ大きな話題を呼びました。NETFLIXが「コスト削減効果は凄まじかった」と公言したことで、ハリウッドを初め映像業界には大きな波紋が広がっています。</p>
+
+    <p contenteditable="true">さらに、Netflixは<em>年収1億円でフルリモートのAI人材を募集</em>し、大きな話題になりました。そして日本初となる「AI映画祭」も開催され、世界約40か国からAI技術を活用した400を超える作品が集まるなど、大きな賑わいを見せました。まさに今、「AI動画革命」とも言える動きが世界中で巻き起こっています。</p>
+  </div>
+  <div class="pf"><div class="pf-t">第1章 ── 日本市場の実例</div><div class="pf-n">18</div></div>
+</div>
+
+<!-- ══════ 第1章：弊社案件・単価 ══════ -->
+<div class="page" id="ch1c">
+  <div class="pad">
+    <h3 class="sec-title-red" contenteditable="true">弊社が実際に受注している案件の種類と単価</h3>
+
+    <p contenteditable="true">具体的に国内のAI動画制作案件には、どんなものがあるのか。弊社では以下のような企業案件を実際に受注しています。</p>
+
+    <div class="price-table">
+      <div class="price-table-head">
+        <span>案件種別</span><span>単価目安</span><span>備考</span>
+      </div>
+      <div class="price-row">
+        <div class="price-row-type" contenteditable="true">社内研修動画（AIアバター）</div>
+        <div class="price-row-range" contenteditable="true">数万〜20万円</div>
+        <div class="price-row-note" contenteditable="true">繰り返し受注しやすい安定案件</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-type" contenteditable="true">採用インタビュー動画</div>
+        <div class="price-row-range" contenteditable="true">10万〜50万円</div>
+        <div class="price-row-note" contenteditable="true">年間を通じて依頼がある</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-type" contenteditable="true">商品PR・BGM生成</div>
+        <div class="price-row-range" contenteditable="true">20万〜80万円</div>
+        <div class="price-row-note" contenteditable="true">ECサイトや展示会向けが多い</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-type" contenteditable="true">企業CM制作（AI活用）</div>
+        <div class="price-row-range" contenteditable="true">50万〜300万円</div>
+        <div class="price-row-note" contenteditable="true">大手企業の広告予算は厚い</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-type" contenteditable="true">アニメ・漫画のAI作品化</div>
+        <div class="price-row-range" contenteditable="true">30万〜200万円</div>
+        <div class="price-row-note" contenteditable="true">IPを持つ出版社・制作会社から需要</div>
+      </div>
+      <div class="price-row">
+        <div class="price-row-type" contenteditable="true">AI映画本編・予告編</div>
+        <div class="price-row-range" contenteditable="true">100万〜600万円超</div>
+        <div class="price-row-note" contenteditable="true">未経験メンバーが100万受注の実績あり</div>
+      </div>
+    </div>
+
+    <p contenteditable="true">また、現在弊社が進行中の大きなプロジェクトとして、大手配信プラットフォームで展開する「座頭市シリーズ」などのAI映像作品の制作、全国800以上のスクリーンを持つ「イオンシネマ」での予告編動画のAI制作——など複数の大掛かりなプロジェクトも進行中で、これらにはより大きな予算が組まれています。</p>
+
+    <!-- イオン映画館実績バナー -->
+    <div class="img-wrap">
+      <img src="images/header-v4.png" class="full-img" alt="スクール生がイオン映画館CMに参加した実績">
+      <div class="img-caption">【実績公開】スクール生がイオン映画館CMに参加した話 ／ RED SCHOOL</div>
+    </div>
+
+    <p contenteditable="true">このような事例は決して珍しいものではありません。むしろこの流れはまだ始まったばかりです。そしてこのような流れの中で大きな問題となっているのが<strong>AI人材の不足</strong>です。「AI動画を作ってコストを削減してくれ！」という需要が増えているにも関わらず、AI動画を担える人材が国内にほぼいないのです。</p>
+
+    <!-- 制作現場写真 -->
+    <div class="img-wrap">
+      <img src="images/スクリーンショット 2026-03-09 12.23.30.png" class="full-img" alt="ロケ現場の様子">
+      <div class="img-caption">実際の撮影・ロケ現場の様子 ／ 監督として多数の作品を手がけてきたやちだが、今はAIで映像制作を効率化しています</div>
+    </div>
+
+    <h3 class="sec-title-red" contenteditable="true">なぜ今これほどAI動画が注目されているのか</h3>
+
+    <div class="compare">
+      <div class="compare-col col-a">
+        <div class="compare-col-label">従来の映像制作</div>
+        <div class="compare-col-title">資本がなければ<br>参加できない世界</div>
+        <ul class="compare-items">
+          <li>CM制作に約1年かかる</li>
+          <li>巨大なスタジオが必要</li>
+          <li>数百人のスタッフが必要</li>
+          <li>数億円の制作費が必要</li>
+        </ul>
+      </div>
+      <div class="compare-col col-b">
+        <div class="compare-col-label">AI動画制作</div>
+        <div class="compare-col-title">パソコン1台で<br>映画が作れる時代</div>
+        <ul class="compare-items">
+          <li>CM制作が約2ヶ月に短縮</li>
+          <li>スタジオ不要</li>
+          <li>個人・少人数チームでOK</li>
+          <li>未経験から参入できる</li>
+        </ul>
+      </div>
+    </div>
+
+    <p contenteditable="true">現在、世界中の企業が「AI動画をどう活用するか」を模索している段階にあります。つまり今AI動画は「一部のクリエイターの遊び」ではなく企業のビジネス領域に入り始めているのです。</p>
+
+    <div class="quote" contenteditable="true">今やっているのは一部の特別な人だけではない。<br>世界の大企業が、本気でお金を使い始めている。<br>そしてその実務を担える人材が、圧倒的に足りない。</div>
+
+    <h3 class="sec-title-red" contenteditable="true">AI動画は特別な人だけがやる仕事なのか？</h3>
+
+    <p contenteditable="true">ここまで読んで「それって、元々映像業界にいた人だからできるんじゃないの？」「特別な人の世界でしょう？」そう思うかもしれません。しかし実はAI動画を仕事にすること自体は、誰でも可能です。なぜなら、AIによって「巨大なスタジオ」「数百人のスタッフ」「数億円の制作費」こういったものがほとんど不要になりつつあるからです。</p>
+
+    <p contenteditable="true">ただし——「AI動画を作ること」と「AI動画を仕事にすること」は全く別の話です。多くの人は新しいAIツールが出るたびにまた勉強してまた課金して——そんな「終わりのないAI学習の無限ループ」に入ってしまいます。</p>
+  </div>
+  <div class="pf"><div class="pf-t">第1章 ── 弊社案件・単価・市場</div><div class="pf-n">24</div></div>
+</div>
+
+<!-- ══════ 第2章：扉 ══════ -->
+<div class="page" id="ch2-cover">
+  <div class="chapter-cover-page" data-chapter-num="02">
+    <div class="chap-eyebrow" contenteditable="true">Chapter 02</div>
+    <h2 class="chap-h" contenteditable="true">仕事にできる人と<br>そうでない人を分ける<br><em>「3つの壁」</em></h2>
+    <p class="chap-deck" contenteditable="true">希少性の壁 ／ 権利の壁 ／ 環境の壁<br>この3つを知るだけで、戦い方が変わる。</p>
+  </div>
+  <img src="images/header-v2.png" class="full-img" alt="ComfyUI使えれば営業しなくても仕事が来る">
+</div>
+
+<!-- ══════ 第2章：内容 ══════ -->
+<div class="page" id="ch2">
+  <div class="pad">
+    <p contenteditable="true">なぜ、AI動画を仕事にできる人とそうでない人に分かれるのか？その理由は、たった3つです。それが、AI動画ビジネスに存在する「3つの壁」です。</p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin:24px 0;">
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--bg);border:1px solid var(--border);">
+        <div style="font-family:'Noto Serif JP',serif;font-size:2rem;font-weight:900;color:rgba(184,34,25,.18);line-height:1;flex-shrink:0;width:32px;text-align:center;">1</div>
+        <div><div style="font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;color:var(--red);letter-spacing:.12em;margin-bottom:3px;">FIRST WALL</div><div style="font-size:.95rem;font-weight:700;color:var(--ink);" contenteditable="true">希少性の壁</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--bg);border:1px solid var(--border);">
+        <div style="font-family:'Noto Serif JP',serif;font-size:2rem;font-weight:900;color:rgba(184,34,25,.18);line-height:1;flex-shrink:0;width:32px;text-align:center;">2</div>
+        <div><div style="font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;color:var(--red);letter-spacing:.12em;margin-bottom:3px;">SECOND WALL</div><div style="font-size:.95rem;font-weight:700;color:var(--ink);" contenteditable="true">権利の壁</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--bg);border:1px solid var(--border);">
+        <div style="font-family:'Noto Serif JP',serif;font-size:2rem;font-weight:900;color:rgba(184,34,25,.18);line-height:1;flex-shrink:0;width:32px;text-align:center;">3</div>
+        <div><div style="font-family:'Noto Sans JP',sans-serif;font-size:.56rem;font-weight:700;color:var(--red);letter-spacing:.12em;margin-bottom:3px;">THIRD WALL</div><div style="font-size:.95rem;font-weight:700;color:var(--ink);" contenteditable="true">環境の壁</div></div>
+      </div>
+    </div>
+
+    <!-- 壁1 -->
+    <div class="wall-block">
+      <div class="wall-num-label">FIRST WALL</div>
+      <div class="wall-h" contenteditable="true">【第1の壁】<em>希少性</em>の壁</div>
+    </div>
+
+    <p contenteditable="true">AI動画を仕事にしていくためには、まず企業が何を求めているのかという視点を理解しなければなりません。多くのAI学習者は「AIで動画を作れるようになること」を目標にしています。ですが、企業の視点は全く違います。企業が求めているのは「AI動画を作れる人」ではなく「自社のビジネスに使える動画を作れる人」です。</p>
+
+    <p contenteditable="true">企業からの相談はとても具体的です——制作コストを削減したい、制作スピードを上げたい、競合より優位に立ちたい、ブランドを守りながらAIを活用したい。つまり企業は「ビジネスの課題を解決してほしい」と思っています。しかし多くのAI学習者が作っているものは、SNSでバズるAI動画・有名人のディープフェイク・アニメキャラのAI動画といったものです。</p>
+
+    <h4 class="sec-title-red" style="margin-top:28px;" contenteditable="true">「AIを使えば誰でもできること」には価値がない</h4>
+
+    <p contenteditable="true">現在AI業界では、AIライティング、AI画像生成、YouTube動画編集、SNS向けAIコンテンツなど多くの人が参入しています。しかしここには大きな問題があります。それは<em>参入障壁が低すぎる</em>ということです。誰でも文章を書ける、誰でも画像を作れる、誰でも動画を編集できる——ビジネスの世界では「誰でもできる仕事」は必ず低単価になるという法則があります。</p>
+
+    <p contenteditable="true">クラウドソーシングサイトを見ると、YouTubeショート動画編集1本500円、AIライティング1記事1000円、AI画像生成1枚数十円といった案件が数多く存在しています。「私は1000円でやります」「じゃあ私は800円で」「私は500円で」——こうして単価はどんどん下がっていきます。これが<em>「AI低単価地獄」</em>です。</p>
+
+    <h4 class="sec-title-red" style="margin-top:28px;" contenteditable="true">あなたが「希少性」を手に入れる方法</h4>
+
+    <p contenteditable="true">その答えが「企業のAI動画案件を扱うこと」です。ある程度大きな規模がある企業が求めるAI動画制作にはきちんとした「予算」が用意されていることが多く、さらにブランド・著作権・制作フローといった要素も密接に関わってくるため、「誰にでも安く大量発注する」という仕事は発生しません。</p>
+
+    <p contenteditable="true">企業は自社のブランドやメッセージを反映したオリジナルで質の高い動画を必要としているからです。だからこそ企業は「多少コストがかかってもいいから信頼できる会社や組織に依頼したい」と考えているのです。構造的に「企業案件を扱う」ということは、SNSのような「すぐに飽和する市場」とは真逆に行くことになります。その結果、企業のAI動画制作を仕事にしている「あなた自身」に希少性が生まれるのです。</p>
+
+    <div class="quote" contenteditable="true">企業のAI動画制作を仕事にしている「あなた自身」に希少性が生まれる。これが、最初に超えるべき壁の正体です。</div>
+
+    <!-- 壁2 -->
+    <div class="wall-block">
+      <div class="wall-num-label">SECOND WALL</div>
+      <div class="wall-h" contenteditable="true">【第2の壁】<em>権利</em>の壁</div>
+    </div>
+
+    <p contenteditable="true">AI動画の世界ではこの問題を理解していない人が非常に多いです。しかし実は企業案件を扱う上で最も重要なポイントの一つでもあります。なぜなら企業が動画制作で最も警戒しているものが「権利リスク」だからです。</p>
+
+    <p contenteditable="true">現在SNSではさまざまなAI動画が拡散されています——有名人のAI動画、アニメキャラのAIバトル、映画風のAI作品。確かに技術的には非常に面白いコンテンツです。しかし企業の視点から見ると、著作権・肖像権・ブランド権利といったさまざまな権利を守らなければならないため、これらは絶対に使えません。</p>
+
+    <p contenteditable="true">どれだけクオリティの高いAI動画を作れても、権利問題を理解していなければ企業案件を任されることはありません。企業は「すごい動画を作れる人」ではなく<strong>「安心して任せられる相手」</strong>を探しているからです。NETFLIXは制作パートナー向けに「生成AIの利用ガイドライン」を提示しています：</p>
+
+    <ul class="note-list">
+      <li contenteditable="true">著作権を侵害せず、特定作品を模倣しないこと</li>
+      <li contenteditable="true">入出力を学習用途に利用しないこと</li>
+      <li contenteditable="true">可能な限りエンタープライズ環境で使用すること</li>
+      <li contenteditable="true">AI生成物は一時的な利用にとどめ、最終成果物に含めないこと</li>
+      <li contenteditable="true">出演者や組合が関与する仕事を無断で置き換え・生成しないこと</li>
+    </ul>
+
+    <p contenteditable="true">このようなガイドラインはいずれどの企業も明確に定めてくるでしょう。権利関係で失敗した時のリスクが大きすぎるので、厳しい基準やガイドラインを守れる相手としか大手が仕事をしなくなる流れは既定路線です。多くのAIクリエイターはツールの使い方やプロンプトの技術ばかりを学びますが、企業案件に必要な権利の知識・制作フロー・ビジネス理解まで理解している人はほとんどいません。<strong>だからこそ大きなチャンスが生まれています。</strong></p>
+
+    <!-- 壁3 -->
+    <div class="wall-block">
+      <div class="wall-num-label">THIRD WALL</div>
+      <div class="wall-h" contenteditable="true">【第3の壁】<em>環境</em>の壁</div>
+    </div>
+
+    <p contenteditable="true">3つ目の壁である「環境」について説明します。ここでいう環境とは、PCのスペックや通信環境・サーバー・あなたを取り巻く人間関係です。たとえばあなたが「10個のAI動画を作ってくれ」と言われた時に、1動画10分で生成するのか1動画50分で生成するのかによって、あなたの収入も決まるのです。</p>
+
+    <h4 class="sec-title-red" style="margin-top:28px;" contenteditable="true">なぜサーバーが重要なのか</h4>
+
+    <p contenteditable="true">ChatGPT（OpenAI）やGemini（Google）、Midjourneyなどのような「クラウド型AI」を使用すると、入力した機密情報がAIの学習データとして吸い上げられてしまうリスクがあります。企業は発売前の新商品の情報など、機密情報の漏洩を非常に警戒しています。そのため案件を依頼するクリエイターに対して、「どのような環境で動画制作をするのか」「データはどこに残るのか」「サーバーは何を使うのか」を厳しくチェックします。これらの条件を満たし情報漏洩対策を含めた安全な環境を提示できなければ、企業からの信頼を得られず高単価な企業案件を受注することはできません。</p>
+
+    <div class="compare">
+      <div class="compare-col col-a">
+        <div class="compare-col-label">家庭用PC</div>
+        <div class="compare-col-title">生成1本に<br>30〜50分かかる</div>
+        <ul class="compare-items">
+          <li>最大VRAM 24GB</li>
+          <li>機密情報の漏洩リスクあり</li>
+          <li>企業に信頼されにくい</li>
+          <li>高単価案件の受注が困難</li>
+        </ul>
+      </div>
+      <div class="compare-col col-b">
+        <div class="compare-col-label">GPUサーバー環境</div>
+        <div class="compare-col-title">1,000カットを<br>瞬時に生成できる</div>
+        <ul class="compare-items">
+          <li>VRAM 48GB以上が実現可能</li>
+          <li>情報漏洩リスクゼロ</li>
+          <li>企業の受注条件を満たす</li>
+          <li>フルリモートで高単価受注</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 class="sec-title-red" style="margin-top:28px;" contenteditable="true">「クラウドゲーミング」と同じ仕組み</h4>
+
+    <p contenteditable="true">「サーバーを使う」と言ってもイメージが沸かないかもしれないので、事例を使って説明します。たとえばあなたは「クラウドゲーミング」をご存じでしょうか？クラウドゲーミングとは、クラウド上にある高性能なサーバーを使って「ゲームを遠隔でプレイする仕組み」のことです。このクラウドゲームのプレイヤー数は2030年には6,500万人規模まで増えると予測されています。市場規模に関しては2032年には384億3,000万ドル（約6兆円）に達し、年平均成長率（CAGR）45.32%で成長すると予想されています。</p>
+
+    <p contenteditable="true">これと同じことが、生成動画AIの領域でも可能です。私たちはNVIDIA製のGPUを使った自社サーバーを保有していて、高度な計算能力や処理能力を借りながらAI動画制作を進めています。このような自社サーバーを使えば、たとえば社員がリモート勤務でも「自分のMacbookを使って自宅でAI映画を制作する」ということも可能です。そしてそれを企業に高価で買い取ってもらうことも可能なのです。</p>
+
+    <p contenteditable="true">つまり高性能なサーバーさえあれば、オフィス勤務や出社すら不要で、社員にハイクオリティなAI映画やAIのCMを大量に作ってもらえる「AI映画制作スタジオ」をいくつも併設できるということです。スキルを磨く前に、まずは「勝てる環境」を手に入れる。これが最短ルートです。</p>
+  </div>
+  <div class="pf"><div class="pf-t">第2章 ── 3つの壁</div><div class="pf-n">33</div></div>
+</div>
+
+<!-- ══════ 第3章：扉 ══════ -->
+<div class="page" id="ch3-cover">
+  <div class="chapter-cover-page" data-chapter-num="03">
+    <div class="chap-eyebrow" contenteditable="true">Chapter 03</div>
+    <h2 class="chap-h" contenteditable="true">月収100万円への<br><em>最短ロードマップ</em>と<br>5人の実例</h2>
+    <p class="chap-deck" contenteditable="true">いつ稼げるようになるのか。<br>3フェーズで見る成長モデルと、実際に変わった人たちの話。</p>
+  </div>
+</div>
+
+<!-- ══════ 第3章：ロードマップ ══════ -->
+<div class="page" id="ch3a">
+  <div class="pad">
+    <div class="sec-label">Roadmap</div>
+    <h2 class="ch-title" contenteditable="true">月収100万円への<br><em>3フェーズ成長モデル</em></h2>
+
+    <p contenteditable="true">「AI動画を仕事にする上で必要なことはわかった」「でも、具体的にどんなスケジュールで収益が上がっていくのか知りたい」と思っているかもしれませんね。AIツールを活用した標準的な成長モデルを公開します。</p>
+
+    <div class="roadmap">
+      <div class="rm-item">
+        <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+        <div class="rm-body">
+          <div class="rm-phase" contenteditable="true">PHASE 01 ／ 1〜2ヶ月目</div>
+          <div class="rm-title" contenteditable="true">環境構築・基礎習得・初受注</div>
+          <div class="rm-desc" contenteditable="true">GPUサーバー環境の構築と基礎スキルの習得。ComfyUIのテンプレートに素材を流し込み、企業が求めるクオリティの動画を出力できるようになる。初めての案件を受注し、「本当に稼げる」を体感する。最初は小さな案件でも、「売れた」という体験が次への自信になる。</div>
+          <div class="rm-income" contenteditable="true">目標：月5万〜20万円</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+        <div class="rm-body">
+          <div class="rm-phase" contenteditable="true">PHASE 02 ／ 3〜5ヶ月目</div>
+          <div class="rm-title" contenteditable="true">高単価案件の定着・自動化の完成</div>
+          <div class="rm-desc" contenteditable="true">実績が積み上がり、企業からリピート依頼が入り始める。高単価ジャンル（企業CM・予告編・AI映画など）に特化し、ComfyUIのワークフロー自動化で作業時間を圧縮。1日2〜3時間の作業で完結するスタイルが確立される。本業が忙しくても収益は右肩上がりに。</div>
+          <div class="rm-income" contenteditable="true">目標：月20万〜50万円</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-left"><div class="rm-dot"></div><div class="rm-line"></div></div>
+        <div class="rm-body">
+          <div class="rm-phase" contenteditable="true">PHASE 03 ／ 6ヶ月目以降</div>
+          <div class="rm-title" contenteditable="true">労働からの解放・資産構築へのシフト</div>
+          <div class="rm-desc" contenteditable="true">複数の企業クライアントからの安定依頼。外注化とサーバー自動化が完成し、午前中の作業だけで完結する日常へ。リピーターがつき安定した収益基盤が完成する。空いた時間で2社目・3社目の案件を並行受注したり、家族との時間を取り戻す。「辞表を書く日を自分で決められる」状態に近づいていく。</div>
+          <div class="rm-income" contenteditable="true">目標：月50万〜100万円以上</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+
+    <div class="sec-label">Case Studies</div>
+    <h2 class="ch-title" contenteditable="true">経験ゼロから「AI映画監督」に<br>なった<em>5人の実例</em></h2>
+
+    <!-- 映画監督実績＋スクール生写真 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:8px 0 24px;">
+      <div style="position:relative;">
+        <img src="images/スクリーンショット 2026-03-09 12.21.23.png" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;" alt="監督作品ポスターを持って">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">監督作品ポスターを持って</div>
+      </div>
+      <div style="position:relative;">
+        <img src="images/35078152_1723776677704449_1335174941414260736_n.jpg" style="width:100%;aspect-ratio:1;object-fit:cover;object-position:top;display:block;" alt="スクール生・チームの集合写真">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:6px 10px;background:rgba(0,0,0,.55);font-family:'Noto Sans JP',sans-serif;font-size:.58rem;color:rgba(255,255,255,.8);">スクール生・チーム集合</div>
+      </div>
+    </div>
+
+    <p contenteditable="true">実際にこの「物理的な壁」を乗り越え、未経験から企業の仕事を獲得し、人生を変えた人たちがいます。彼らは宝くじに当たって高額なPCを買ったわけではありません。特別な才能があったわけでもありません。共通しているのは、たった一点——<em>「戦い方と環境を変えた」ことだけです。</em></p>
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-label">CASE A ／ 30代男性・Kさん</div>
+        <div class="case-name" contenteditable="true">低単価動画編集者からAIスタジオオーナーへ転身</div>
+      </div>
+      <div class="case-body">
+        <p contenteditable="true">彼は元々、YouTubeの動画編集をしていました。単価は1本3,000円。朝から晩までテロップを入れ続け、腱鞘炎になりながらも月収は20万円ほど。将来への不安で押しつぶされそうになっていました。そんな彼が選んだのは、「自分で高額PCを買って一から勉強する」ことではありませんでした。彼は、「すでに構築されたプロの制作環境（サーバーとComfyUIのノード）」を借りるという選択をしました。</p>
+        <p contenteditable="true">彼がやったことは、用意された「設計図」に素材を流し込み、サーバー上で高速生成させること。つまり、「作業者」から「工場のオーナー（管理者）」へとポジションを移したのです。結果、自分で細かく編集する時間はほぼゼロになり、AIに生成させた高品質な素材を企業に納品するだけで、単価は以前の10倍以上になりました。空いた時間でさらに案件を回し、今では「AI映像ディレクター」として活躍しています。</p>
+      </div>
+      <div class="case-result">
+        <div class="case-result-num" contenteditable="true">×10</div>
+        <div class="case-result-text" contenteditable="true">単価が以前の10倍以上に。<br>今では「AI映像ディレクター」として<br>企業案件を複数並行受注中。</div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-label">CASE B ／ 40代女性・Mさん</div>
+        <div class="case-name" contenteditable="true">PCすら持っていなかった主婦が、企業SNS広告のクリエイターへ</div>
+      </div>
+      <div class="case-body">
+        <p contenteditable="true">彼女はハイスペックPCどころか、古いノートPCしか持っていませんでした。家事と育児に追われ、まとまった時間も取れません。しかし彼女は、「クラウド上の高性能GPUサーバー」に接続する権利を手に入れました。自宅の非力なノートPCは、単なる「リモコン」代わり。実際の重たい処理は、すべて遠隔にある企業レベルのサーバーが行います。彼女は隙間時間にスマホやノートPCから指示を出し、サーバーが寝ている間に動画を生成してくれます。「PCスペックの壁」を、「環境を借りる」ことで飛び越えたのです。</p>
+      </div>
+      <div class="case-result">
+        <div class="case-result-num" contenteditable="true">採用</div>
+        <div class="case-result-text" contenteditable="true">彼女が作ったAI動画が、<br>企業のSNS広告として採用。<br>隙間時間だけで収益化に成功。</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><div class="pf-t">第3章 ── ロードマップと実例</div><div class="pf-n">60</div></div>
+</div>
+
+<!-- ══════ 第3章：事例③④⑤ ══════ -->
+<div class="page" id="ch3b">
+  <div class="pad">
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-label">CASE C ／ 30代男性・Tさん（会社員・副業スタート）</div>
+        <div class="case-name" contenteditable="true">副業禁止でも稼ぎ、3ヶ月で月30万を安定させた会社員</div>
+      </div>
+      <div class="case-body">
+        <p contenteditable="true">IT企業に勤める彼は、副業に興味を持ちながらも「副業禁止」の会社規定がネックで踏み出せずにいました。しかしAI動画の企業案件は、海外向けや社内研修向けが多く、日本の職場環境とは切り離されやすいという特性を活かし、まず副業として小さくスタート。最初は月5万円。しかし半年後には「本業以外で月30万円以上」を安定させることに成功しました。作業は主に早朝の1〜2時間。サーバーが夜中に生成してくれた素材を朝確認し、納品するだけの生活です。「本業はセーフティネット。稼ぎは副業でとっくに超えています」と語ります。現在は独立を視野に入れ始めています。</p>
+      </div>
+      <div class="case-result">
+        <div class="case-result-num" contenteditable="true">30万</div>
+        <div class="case-result-text" contenteditable="true">副業で月30万円以上を安定達成。<br>早朝1〜2時間の作業のみ。<br>現在、独立を視野に検討中。</div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-label">CASE D ／ 20代女性・Aさん（元グラフィックデザイナー）</div>
+        <div class="case-name" contenteditable="true">デザインスキルをAI動画に転用し、単価を3倍に</div>
+      </div>
+      <div class="case-body">
+        <p contenteditable="true">フリーランスのグラフィックデザイナーとして活動していた彼女は、クライアントからAI動画の相談を受けるようになったことをきっかけに参入を決めました。もともとのデザインセンスと「何がブランドを守るか」という視点を持っていたことが強みになり、企業向けAI動画制作の案件をスムーズに受注できました。「デザインの仕事では1案件5万円が限界でしたが、AI動画に転換してからは同じクライアントから15万円以上の案件を継続受注できています。使うツールが変わっただけで、自分のセンスや経験が直接評価されるのが面白い」と言います。現在は月収40万円以上を安定させながら、フルリモートで複数社と取引しています。</p>
+      </div>
+      <div class="case-result">
+        <div class="case-result-num" contenteditable="true">×3</div>
+        <div class="case-result-text" contenteditable="true">既存クライアントからの単価が3倍以上に。<br>月収40万円以上をフルリモートで安定達成。<br>複数社と長期契約中。</div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-label">CASE E ／ 50代男性・Nさん（元営業マン・AI未経験）</div>
+        <div class="case-name" contenteditable="true">営業のスキルとAI動画の組み合わせで、1案件100万円を受注</div>
+      </div>
+      <div class="case-body">
+        <p contenteditable="true">AIについて全くの素人だった彼は「自分にはITスキルがない」と最初は半信半疑でした。しかし20年以上の営業経験で培った「クライアントのニーズを引き出す力」と「提案力」が、AI動画ビジネスで大きな武器になりました。技術的なスキルはチームやサーバー環境が補ってくれる——それを知ってから、彼は臆せずクライアントに提案するようになりました。参入から4ヶ月後、大手製造業の企業から「新商品PRのAI動画制作」として<em>100万円超の案件を受注</em>しました。「AIの操作より、企業の担当者と話して課題を整理する作業の方が自分には向いていた。若い頃に学んでいれば、と悔しいくらいです」と語ります。</p>
+      </div>
+      <div class="case-result">
+        <div class="case-result-num" contenteditable="true">100万</div>
+        <div class="case-result-text" contenteditable="true">参入4ヶ月で100万円超の案件を受注。<br>AI未経験でも「営業力」が最大の武器に。<br>現在も継続的に高単価案件を受注中。</div>
+      </div>
+    </div>
+
+    <div class="quote" contenteditable="true">
+      Kさん、Mさん、Tさん、Aさん、Nさんが成功した理由は、独学で歯を食いしばって頑張ったからではありません。「企業からの信用」「ハイスペックな環境」「実案件のルート」が最初から用意されている場所に、身を置いたからです。<br><br>
+      ● 個人で営業しない（チームや組織として受ける）<br>
+      ● 個人のPCで戦わない（業務用のサーバー環境を使う）<br>
+      ● ゼロから作らない（プロが作った「型」を使う）<br><br>
+      この「環境の差」こそが、結果の差を生んでいたのです。
+    </div>
+
+    <div class="rule"></div>
+
+    <h3 class="sec-title" contenteditable="true">おわりに ── 2026年、あなたは「どちら側」にいますか？</h3>
+
+    <p contenteditable="true">最後までお読みいただき、本当にありがとうございます。AI動画の世界は今、大きな転換点を迎えています。「個人のスキルで戦う時代」は終わり、「強力なインフラとチームで戦う時代」へとシフトしています。物価は上がり続け、個人の力だけではどうにもならない時代が来ています。</p>
+
+    <p contenteditable="true">しかし今日お話ししたように、正しい「武器」と「場所」さえ選べば、未経験からでも、PCスペックが低くても、この波に乗って人生を大きく飛躍させることは可能です。もしあなたが、「自分のPCスペックに限界を感じている」「営業や契約の壁に阻まれて、仕事が取れない」「正しい環境で、安売りせずに安定した仕事をしたい」「インフレに負けない、強い収入源を作りたい」——そう本気で感じているなら、次にお話しする内容は、まさにあなたのためのものです。</p>
+  </div>
+  <div class="pf"><div class="pf-t">第3章 ── 5人の実例・おわりに</div><div class="pf-n">63</div></div>
+</div>
+
+<!-- ══════ CTA ══════ -->
+<div class="page" id="cta">
+  <!-- CTAバナー画像 -->
+  <img src="images/header-v2.png" class="full-img" alt="ComfyUI使えれば営業しなくても仕事が来る">
+  <div class="cta-page">
+    <div class="cta-eyebrow">Special Offer ／ 巻末特典</div>
+    <h2 class="cta-h" contenteditable="true">この本を読んだあなただけに、<br><em>無料WEB説明会をご用意しました。</em></h2>
+    <p class="cta-desc" contenteditable="true">単なるセミナーではありません。あなたの「働き方」と「人生」を変えるための、具体的な提案です。この電子書籍では語りきれなかった、「具体的なサーバー環境の正体」「実際にREDX東京で動いている企業案件の全貌」そして「あなたもその『環境』を手に入れ、制作パートナーとして活躍する方法」これら全てを包み隠さず公開します。</p>
+    <ul class="cta-list">
+      <li contenteditable="true">企業案件を獲得する具体的な方法と実例</li>
+      <li contenteditable="true">実際のAI動画制作フロー（ComfyUIテンプレ付き）</li>
+      <li contenteditable="true">GPUサーバーの仕組みと活用方法</li>
+      <li contenteditable="true">月100万円クリエイターの案件実例</li>
+      <li contenteditable="true">なぜ99.9%の人が知らない「先行者利益」の裏側</li>
+      <li contenteditable="true">参加者限定：プロ仕様ComfyUIノード解説資料プレゼント</li>
+    </ul>
+    <a href="#" class="cta-btn" contenteditable="true">
+      【期間限定】無料WEB説明会に参加する →
+      <small>ZOOM開催 ／ この場での販売は一切ありません</small>
+    </a>
+    <p class="cta-note" contenteditable="true">※ 参加無料 ／ 登録後すぐに視聴可 ／ 期限：〔○月○日〕まで</p>
+  </div>
+  <!-- 最終バナー -->
+  <img src="images/header-v1.png" class="full-img" alt="RED MAKER 無料WEB講座">
+  <div class="pf pf-dark"><div class="pf-t">AIを学んでも1円も稼げない理由</div><div class="pf-n">© RED MAKER Inc.</div></div>
+</div>
+
+</body>
+</html>

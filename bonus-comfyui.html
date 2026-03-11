@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComfyUI 入門ガイド | RED SCHOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#b82219;--ink:#1c1c1c;--body:#3a3a3a;--muted:#888;
+      --border:#e0dbd4;--bg:#f7f4f0;--white:#fff;--navy:#0a1628;
+      --teal:#0891b2;--green:#166534;--amber:#b45309;--purple:#7c3aed;
+    }
+    html,body{height:100%;background:#2a2a2a;font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased}
+    .nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;
+      display:flex;align-items:center;gap:12px;background:rgba(10,22,40,.92);backdrop-filter:blur(12px);
+      padding:10px 20px;border-radius:40px;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+    .nav-btn{width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;font-size:1rem;transition:.2s}
+    .nav-btn.prev{background:rgba(255,255,255,.12);color:#fff}
+    .nav-btn.next{background:var(--red);color:#fff}
+    .nav-btn:hover{opacity:.8}
+    .nav-counter{color:rgba(255,255,255,.55);font-size:.72rem;font-weight:700;min-width:52px;text-align:center}
+    .nav-dots{display:flex;gap:6px}
+    .nav-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s}
+    .nav-dot.active{background:var(--red);width:20px;border-radius:3px}
+    .nav-edit{height:28px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);
+      background:transparent;color:rgba(255,255,255,.45);cursor:pointer;font-size:.62rem;
+      font-weight:700;letter-spacing:.06em;transition:.2s;white-space:nowrap}
+    .nav-edit.on{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.45);color:#fcd34d}
+    .edit-mode [contenteditable=true]{outline:1.5px dashed rgba(251,191,36,.4)!important;border-radius:2px;cursor:text}
+    .edit-mode [contenteditable=true]:hover{outline-color:rgba(251,191,36,.85)!important;background:rgba(251,191,36,.04)}
+    .edit-mode [contenteditable=true]:focus{outline:2px solid #fcd34d!important;background:rgba(251,191,36,.06);outline-offset:1px}
+    .edit-toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:200;
+      background:rgba(26,26,26,.92);color:#fcd34d;padding:7px 20px;border-radius:24px;
+      font-size:.68rem;font-weight:700;letter-spacing:.06em;pointer-events:none;
+      opacity:0;transition:opacity .3s}
+    .viewer{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px 20px 80px}
+    .slides-wrap{width:1280px}
+    .slide{width:1280px;min-height:720px;display:none;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .slide.active{display:flex;flex-direction:column}
+    .slide-footer{display:flex;justify-content:space-between;align-items:center;
+      padding:9px 48px;background:var(--bg);border-top:1px solid var(--border)}
+    .slide-footer span{font-size:.56rem;color:var(--muted);letter-spacing:.06em}
+    .slide-header{display:flex;align-items:center;justify-content:space-between;
+      padding:12px 48px;border-bottom:1px solid var(--border);background:var(--white)}
+    .slide-header-left{display:flex;align-items:center;gap:12px}
+    .chap-badge{width:32px;height:32px;border-radius:50%;background:var(--red);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Noto Serif JP',serif;font-size:.85rem;font-weight:900;color:#fff;flex-shrink:0}
+    .chap-label{font-size:.58rem;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+    .chap-title{font-size:.78rem;font-weight:700;color:var(--ink)}
+    .doc-title-s{font-size:.56rem;color:var(--muted);letter-spacing:.06em}
+    .tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.58rem;font-weight:700;letter-spacing:.06em}
+    .tag-red{background:rgba(184,34,25,.08);color:var(--red);border:1px solid rgba(184,34,25,.18)}
+    .tag-teal{background:rgba(8,145,178,.1);color:var(--teal);border:1px solid rgba(8,145,178,.2)}
+    .tag-green{background:rgba(22,101,52,.1);color:#166534;border:1px solid rgba(22,101,52,.2)}
+    .tag-purple{background:rgba(124,58,237,.1);color:var(--purple);border:1px solid rgba(124,58,237,.2)}
+    .tag-amber{background:rgba(180,83,9,.1);color:var(--amber);border:1px solid rgba(180,83,9,.2)}
+    .insight{background:var(--bg);border:1px solid var(--border);border-left:3px solid var(--red);padding:12px 16px}
+    .insight-label{font-size:.52rem;font-weight:700;letter-spacing:.14em;color:var(--red);margin-bottom:4px}
+    .insight-text{font-size:.72rem;color:var(--body);line-height:1.8}
+    @media print{
+      body{background:#fff}.nav{display:none}.viewer{padding:0;display:block;min-height:auto}
+      .slide{display:flex!important;page-break-after:always;box-shadow:none;width:100%;min-height:auto}
+      .slides-wrap{width:100%}
+    }
+  </style>
+</head>
+<body>
+<div class="edit-toast" id="toast"></div>
+<div class="nav">
+  <button class="nav-btn prev" onclick="changeSlide(-1)">&#8249;</button>
+  <div class="nav-dots" id="dots"></div>
+  <span class="nav-counter" id="counter">1 / 13</span>
+  <button class="nav-btn next" onclick="changeSlide(1)">&#8250;</button>
+  <div style="width:1px;height:20px;background:rgba(255,255,255,.15)"></div>
+  <button class="nav-edit" id="editBtn" onclick="toggleEdit()">&#9998; 編集</button>
+</div>
+<div class="viewer"><div class="slides-wrap">
+
+<!-- ══ 01: 表紙 ══ -->
+<div class="slide active" style="background:#f7f4f0">
+  <div style="height:5px;background:var(--red)"></div>
+  <div style="flex:1;display:grid;grid-template-columns:500px 1fr;gap:0">
+    <div style="background:#fff;border-right:1px solid var(--border);padding:46px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red)"></div>
+      <div>
+        <div style="margin-bottom:8px"><span class="tag tag-red">WEB説明会 参加者限定プレゼント</span></div>
+        <div style="font-size:.54rem;font-weight:700;letter-spacing:.22em;color:var(--muted);margin-top:18px;margin-bottom:10px">RED SCHOOL ／ AI動画クリエイター養成</div>
+        <h1 style="font-family:'Noto Serif JP',serif;font-size:2.8rem;font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:6px">ComfyUI<br>入門ガイド</h1>
+        <div style="font-size:.95rem;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:20px">「これが動いているんだ」とわかるだけで十分</div>
+        <div style="width:44px;height:3px;background:var(--red);margin-bottom:20px"></div>
+        <p style="font-size:.78rem;color:var(--body);line-height:2;margin-bottom:12px">ComfyUIの画面を見て「何これ？」となるのが普通の反応です。<br>でも仕組みはシンプル。この資料を読み終わったとき、<strong style="color:var(--ink)">「なるほど、こういう道具か」</strong>と感じていただけるはずです。</p>
+        <div style="background:rgba(184,34,25,.05);border:1px solid rgba(184,34,25,.15);padding:12px 16px;border-radius:4px">
+          <div style="font-size:.58rem;font-weight:700;color:var(--red);letter-spacing:.1em;margin-bottom:7px">この資料でわかること</div>
+          <div style="display:grid;gap:5px">
+            <div style="font-size:.7rem;color:var(--body);display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">1.</span>ComfyUIとは何か — なぜプロが使うのか</div>
+            <div style="font-size:.7rem;color:var(--body);display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">2.</span>実際の画面を見て「あの線と箱」の意味がわかる</div>
+            <div style="font-size:.7rem;color:var(--body);display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">3.</span>使えるようになると収入がどう変わるか</div>
+            <div style="font-size:.7rem;color:var(--body);display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">4.</span><strong style="color:var(--ink)">週末の午前中だけで稼ぐ仕組みの全貌</strong></div>
+            <div style="font-size:.7rem;color:var(--body);display:flex;gap:6px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">5.</span>0→3ヶ月ロードマップ</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:rgba(255,255,255,.5);flex-shrink:0">YD</div>
+        <div><div style="font-size:.72rem;font-weight:700;color:var(--ink)">谷内田 彰久（やちだ）</div><div style="font-size:.6rem;color:var(--muted)">映画監督・生成AI動画プロデューサー ／ RED SCHOOL</div></div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#0a0e1a 0%,#0d1627 50%,#0a1628 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 36px;gap:16px">
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.22em;color:rgba(255,255,255,.25);margin-bottom:6px">COMFYUI — 実際の操作画面</div>
+      <svg viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.7));border-radius:8px">
+        <defs><pattern id="dp" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#2a2a3e" opacity=".6"/></pattern></defs>
+        <rect width="640" height="370" rx="8" fill="#0d1117"/>
+        <rect width="640" height="28" rx="8" fill="#161b22"/><rect y="18" width="640" height="10" fill="#161b22"/>
+        <text x="14" y="18" font-family="system-ui" font-size="8" fill="rgba(255,255,255,.6)" font-weight="700">⬡ ComfyUI v0.14</text>
+        <text x="100" y="18" font-family="system-ui" font-size="7" fill="rgba(255,255,255,.3)">File  Edit  View  Node  Help</text>
+        <rect x="492" y="6" width="130" height="17" rx="4" fill="#1f6feb"/>
+        <text x="557" y="17.5" font-family="system-ui" font-size="8" fill="white" text-anchor="middle" font-weight="700">▶ Queue Prompt</text>
+        <circle cx="477" cy="14.5" r="4" fill="#4ade80"/>
+        <text x="469" y="17" font-family="system-ui" font-size="6" fill="#4ade80" text-anchor="end">Running</text>
+        <rect x="0" y="28" width="640" height="342" fill="#0d1117"/>
+        <rect x="0" y="28" width="640" height="342" fill="url(#dp)"/>
+        <path d="M 178,88 C 228,88 226,112 256,112" stroke="#a78bfa" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 178,100 C 224,100 222,85 256,85" stroke="#f59e0b" stroke-width="1.8" fill="none" opacity=".85"/>
+        <path d="M 178,100 C 224,100 222,143 256,143" stroke="#f59e0b" stroke-width="1.8" fill="none" opacity=".65"/>
+        <path d="M 360,85 C 374,85 372,192 394,192" stroke="#4ade80" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 360,143 C 374,143 372,207 394,207" stroke="#f87171" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 178,245 C 226,245 224,218 394,218" stroke="#60a5fa" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 494,200 C 538,200 536,290 468,290" stroke="#60a5fa" stroke-width="2" fill="none" opacity=".8"/>
+        <path d="M 580,290 C 596,290 596,302 596,302" stroke="#fbbf24" stroke-width="2" fill="none" opacity=".85"/>
+        <rect x="60" y="60" width="118" height="70" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="60" y="60" width="118" height="21" rx="5" fill="#1f6feb"/><rect x="60" y="70" width="118" height="11" fill="#1f6feb"/>
+        <text x="67" y="74" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">CheckpointLoader</text>
+        <text x="67" y="92" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">wan2.1_14B.safet…</text>
+        <text x="67" y="102" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">fp8_e4m3fn</text>
+        <text x="67" y="112" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">clip_skip: -1</text>
+        <circle cx="178" cy="88" r="4" fill="#a78bfa" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="178" cy="100" r="4" fill="#f59e0b" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="178" cy="112" r="4" fill="#6ee7b7" stroke="#0d1117" stroke-width="1"/>
+        <rect x="256" y="63" width="104" height="44" rx="5" fill="#21262d" stroke="#4ade80" stroke-width="1.2"/>
+        <rect x="256" y="63" width="104" height="18" rx="5" fill="#166534"/><rect x="256" y="71" width="104" height="10" fill="#166534"/>
+        <text x="262" y="75" font-family="JetBrains Mono,monospace" font-size="6.5" fill="white" font-weight="700">CLIPTextEncode</text>
+        <text x="262" y="87" font-family="sans-serif" font-size="6" fill="#4ade80">+ Positive Prompt</text>
+        <text x="262" y="99" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#8b949e">cinematic, wide shot…</text>
+        <circle cx="256" cy="85" r="4" fill="#f59e0b" stroke="#0d1117" stroke-width="1"/><circle cx="360" cy="85" r="4" fill="#4ade80" stroke="#0d1117" stroke-width="1"/>
+        <rect x="256" y="120" width="104" height="44" rx="5" fill="#21262d" stroke="#f87171" stroke-width="1.2"/>
+        <rect x="256" y="120" width="104" height="18" rx="5" fill="#7f1d1d"/><rect x="256" y="128" width="104" height="10" fill="#7f1d1d"/>
+        <text x="262" y="132" font-family="JetBrains Mono,monospace" font-size="6.5" fill="white" font-weight="700">CLIPTextEncode</text>
+        <text x="262" y="144" font-family="sans-serif" font-size="6" fill="#f87171">- Negative Prompt</text>
+        <text x="262" y="156" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#8b949e">blurry, watermark…</text>
+        <circle cx="256" cy="143" r="4" fill="#f59e0b" stroke="#0d1117" stroke-width="1"/><circle cx="360" cy="143" r="4" fill="#f87171" stroke="#0d1117" stroke-width="1"/>
+        <rect x="60" y="218" width="118" height="54" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="60" y="218" width="118" height="18" rx="5" fill="#374151"/><rect x="60" y="226" width="118" height="10" fill="#374151"/>
+        <text x="67" y="230" font-family="JetBrains Mono,monospace" font-size="6.5" fill="white" font-weight="700">EmptyLatentImage</text>
+        <text x="67" y="244" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">width: 1280  height: 720</text>
+        <text x="67" y="255" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">batch_size: 1</text>
+        <circle cx="178" cy="245" r="4" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <rect x="394" y="170" width="100" height="82" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="394" y="170" width="100" height="18" rx="5" fill="#1e3a5f"/><rect x="394" y="178" width="100" height="10" fill="#1e3a5f"/>
+        <text x="400" y="182" font-family="JetBrains Mono,monospace" font-size="7.5" fill="white" font-weight="700">KSampler</text>
+        <text x="400" y="198" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">steps: 20  cfg: 7</text>
+        <text x="400" y="208" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">euler  normal</text>
+        <text x="400" y="218" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">seed: 42</text>
+        <circle cx="394" cy="192" r="4" fill="#a78bfa" stroke="#0d1117" stroke-width="1"/><circle cx="394" cy="205" r="4" fill="#4ade80" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="394" cy="218" r="4" fill="#f87171" stroke="#0d1117" stroke-width="1"/><circle cx="394" cy="232" r="4" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="494" cy="200" r="4" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <rect x="372" y="265" width="96" height="44" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="372" y="265" width="96" height="18" rx="5" fill="#1a3a2a"/><rect x="372" y="273" width="96" height="10" fill="#1a3a2a"/>
+        <text x="378" y="277" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">VAEDecode</text>
+        <text x="378" y="293" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">latent → pixel</text>
+        <circle cx="372" cy="290" r="4" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/><circle cx="468" cy="290" r="4" fill="#fbbf24" stroke="#0d1117" stroke-width="1"/>
+        <rect x="524" y="275" width="90" height="44" rx="5" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="524" y="275" width="90" height="18" rx="5" fill="#3d2c00"/><rect x="524" y="283" width="90" height="10" fill="#3d2c00"/>
+        <text x="530" y="287" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">SaveImage</text>
+        <text x="530" y="304" font-family="JetBrains Mono,monospace" font-size="5.8" fill="#8b949e">output/ComfyUI_000</text>
+        <circle cx="524" cy="299" r="4" fill="#fbbf24" stroke="#0d1117" stroke-width="1"/>
+        <rect x="0" y="340" width="640" height="30" fill="#161b22"/>
+        <text x="14" y="359" font-family="JetBrains Mono,monospace" font-size="7" fill="#4ade80">● Generating... step 14/20  ETA: 8s</text>
+        <text x="500" y="359" font-family="JetBrains Mono,monospace" font-size="7" fill="#8b949e">GPU: 92%  VRAM: 18/24GB</text>
+      </svg>
+      <div style="font-size:.6rem;color:rgba(255,255,255,.22);letter-spacing:.08em;background:rgba(255,255,255,.04);padding:5px 16px;border:1px solid rgba(255,255,255,.07);display:inline-block;text-align:center">▲ 実際のComfyUI画面 — 箱（ノード）を線でつなぐだけで動画が生成される</div>
+      <div style="font-size:.56rem;color:rgba(255,255,255,.16);text-align:center">※ 見た目は複雑そうですが、仕組みはシンプル。正しい手順があれば初心者でも動かせます。</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド ＋ GPUサーバー活用</span><span>無断転載禁止</span></div>
+</div>
+
+<!-- ══ 02: ComfyUIとは ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge">1</div><div><div class="chap-label">CHAPTER 01</div><div class="chap-title">ComfyUIとは何か？</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0">
+    <div style="padding:36px 48px;border-right:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <div>
+        <div style="font-size:.54rem;font-weight:700;letter-spacing:.2em;color:var(--muted);margin-bottom:8px">ONE LINE DEFINITION</div>
+        <div style="font-family:'Noto Serif JP',serif;font-size:1.4rem;font-weight:900;color:var(--ink);line-height:1.4;border-left:4px solid var(--red);padding-left:16px">AI画像・動画を生成するための<br>「視覚的な設計ツール」</div>
+      </div>
+      <p style="font-size:.78rem;color:var(--body);line-height:2">ComfyUI（コンフィーユーアイ）は、Stable DiffusionなどのAI生成モデルを<strong style="color:var(--ink)">「ノード」と呼ばれるブロックで操作</strong>できるオープンソースのGUIツールです。プログラミング知識は不要。ブロックを並べて線でつなぐだけで、複雑なAI生成フローをカスタマイズできます。</p>
+      <p style="font-size:.73rem;color:var(--muted);line-height:1.9">次のスライドで、実際の画面を見ながら「あの線と箱が何なのか」を確認しましょう。</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px"><div style="font-size:.56rem;font-weight:700;color:var(--red);letter-spacing:.1em;margin-bottom:4px">OPEN SOURCE</div><div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:2px">完全無料</div><div style="font-size:.62rem;color:var(--muted)">ツール自体は商用利用も無制限</div></div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px"><div style="font-size:.56rem;font-weight:700;color:var(--teal);letter-spacing:.1em;margin-bottom:4px">DESKTOP APP</div><div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:2px">公式Desktop版あり</div><div style="font-size:.62rem;color:var(--muted)">Win/Mac対応・日本語UI対応済み</div></div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px"><div style="font-size:.56rem;font-weight:700;color:var(--green);letter-spacing:.1em;margin-bottom:4px">MULTIMODAL</div><div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:2px">画像・動画・音声すべて対応</div><div style="font-size:.62rem;color:var(--muted)">1ツールで複数メディアを生成</div></div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px"><div style="font-size:.56rem;font-weight:700;color:var(--purple);letter-spacing:.1em;margin-bottom:4px">CUSTOMIZABLE</div><div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:2px">1,000以上の拡張ノード</div><div style="font-size:.62rem;color:var(--muted)">自分だけのワークフローを構築</div></div>
+      </div>
+    </div>
+    <div style="padding:36px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--muted)">他ツールとの比較</div>
+      <div style="border:1px solid var(--border);overflow:hidden;border-radius:4px">
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;background:var(--ink)">
+          <div style="padding:8px 12px;font-size:.58rem;font-weight:700;color:rgba(255,255,255,.4)">比較項目</div>
+          <div style="padding:8px 12px;font-size:.58rem;font-weight:700;color:#79c0ff;border-left:1px solid rgba(255,255,255,.1)">ComfyUI</div>
+          <div style="padding:8px 12px;font-size:.58rem;font-weight:700;color:rgba(255,255,255,.4);border-left:1px solid rgba(255,255,255,.1)">SD WebUI</div>
+          <div style="padding:8px 12px;font-size:.58rem;font-weight:700;color:rgba(255,255,255,.4);border-left:1px solid rgba(255,255,255,.1)">DreamStudio</div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-top:1px solid var(--border);background:var(--white)">
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted)">インターフェース</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--ink);font-weight:700;border-left:1px solid var(--border);background:rgba(184,34,25,.03)">ノードベース（視覚的）</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">Web UI（ボタン操作）</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">クラウド（ブラウザ）</div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-top:1px solid var(--border);background:var(--bg)">
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted)">カスタマイズ性</div>
+          <div style="padding:9px 12px;font-size:.63rem;font-weight:700;border-left:1px solid var(--border);background:rgba(184,34,25,.04)"><span style="color:var(--red)">★★★</span> 非常に高い</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">★★☆ 中程度</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted);border-left:1px solid var(--border)">★☆☆ 低め</div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-top:1px solid var(--border);background:var(--white)">
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted)">料金</div>
+          <div style="padding:9px 12px;font-size:.63rem;font-weight:700;border-left:1px solid var(--border);background:rgba(184,34,25,.03)"><span style="color:var(--green)">完全無料</span></div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">無料</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">従量課金制</div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-top:1px solid var(--border);background:var(--bg)">
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted)">対応メディア</div>
+          <div style="padding:9px 12px;font-size:.63rem;font-weight:700;border-left:1px solid var(--border);background:rgba(184,34,25,.04)"><span style="color:var(--red)">画像・動画・音声</span></div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">主に画像</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">主に画像</div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-top:1px solid var(--border);background:var(--white)">
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted)">オフライン利用</div>
+          <div style="padding:9px 12px;font-size:.63rem;font-weight:700;border-left:1px solid var(--border);background:rgba(184,34,25,.03)">可能</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">可能</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted);border-left:1px solid var(--border)">不可（クラウド依存）</div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 1fr 1fr;border-top:1px solid var(--border);background:var(--bg)">
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted)">企業案件向き度</div>
+          <div style="padding:9px 12px;font-size:.63rem;font-weight:700;border-left:1px solid var(--border);background:rgba(184,34,25,.04)"><span style="color:var(--red)">★★★</span> 最適</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--body);border-left:1px solid var(--border)">★★☆ 個人向き</div>
+          <div style="padding:9px 12px;font-size:.63rem;color:var(--muted);border-left:1px solid var(--border)">★☆☆ お試し向き</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-label">なぜプロはComfyUIを使うのか</div>
+        <div class="insight-text">企業案件では「生成フローを自由に組める」「オフラインで動く（情報漏洩リスクが低い）」「ワークフローを保存して再利用できる」が求められます。ComfyUIはその全てを満たす唯一のツールです。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 01 — ComfyUIとは</span></div>
+</div>
+
+<!-- ══ 03: 実際の画面（旧04と入替） ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge">2</div><div><div class="chap-label">CHAPTER 02</div><div class="chap-title">実際の画面はこう見える — 各パーツの名前と役割</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 340px;gap:0">
+    <div style="background:#0d1117;padding:20px 28px;display:flex;align-items:center;justify-content:center">
+      <svg viewBox="0 0 700 430" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px">
+        <defs><pattern id="dp3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#1e1e2e" opacity=".8"/></pattern></defs>
+        <rect width="700" height="430" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+        <rect width="700" height="34" rx="10" fill="#161b22"/><rect y="24" width="700" height="10" fill="#161b22"/>
+        <circle cx="16" cy="17" r="5.5" fill="#ff5f57"/><circle cx="32" cy="17" r="5.5" fill="#ffbd2e"/><circle cx="48" cy="17" r="5.5" fill="#28c840"/>
+        <text x="360" y="21" font-family="system-ui" font-size="10" fill="rgba(255,255,255,.5)" text-anchor="middle">ComfyUI Desktop v0.14.2  （日本語UI対応済み）</text>
+        <rect y="34" width="700" height="26" fill="#1a1f2e"/>
+        <text x="14" y="51" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(255,255,255,.7)" font-weight="700">⬡</text>
+        <text x="28" y="51" font-family="system-ui" font-size="8" fill="rgba(255,255,255,.45)">ワークフロー  編集  表示  ノード  ヘルプ</text>
+        <rect x="552" y="37" width="130" height="20" rx="5" fill="#1f6feb"/>
+        <text x="617" y="51" font-family="system-ui" font-size="9" fill="white" text-anchor="middle" font-weight="700">▶ Queue Prompt</text>
+        <circle cx="538" cy="47" r="5" fill="#4ade80"/>
+        <text x="530" y="50" font-family="system-ui" font-size="7" fill="#4ade80" text-anchor="end">Running...</text>
+        <!-- 注釈A: Queue Prompt -->
+        <line x1="617" y1="57" x2="617" y2="68" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="570" y="68" width="90" height="14" rx="3" fill="#fcd34d"/>
+        <text x="615" y="78.5" font-family="sans-serif" font-size="7.5" fill="#1c1c1c" text-anchor="middle" font-weight="700">A: 生成開始ボタン</text>
+        <rect x="36" y="60" width="664" height="350" fill="#0d1117"/>
+        <rect x="36" y="60" width="664" height="350" fill="url(#dp3)"/>
+        <!-- 注釈B: キャンバス -->
+        <rect x="38" y="62" width="200" height="16" rx="3" fill="rgba(8,145,178,.2)" stroke="rgba(8,145,178,.4)" stroke-width="1"/>
+        <text x="138" y="73" font-family="sans-serif" font-size="7.5" fill="#7dd3fc" text-anchor="middle" font-weight="700">B: ノードキャンバス（作業エリア）</text>
+        <path d="M 224,130 C 276,130 274,155 300,155" stroke="#a78bfa" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 224,144 C 270,144 268,128 300,128" stroke="#f59e0b" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 224,144 C 270,144 268,193 300,193" stroke="#f59e0b" stroke-width="1.8" fill="none" opacity=".65"/>
+        <path d="M 224,158 C 270,158 268,306 300,306" stroke="#6ee7b7" stroke-width="1.8" fill="none" opacity=".6"/>
+        <path d="M 414,128 C 428,128 426,238 444,238" stroke="#4ade80" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 414,193 C 428,193 426,253 444,253" stroke="#f87171" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 414,306 C 428,306 426,266 444,266" stroke="#60a5fa" stroke-width="2" fill="none" opacity=".85"/>
+        <path d="M 540,250 C 580,250 578,342 524,342" stroke="#60a5fa" stroke-width="2" fill="none" opacity=".8"/>
+        <path d="M 630,342 C 648,342 648,354 648,354" stroke="#fbbf24" stroke-width="2" fill="none" opacity=".85"/>
+        <rect x="100" y="102" width="124" height="80" rx="6" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="100" y="102" width="124" height="22" rx="6" fill="#1f6feb"/><rect x="100" y="114" width="124" height="10" fill="#1f6feb"/>
+        <text x="108" y="117" font-family="JetBrains Mono,monospace" font-size="7.5" fill="white" font-weight="700">CheckpointLoader</text>
+        <text x="108" y="135" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#8b949e">wan2.1_14B…</text>
+        <text x="108" y="146" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#8b949e">fp8_e4m3fn</text>
+        <text x="108" y="157" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#8b949e">clip_skip: -1</text>
+        <text x="108" y="168" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#8b949e">vae: taesd</text>
+        <circle cx="224" cy="130" r="5" fill="#a78bfa" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="224" cy="144" r="5" fill="#f59e0b" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="224" cy="158" r="5" fill="#6ee7b7" stroke="#0d1117" stroke-width="1"/>
+        <!-- 注釈C: ノード -->
+        <line x1="162" y1="102" x2="162" y2="88" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="96" y="74" width="120" height="14" rx="3" fill="rgba(252,211,77,.15)" stroke="#fcd34d" stroke-width="1"/>
+        <text x="156" y="84.5" font-family="sans-serif" font-size="7.5" fill="#fcd34d" text-anchor="middle">C: 1つのノード（箱）</text>
+        <rect x="300" y="106" width="114" height="48" rx="6" fill="#21262d" stroke="#4ade80" stroke-width="1.2"/>
+        <rect x="300" y="106" width="114" height="20" rx="6" fill="#166534"/><rect x="300" y="116" width="114" height="10" fill="#166534"/>
+        <text x="307" y="120" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">CLIPTextEncode</text>
+        <text x="307" y="134" font-family="sans-serif" font-size="6.5" fill="#4ade80">+ Positive Prompt</text>
+        <text x="307" y="146" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#8b949e">cinematic, city…</text>
+        <circle cx="300" cy="128" r="5" fill="#f59e0b" stroke="#0d1117" stroke-width="1"/><circle cx="414" cy="128" r="5" fill="#4ade80" stroke="#0d1117" stroke-width="1"/>
+        <rect x="300" y="170" width="114" height="48" rx="6" fill="#21262d" stroke="#f87171" stroke-width="1.2"/>
+        <rect x="300" y="170" width="114" height="20" rx="6" fill="#7f1d1d"/><rect x="300" y="180" width="114" height="10" fill="#7f1d1d"/>
+        <text x="307" y="184" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">CLIPTextEncode</text>
+        <text x="307" y="198" font-family="sans-serif" font-size="6.5" fill="#f87171">- Negative Prompt</text>
+        <text x="307" y="210" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#8b949e">blurry, watermark…</text>
+        <circle cx="300" cy="193" r="5" fill="#f59e0b" stroke="#0d1117" stroke-width="1"/><circle cx="414" cy="193" r="5" fill="#f87171" stroke="#0d1117" stroke-width="1"/>
+        <!-- 注釈D: 線 -->
+        <line x1="350" y1="155" x2="350" y2="168" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="285" y="155" width="130" height="13" rx="3" fill="rgba(252,211,77,.12)" stroke="#fcd34d" stroke-width=".8"/>
+        <text x="350" y="164.5" font-family="sans-serif" font-size="7" fill="#fcd34d" text-anchor="middle">D: 線＝データの流れ（色で種類が違う）</text>
+        <rect x="100" y="276" width="124" height="66" rx="6" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="100" y="276" width="124" height="20" rx="6" fill="#374151"/><rect x="100" y="286" width="124" height="10" fill="#374151"/>
+        <text x="108" y="290" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">EmptyLatentImage</text>
+        <text x="108" y="307" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#8b949e">width: 1280  height: 720</text>
+        <text x="108" y="318" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#8b949e">batch_size: 1</text>
+        <circle cx="224" cy="306" r="5" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <rect x="444" y="214" width="96" height="86" rx="6" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="444" y="214" width="96" height="20" rx="6" fill="#1e3a5f"/><rect x="444" y="224" width="96" height="10" fill="#1e3a5f"/>
+        <text x="451" y="228" font-family="JetBrains Mono,monospace" font-size="7.5" fill="white" font-weight="700">KSampler</text>
+        <text x="451" y="246" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">steps: 20  cfg: 7</text>
+        <text x="451" y="257" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">sampler: euler</text>
+        <text x="451" y="268" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">denoise: 1.0</text>
+        <circle cx="444" cy="238" r="5" fill="#a78bfa" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="444" cy="253" r="5" fill="#4ade80" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="444" cy="266" r="5" fill="#f87171" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="444" cy="280" r="5" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="540" cy="250" r="5" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <rect x="428" y="317" width="96" height="46" rx="6" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="428" y="317" width="96" height="20" rx="6" fill="#1a3a2a"/><rect x="428" y="327" width="96" height="10" fill="#1a3a2a"/>
+        <text x="435" y="331" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">VAEDecode</text>
+        <text x="435" y="350" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">latent → pixel image</text>
+        <circle cx="428" cy="343" r="5" fill="#60a5fa" stroke="#0d1117" stroke-width="1"/>
+        <circle cx="524" cy="343" r="5" fill="#fbbf24" stroke="#0d1117" stroke-width="1"/>
+        <rect x="576" y="330" width="90" height="46" rx="6" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+        <rect x="576" y="330" width="90" height="20" rx="6" fill="#3d2c00"/><rect x="576" y="340" width="90" height="10" fill="#3d2c00"/>
+        <text x="583" y="344" font-family="JetBrains Mono,monospace" font-size="7" fill="white" font-weight="700">SaveImage</text>
+        <text x="583" y="362" font-family="JetBrains Mono,monospace" font-size="5.8" fill="#8b949e">ComfyUI_000001.png</text>
+        <circle cx="576" cy="354" r="5" fill="#fbbf24" stroke="#0d1117" stroke-width="1"/>
+        <rect x="36" y="393" width="664" height="24" fill="#161b22"/>
+        <text x="48" y="408" font-family="JetBrains Mono,monospace" font-size="7" fill="#4ade80">● Executing... KSampler — step 14/20  ETA: 8s</text>
+        <text x="560" y="408" font-family="JetBrains Mono,monospace" font-size="7" fill="#8b949e">GPU: 92%  VRAM: 18/24GB</text>
+        <!-- 注釈E: ステータス -->
+        <line x1="250" y1="417" x2="250" y2="428" stroke="#4ade80" stroke-width="1" stroke-dasharray="3,2"/>
+        <rect x="180" y="418" width="140" height="13" rx="3" fill="rgba(74,222,128,.12)" stroke="#4ade80" stroke-width=".8"/>
+        <text x="250" y="427.5" font-family="sans-serif" font-size="7" fill="#4ade80" text-anchor="middle">E: 進行状況バー（生成中は進む）</text>
+      </svg>
+    </div>
+    <div style="padding:24px 26px;background:var(--bg);border-left:1px solid var(--border);display:flex;flex-direction:column;gap:12px;overflow-y:auto">
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.14em;color:var(--muted)">画面の注釈説明</div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:11px 13px;border-radius:4px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px"><span style="background:#fcd34d;color:#1c1c1c;padding:1px 6px;border-radius:2px;font-size:.55rem;font-weight:700">A</span>Queue Prompt（生成開始）</div>
+        <div style="font-size:.62rem;color:var(--muted);line-height:1.7">これだけ覚えればOK。クリックすると処理が始まる。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:11px 13px;border-radius:4px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px"><span style="background:#7dd3fc;color:#1c1c1c;padding:1px 6px;border-radius:2px;font-size:.55rem;font-weight:700">B</span>ノードキャンバス（作業エリア）</div>
+        <div style="font-size:.62rem;color:var(--muted);line-height:1.7">ドット背景の広いエリア。ここにノードを配置して繋ぐ。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:11px 13px;border-radius:4px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px"><span style="background:#fcd34d;color:#1c1c1c;padding:1px 6px;border-radius:2px;font-size:.55rem;font-weight:700">C</span>ノード（各処理ブロック）</div>
+        <div style="font-size:.62rem;color:var(--muted);line-height:1.7">四角い箱＝1つの処理。色つきヘッダーが種類の目印。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:11px 13px;border-radius:4px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px"><span style="background:#fcd34d;color:#1c1c1c;padding:1px 6px;border-radius:2px;font-size:.55rem;font-weight:700">D</span>接続線（データの流れ）</div>
+        <div style="font-size:.62rem;color:var(--muted);line-height:1.7">線の色＝データの種類。紫はモデル、緑はポジティブ指示…など。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:11px 13px;border-radius:4px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:6px"><span style="background:#4ade80;color:#1c1c1c;padding:1px 6px;border-radius:2px;font-size:.55rem;font-weight:700">E</span>ステータスバー</div>
+        <div style="font-size:.62rem;color:var(--muted);line-height:1.7">生成中の進行状況。「step 14/20」のようにカウントアップする。</div>
+      </div>
+      <div class="insight" style="margin-top:0">
+        <div class="insight-label">ポイント</div>
+        <div class="insight-text" style="font-size:.65rem">テンプレートを読み込めば、この配線は最初から完成した状態でスタートできる。最初は「Queue Promptを押す」だけでOK。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 02 — 実際の画面</span></div>
+</div>
+
+<!-- ══ 04: ノードって何？（旧03と入替） ══ -->
+<div class="slide" style="background:var(--bg)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header" style="background:var(--bg)">
+    <div class="slide-header-left"><div class="chap-badge">3</div><div><div class="chap-label">CHAPTER 03</div><div class="chap-title">「ノード」って何？ — レゴブロックで考えてみよう</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:28px 48px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start">
+      <div>
+        <h2 style="font-family:'Noto Serif JP',serif;font-size:1.3rem;font-weight:900;color:var(--ink);line-height:1.4;margin-bottom:12px">ノード＝「1つの作業」を<br>担当するブロック</h2>
+        <p style="font-size:.77rem;color:var(--body);line-height:2;margin-bottom:10px">料理レシピのようなもの。「材料を用意する」「火を通す」「盛り付ける」という各工程が、それぞれ1枚のカード（ノード）になっています。ノードを<strong style="color:var(--ink)">線でつなぐ</strong>ことで、AIがその順番通りに処理します。</p>
+        <p style="font-size:.77rem;color:var(--body);line-height:2">テンプレートを読み込めばノードは最初から配線済み。プロンプト（テキスト）を変えるだけで動かせます。</p>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:18px 22px;border-radius:4px">
+        <div style="font-size:.56rem;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:12px">線の色＝データの種類（覚えなくていい、雰囲気だけわかればOK）</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:4px;background:#a78bfa;border-radius:2px;flex-shrink:0"></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">紫：モデルデータ</div><div style="font-size:.58rem;color:var(--muted)">AIの頭脳（重みファイル）</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:4px;background:#f59e0b;border-radius:2px;flex-shrink:0"></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">黄：CLIPデータ</div><div style="font-size:.58rem;color:var(--muted)">テキスト→数値変換済み</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:4px;background:#60a5fa;border-radius:2px;flex-shrink:0"></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">青：潜在画像</div><div style="font-size:.58rem;color:var(--muted)">AIが内部で計算中の数値</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:4px;background:#fbbf24;border-radius:2px;flex-shrink:0"></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">橙：画像データ</div><div style="font-size:.58rem;color:var(--muted)">目に見えるピクセル画像</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:4px;background:#4ade80;border-radius:2px;flex-shrink:0"></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">緑：ポジティブ条件</div><div style="font-size:.58rem;color:var(--muted)">「こうしてほしい」指示</div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:4px;background:#f87171;border-radius:2px;flex-shrink:0"></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">赤：ネガティブ条件</div><div style="font-size:.58rem;color:var(--muted)">「これは避けて」指示</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);padding:20px 26px;border-radius:4px">
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:14px">基本ワークフロー — 6つのノードをつなぐと動画・画像が生成される</div>
+      <div style="display:flex;align-items:center;gap:0">
+        <div style="background:#0d1117;border:1.5px solid #1f6feb;border-radius:6px;padding:10px 12px;min-width:120px;flex-shrink:0"><div style="font-size:.58rem;font-weight:700;color:#79c0ff;font-family:'JetBrains Mono',monospace;margin-bottom:3px">CheckpointLoader</div><div style="font-size:.6rem;color:#8b949e">AIモデルを選ぶ</div><div style="margin-top:5px"><span style="background:rgba(124,58,237,.25);color:#c4b5fd;padding:2px 6px;border-radius:3px;font-size:.5rem;font-weight:700">モデル選択</span></div></div>
+        <div style="padding:0 6px;flex-shrink:0"><div style="display:flex;flex-direction:column;gap:1px;align-items:flex-start"><div style="font-size:.5rem;color:#a78bfa">model</div><div style="width:22px;height:2px;background:#a78bfa;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #a78bfa"></div></div><div style="font-size:.5rem;color:#f59e0b;margin-top:2px">clip</div><div style="width:22px;height:2px;background:#f59e0b;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #f59e0b"></div></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0">
+          <div style="background:#0d1117;border:1.5px solid #4ade80;border-radius:6px;padding:8px 10px;min-width:128px"><div style="font-size:.56rem;font-weight:700;color:#4ade80;font-family:'JetBrains Mono',monospace;margin-bottom:2px">CLIPTextEncode</div><div style="font-size:.58rem;color:#8b949e">ポジティブ（望む内容）</div></div>
+          <div style="background:#0d1117;border:1.5px solid #f87171;border-radius:6px;padding:8px 10px;min-width:128px"><div style="font-size:.56rem;font-weight:700;color:#f87171;font-family:'JetBrains Mono',monospace;margin-bottom:2px">CLIPTextEncode</div><div style="font-size:.58rem;color:#8b949e">ネガティブ（避けること）</div></div>
+        </div>
+        <div style="padding:0 6px;flex-shrink:0"><div style="display:flex;flex-direction:column;gap:1px"><div style="font-size:.5rem;color:#4ade80">positive</div><div style="width:20px;height:2px;background:#4ade80;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #4ade80"></div></div><div style="font-size:.5rem;color:#f87171;margin-top:2px">negative</div><div style="width:20px;height:2px;background:#f87171;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #f87171"></div></div><div style="font-size:.5rem;color:#60a5fa;margin-top:2px">latent</div><div style="width:20px;height:2px;background:#60a5fa;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #60a5fa"></div></div></div></div>
+        <div style="background:#0d1117;border:1.5px solid #1e3a5f;border-radius:6px;padding:10px 12px;min-width:118px;flex-shrink:0"><div style="font-size:.6rem;font-weight:700;color:#79c0ff;font-family:'JetBrains Mono',monospace;margin-bottom:3px">KSampler</div><div style="font-size:.6rem;color:#8b949e;margin-bottom:3px">AI生成エンジン</div><div style="font-size:.56rem;color:#8b949e">steps:20 cfg:7</div></div>
+        <div style="padding:0 6px;flex-shrink:0"><div style="font-size:.5rem;color:#60a5fa">latent</div><div style="width:20px;height:2px;background:#60a5fa;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #60a5fa"></div></div></div>
+        <div style="background:#0d1117;border:1.5px solid #1a3a2a;border-radius:6px;padding:10px 12px;min-width:110px;flex-shrink:0"><div style="font-size:.6rem;font-weight:700;color:#6ee7b7;font-family:'JetBrains Mono',monospace;margin-bottom:3px">VAEDecode</div><div style="font-size:.6rem;color:#8b949e">数値→画像変換</div></div>
+        <div style="padding:0 6px;flex-shrink:0"><div style="font-size:.5rem;color:#fbbf24">image</div><div style="width:20px;height:2px;background:#fbbf24;position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #fbbf24"></div></div></div>
+        <div style="background:#0d1117;border:1.5px solid #3d2c00;border-radius:6px;padding:10px 12px;min-width:100px;flex-shrink:0"><div style="font-size:.6rem;font-weight:700;color:#fcd34d;font-family:'JetBrains Mono',monospace;margin-bottom:3px">SaveImage</div><div style="font-size:.6rem;color:#8b949e">ファイル保存</div></div>
+        <div style="padding:0 10px;flex-shrink:0"><div style="width:18px;height:2px;background:var(--muted);position:relative"><div style="position:absolute;right:-3px;top:-2px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid var(--muted)"></div></div></div>
+        <div style="background:linear-gradient(135deg,#1a1a2e,#0d1117);border:2px solid var(--red);border-radius:8px;padding:14px 16px;text-align:center;flex-shrink:0"><div style="font-size:1.3rem;margin-bottom:3px">🎬</div><div style="font-size:.6rem;font-weight:700;color:#fff">動画・画像<br>完成！</div></div>
+      </div>
+      <div style="margin-top:10px;padding:7px 12px;background:rgba(8,145,178,.06);border:1px dashed rgba(8,145,178,.3);border-radius:4px;display:flex;align-items:center;gap:10px">
+        <div style="background:#0d1117;border:1px solid #374151;border-radius:4px;padding:5px 9px;flex-shrink:0"><div style="font-size:.58rem;font-weight:700;color:#7dd3fc;font-family:'JetBrains Mono',monospace">EmptyLatentImage</div><div style="font-size:.56rem;color:#8b949e">生成サイズを決める（1280×720など）← KSamplerにlatentで接続</div></div>
+        <div style="font-size:.65rem;color:var(--muted)">KSamplerへ「青線」で接続。上の一直線図ではスペースの関係で省略しています。</div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="insight-label">全部を覚えなくていい理由</div>
+      <div class="insight-text">テンプレートワークフローを使えば、ノードの配線は最初から完成しています。どんな役割のブロックが存在するかを「見たことがある」程度で十分。最初はプロンプト（テキスト）を変えるだけで始められます。</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 03 — ノードの仕組み</span></div>
+</div>
+
+<!-- ══ 05: 主要6ノード ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge">4</div><div><div class="chap-label">CHAPTER 04</div><div class="chap-title">主要6ノードの役割 — 読み流すだけでOK</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:20px 36px 16px;display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:.7rem;color:var(--muted);line-height:1.8;background:rgba(8,145,178,.06);border:1px dashed rgba(8,145,178,.3);padding:8px 14px;border-radius:4px">このページは「ノード名をなんとなく見たことがある」状態を作るためのものです。暗記不要。後から使うときに見返せばOKです。</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1">
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:4px;background:#0d1117;border:1.5px solid #1f6feb;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.7rem;font-family:'JetBrains Mono',monospace;color:#79c0ff;font-weight:700">CL</span></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">CheckpointLoader</div><div style="font-size:.56rem;color:var(--muted)">モデルを選ぶ</div></div></div>
+        <div style="font-size:.68rem;color:var(--body);line-height:1.9"><strong style="color:var(--ink)">役割</strong>：生成に使うAIモデル（.safetensors）を読み込む。WAN 2.1、Fluxなど用途に応じて切り替える唯一のノード。</div>
+        <div style="font-size:.62rem;color:var(--muted);background:rgba(31,111,235,.07);padding:5px 9px;border-radius:3px">🍳 例え：冷蔵庫から食材を出す作業</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:4px;background:#0d1117;border:1.5px solid #4ade80;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.66rem;font-family:'JetBrains Mono',monospace;color:#4ade80;font-weight:700">CTE</span></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">CLIPTextEncode</div><div style="font-size:.56rem;color:var(--muted)">テキスト指示を数値に変換</div></div></div>
+        <div style="font-size:.68rem;color:var(--body);line-height:1.9"><strong style="color:var(--ink)">役割</strong>：プロンプト（日本語・英語）をAIが理解できる数値に変換。ポジティブ・ネガティブ2つ使う。</div>
+        <div style="font-size:.62rem;color:var(--muted);background:rgba(74,222,128,.07);padding:5px 9px;border-radius:3px">📝 例え：シェフへの注文書を翻訳する</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:4px;background:#0d1117;border:1.5px solid #374151;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.58rem;font-family:'JetBrains Mono',monospace;color:#9ca3af;font-weight:700">ELI</span></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">EmptyLatentImage</div><div style="font-size:.56rem;color:var(--muted)">生成サイズを決める</div></div></div>
+        <div style="font-size:.68rem;color:var(--body);line-height:1.9"><strong style="color:var(--ink)">役割</strong>：幅・高さ・枚数を指定。1280×720でHD動画サイズになる。ここを変えるだけで縦横比が変わる。</div>
+        <div style="font-size:.62rem;color:var(--muted);background:rgba(55,65,81,.07);padding:5px 9px;border-radius:3px">📐 例え：キャンバスのサイズを決める</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:4px;background:#0d1117;border:1.5px solid #1e3a5f;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.7rem;font-family:'JetBrains Mono',monospace;color:#79c0ff;font-weight:700">KS</span></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">KSampler</div><div style="font-size:.56rem;color:var(--muted)">生成の核心エンジン</div></div></div>
+        <div style="font-size:.68rem;color:var(--body);line-height:1.9"><strong style="color:var(--ink)">役割</strong>：全ての条件を受け取り、ノイズを「denoising」してコンテンツを生成。steps（精度）とcfg（指示への従順度）が主な調整項目。</div>
+        <div style="font-size:.62rem;color:var(--muted);background:rgba(31,111,235,.07);padding:5px 9px;border-radius:3px">🔥 例え：シェフが実際に料理を作る工程</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:4px;background:#0d1117;border:1.5px solid #1a3a2a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.62rem;font-family:'JetBrains Mono',monospace;color:#6ee7b7;font-weight:700">VAE</span></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">VAEDecode</div><div style="font-size:.56rem;color:var(--muted)">AIの計算→目に見える画像へ</div></div></div>
+        <div style="font-size:.68rem;color:var(--body);line-height:1.9"><strong style="color:var(--ink)">役割</strong>：AIが内部で保持している「潜在空間（数値）」を実際のピクセル画像に変換する。VAEの質で最終画質が変わる。</div>
+        <div style="font-size:.62rem;color:var(--muted);background:rgba(26,58,42,.07);padding:5px 9px;border-radius:3px">🖨️ 例え：設計図を現物に引き渡す作業</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:28px;height:28px;border-radius:4px;background:#0d1117;border:1.5px solid #3d2c00;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.62rem;font-family:'JetBrains Mono',monospace;color:#fcd34d;font-weight:700">SI</span></div><div><div style="font-size:.66rem;font-weight:700;color:var(--ink)">SaveImage</div><div style="font-size:.56rem;color:var(--muted)">ファイルを保存する</div></div></div>
+        <div style="font-size:.68rem;color:var(--body);line-height:1.9"><strong style="color:var(--ink)">役割</strong>：生成された画像・フレームをoutputフォルダに保存。ファイル名に通し番号が自動付与される。複数枚を一括保存可。</div>
+        <div style="font-size:.62rem;color:var(--muted);background:rgba(61,44,0,.07);padding:5px 9px;border-radius:3px">💾 例え：完成品を箱に詰めて納品する</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 04 — 主要ノード</span></div>
+</div>
+
+<!-- ══ 06: 何が作れる？（モデル名簡略化） ══ -->
+<div class="slide" style="background:var(--bg)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header" style="background:var(--bg)">
+    <div class="slide-header-left"><div class="chap-badge">5</div><div><div class="chap-label">CHAPTER 05</div><div class="chap-title">何が作れるのか？ — 生成できるコンテンツの全体像</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:24px 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+    <div style="background:var(--white);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column">
+      <div style="background:#0a1628;padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3)">CATEGORY 01</div>
+        <div style="font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:900;color:#fff">画像生成</div>
+        <div style="font-size:.68rem;color:rgba(255,255,255,.55);line-height:1.9">プロンプトを入力してリアルな写真、イラスト、コンセプトアートを生成。人物・商品・風景・建築など幅広く対応。</div>
+        <svg viewBox="0 0 260 120" style="width:100%;border-radius:4px;margin-top:4px" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0d1117"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs>
+          <rect width="260" height="120" fill="url(#sky)"/>
+          <circle cx="130" cy="50" r="28" fill="url(#sun)" opacity=".7"/>
+          <ellipse cx="130" cy="120" rx="180" ry="50" fill="#1a2a1a" opacity=".8"/>
+          <rect x="90" y="60" width="18" height="50" fill="#2d3a2d"/><rect x="86" y="60" width="26" height="8" fill="#1a2a1a"/>
+          <rect x="145" y="72" width="14" height="38" fill="#2d3a2d"/><rect x="141" y="72" width="22" height="7" fill="#1a2a1a"/>
+          <circle cx="36" cy="30" r="12" fill="rgba(255,255,255,.06)"/><circle cx="66" cy="22" r="18" fill="rgba(255,255,255,.05)"/><circle cx="90" cy="28" r="12" fill="rgba(255,255,255,.04)"/>
+          <text x="8" y="112" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.25)">AI生成画像（イメージ）</text>
+        </svg>
+      </div>
+      <div style="padding:14px 18px;border-top:1px solid var(--border)">
+        <div style="font-size:.56rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:7px">主な用途</div>
+        <div style="display:grid;gap:4px">
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>商品・建築・コンセプトビジュアル</div>
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>広告用素材・SNSバナー・アイキャッチ</div>
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>インペイント（部分修正）・アップスケール</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column">
+      <div style="background:#0d1117;padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3)">CATEGORY 02</div>
+        <div style="font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:900;color:#fff">動画生成</div>
+        <div style="font-size:.68rem;color:rgba(255,255,255,.55);line-height:1.9">静止画に動きをつけたり、テキストから動画を直接生成。最新モデルでは映画クオリティの映像が個人PCで作れる。</div>
+        <svg viewBox="0 0 260 120" style="width:100%;border-radius:4px;margin-top:4px" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="120" fill="#0d1117"/>
+          <rect x="20" y="10" width="220" height="100" rx="3" fill="#111827"/>
+          <rect x="20" y="10" width="220" height="100" rx="3" fill="none" stroke="#1f6feb" stroke-width="1.5"/>
+          <rect x="24" y="14" width="70" height="50" rx="2" fill="#1e293b" stroke="#30363d" stroke-width=".8"/>
+          <rect x="98" y="14" width="70" height="50" rx="2" fill="#1e293b" stroke="#30363d" stroke-width=".8"/>
+          <rect x="172" y="14" width="64" height="50" rx="2" fill="#1e293b" stroke="#30363d" stroke-width=".8"/>
+          <ellipse cx="59" cy="39" rx="14" ry="16" fill="#374151"/>
+          <ellipse cx="133" cy="39" rx="14" ry="16" fill="#374151"/>
+          <ellipse cx="204" cy="39" rx="12" ry="14" fill="#374151"/>
+          <polygon points="52,33 52,47 64,40" fill="#60a5fa" opacity=".8"/>
+          <polygon points="126,33 126,47 138,40" fill="#4ade80" opacity=".8"/>
+          <polygon points="198,35 198,45 208,40" fill="#a78bfa" opacity=".8"/>
+          <rect x="24" y="68" width="212" height="6" rx="1" fill="#1e293b"/>
+          <rect x="24" y="68" width="140" height="6" rx="1" fill="#1f6feb"/>
+          <circle cx="164" cy="71" r="5" fill="#fff"/>
+          <text x="24" y="88" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#4ade80">▶ Playing: frame 140/480</text>
+          <text x="24" y="98" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">Duration: 16s  FPS: 30  1280×720</text>
+          <text x="8" y="116" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.2)">AI動画フレーム（イメージ）</text>
+        </svg>
+      </div>
+      <div style="padding:14px 18px;border-top:1px solid var(--border)">
+        <div style="font-size:.56rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:7px">主な用途</div>
+        <div style="display:grid;gap:4px">
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>企業CM・WEBプロモーション動画</div>
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>AI映画・ショートフィルム・広告</div>
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>社内研修・採用動画・製品PR</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column">
+      <div style="background:#0d1117;padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3)">CATEGORY 03</div>
+        <div style="font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:900;color:#fff">ワークフロー自動化</div>
+        <div style="font-size:.68rem;color:rgba(255,255,255,.55);line-height:1.9">繰り返し作業を自動化するパイプラインを構築。1クリックで100枚のバリエーション生成などが可能。</div>
+        <svg viewBox="0 0 260 120" style="width:100%;border-radius:4px;margin-top:4px" xmlns="http://www.w3.org/2000/svg">
+          <rect width="260" height="120" fill="#0d1117"/>
+          <rect x="10" y="10" width="76" height="46" rx="4" fill="#21262d" stroke="#374151" stroke-width="1"/>
+          <text x="48" y="30" font-family="JetBrains Mono,monospace" font-size="7" fill="#9ca3af" text-anchor="middle" font-weight="700">LOAD</text>
+          <text x="48" y="42" font-family="JetBrains Mono,monospace" font-size="6" fill="#6b7280" text-anchor="middle">100 prompts</text>
+          <text x="48" y="51" font-family="JetBrains Mono,monospace" font-size="6" fill="#4ade80" text-anchor="middle">✓ ready</text>
+          <path d="M 86,33 L 102,33" stroke="#60a5fa" stroke-width="2"/><polygon points="100,30 104,33 100,36" fill="#60a5fa"/>
+          <rect x="102" y="10" width="66" height="46" rx="4" fill="#21262d" stroke="#1f6feb" stroke-width="1.2"/>
+          <text x="135" y="30" font-family="JetBrains Mono,monospace" font-size="7" fill="#79c0ff" text-anchor="middle" font-weight="700">GENERATE</text>
+          <text x="135" y="42" font-family="JetBrains Mono,monospace" font-size="6" fill="#6b7280" text-anchor="middle">× 100 images</text>
+          <text x="135" y="51" font-family="JetBrains Mono,monospace" font-size="6" fill="#60a5fa" text-anchor="middle">● running</text>
+          <path d="M 168,33 L 184,33" stroke="#fbbf24" stroke-width="2"/><polygon points="182,30 186,33 182,36" fill="#fbbf24"/>
+          <rect x="184" y="10" width="66" height="46" rx="4" fill="#21262d" stroke="#3d2c00" stroke-width="1"/>
+          <text x="217" y="30" font-family="JetBrains Mono,monospace" font-size="7" fill="#fcd34d" text-anchor="middle" font-weight="700">SAVE</text>
+          <text x="217" y="42" font-family="JetBrains Mono,monospace" font-size="6" fill="#6b7280" text-anchor="middle">output/batch</text>
+          <text x="217" y="51" font-family="JetBrains Mono,monospace" font-size="6" fill="#6b7280" text-anchor="middle">✓ naming</text>
+          <rect x="10" y="66" width="240" height="22" rx="3" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+          <text x="18" y="80" font-family="JetBrains Mono,monospace" font-size="7" fill="#4ade80">● Batch 1/100  Generating image #43...</text>
+          <rect x="10" y="94" width="144" height="6" rx="2" fill="#1f6feb"/>
+          <rect x="10" y="94" width="240" height="6" rx="2" fill="none" stroke="#21262d" stroke-width=".8"/>
+          <text x="160" y="100" font-family="JetBrains Mono,monospace" font-size="6" fill="#8b949e">43/100  ETA: 4min</text>
+          <text x="8" y="116" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.2)">バッチ処理ワークフロー（イメージ）</text>
+        </svg>
+      </div>
+      <div style="padding:14px 18px;border-top:1px solid var(--border)">
+        <div style="font-size:.56rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:7px">主な用途</div>
+        <div style="display:grid;gap:4px">
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>大量バリエーション一括生成（100枚など）</div>
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>フォルダ監視・自動処理パイプライン</div>
+          <div style="font-size:.65rem;color:var(--body);display:flex;gap:7px;align-items:flex-start"><span style="color:var(--red);font-weight:700;flex-shrink:0">→</span>再現性のあるワークフロー共有・保存</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 05 — 何が作れるか</span></div>
+</div>
+
+<!-- ══ 07: 使えるとどう変わるか ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge">6</div><div><div class="chap-label">CHAPTER 06</div><div class="chap-title">使えるようになると何が変わるか？</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0">
+    <div style="padding:28px 36px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--border)">BEFORE — ComfyUIを知らない状態</div>
+      <div style="display:grid;gap:10px">
+        <div style="background:#fef2f2;border:1px solid #fecaca;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">❌</span><div><div style="font-size:.68rem;font-weight:700;color:#b91c1c;margin-bottom:3px">ツール依存の制約</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">MidjourneyやRunwayなどのブラウザ系AIは生成のたびに課金が必要。また情報漏洩リスクもある。</div></div></div>
+        <div style="background:#fef2f2;border:1px solid #fecaca;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">❌</span><div><div style="font-size:.68rem;font-weight:700;color:#b91c1c;margin-bottom:3px">企業案件が受けられない</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">クライアントのデータを安全に扱えず、制作フローもカスタマイズできないため、高単価案件の条件を満たせない。</div></div></div>
+        <div style="background:#fef2f2;border:1px solid #fecaca;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">❌</span><div><div style="font-size:.68rem;font-weight:700;color:#b91c1c;margin-bottom:3px">再現性がない</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">同じ設定で同じ結果が出せないため、クライアントへの説明が難しく、修正対応も手探り。</div></div></div>
+        <div style="background:#fef2f2;border:1px solid #fecaca;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">❌</span><div><div style="font-size:.68rem;font-weight:700;color:#b91c1c;margin-bottom:3px">収入が低単価に集中</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">参入障壁が低いSNS向けAI動画に埋もれ、価格競争から抜け出せない。</div></div></div>
+      </div>
+    </div>
+    <div style="padding:28px 36px;display:flex;flex-direction:column;gap:14px">
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.2em;color:var(--red);padding-bottom:10px;border-bottom:2px solid var(--red)">AFTER — ComfyUIを使える状態</div>
+      <div style="display:grid;gap:10px">
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">✅</span><div><div style="font-size:.68rem;font-weight:700;color:#166534;margin-bottom:3px">オフライン環境・完全無制限</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">一度モデルをDLすれば追加課金なし。オフラインで動くのでGPUサーバーと組み合わせると情報漏洩リスクもゼロ。</div></div></div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">✅</span><div><div style="font-size:.68rem;font-weight:700;color:#166534;margin-bottom:3px">企業が求める条件をすべて満たせる</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">オフライン対応・再現性・自由なカスタマイズ性で、NETFLIXやナショクラが求める制作環境を実現。</div></div></div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">✅</span><div><div style="font-size:.68rem;font-weight:700;color:#166534;margin-bottom:3px">ワークフローを再利用できる</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">一度作ったワークフローはJSON保存。次回も同じ品質を安定再現。チームで共有できるため納品精度が上がる。</div></div></div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start"><span style="font-size:.9rem;flex-shrink:0">✅</span><div><div style="font-size:.68rem;font-weight:700;color:#166534;margin-bottom:3px">1案件で数十万〜100万円超が現実になる</div><div style="font-size:.63rem;color:var(--body);line-height:1.8">企業CM・採用動画・AI映画など。チームの仕組みで参加すれば週末の数時間でも収益化できる（次スライドで解説）。</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 06 — Before / After</span></div>
+</div>
+
+<!-- ══ 08: GPUサーバー（チーム共有サーバーに言及） ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge">7</div><div><div class="chap-label">CHAPTER 07</div><div class="chap-title">GPUサーバーで何が変わるか？</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0">
+    <div style="padding:28px 40px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div style="font-size:.56rem;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:8px">CLOUD GAMING で考える</div>
+        <p style="font-size:.77rem;color:var(--body);line-height:2">クラウドゲームと同じ発想です。<strong style="color:var(--ink)">高性能なサーバーを自己所有せずとも、その処理能力を借りて作業できる</strong>。手元には「結果の映像」だけが届く。自宅のMacBookで映画品質のAI動画を生成できるのはこのためです。</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px">
+          <div style="font-size:.56rem;font-weight:700;color:var(--red);letter-spacing:.1em;margin-bottom:4px">速度</div>
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:3px">VRAM 48GB</div>
+          <div style="font-size:.62rem;color:var(--muted)">家庭用PC（最大24GB）の2倍。1ボタンで瞬時に数百シーン生成。</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px">
+          <div style="font-size:.56rem;font-weight:700;color:var(--teal);letter-spacing:.1em;margin-bottom:4px">セキュリティ</div>
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:3px">情報漏洩リスク ゼロ</div>
+          <div style="font-size:.62rem;color:var(--muted)">完全クローズド環境。企業の機密データをクラウドに上げずに処理できる。</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px">
+          <div style="font-size:.56rem;font-weight:700;color:var(--green);letter-spacing:.1em;margin-bottom:4px">品質</div>
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:3px">最新モデル即導入</div>
+          <div style="font-size:.62rem;color:var(--muted)">WAN 2.1, Flux.1など最新モデルをすぐ使えるサーバー環境が整備済み。</div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 14px">
+          <div style="font-size:.56rem;font-weight:700;color:var(--purple);letter-spacing:.1em;margin-bottom:4px">リモート</div>
+          <div style="font-size:.72rem;font-weight:700;color:var(--ink);margin-bottom:3px">世界中どこでも作業</div>
+          <div style="font-size:.62rem;color:var(--muted)">自宅・カフェ・旅行先。ネット接続さえあれば高品質動画を納品できる。</div>
+        </div>
+      </div>
+      <div style="background:#0a1628;border-radius:4px;padding:13px 16px">
+        <div style="font-size:.58rem;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-bottom:8px">生成速度の比較（1動画あたり）</div>
+        <div style="display:grid;gap:6px">
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:.62rem;color:rgba(255,255,255,.55)">家庭用Mac（M2/M3）</span><span style="font-size:.62rem;color:rgba(255,255,255,.4)">約50〜90分</span></div><div style="height:5px;background:rgba(255,255,255,.08);border-radius:3px"><div style="width:28%;height:100%;background:#374151;border-radius:3px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:.62rem;color:rgba(255,255,255,.55)">家庭用GPU（RTX 4090）</span><span style="font-size:.62rem;color:rgba(255,255,255,.4)">約8〜15分</span></div><div style="height:5px;background:rgba(255,255,255,.08);border-radius:3px"><div style="width:52%;height:100%;background:#4b5563;border-radius:3px"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:.62rem;font-weight:700;color:#fff">NVIDIA A100 GPUサーバー</span><span style="font-size:.62rem;font-weight:700;color:#4ade80">約40秒〜3分</span></div><div style="height:5px;background:rgba(255,255,255,.08);border-radius:3px"><div style="width:95%;height:100%;background:#1f6feb;border-radius:3px"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:28px 40px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <div class="insight">
+        <div class="insight-label">RED SCHOOLのチームサーバーについて</div>
+        <div class="insight-text">スクール受講生は、運営が保有するNVIDIA製GPUサーバーをチームで共有利用できます。<strong style="color:var(--ink)">個人でサーバーを購入する費用は不要</strong>。参加することで、企業案件を受けられる制作環境がすぐに整います。</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);padding:16px 18px">
+        <div style="font-size:.56rem;font-weight:700;color:var(--muted);letter-spacing:.12em;margin-bottom:10px">企業案件に使える条件チェック</div>
+        <div style="display:grid;gap:7px">
+          <div style="display:flex;gap:9px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:50%;background:#dcfce7;border:1.5px solid #16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#16a34a;font-weight:700">✓</span></div><div style="font-size:.67rem;color:var(--body);line-height:1.7">オフライン動作（クラウドAIへの情報送信なし）</div></div>
+          <div style="display:flex;gap:9px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:50%;background:#dcfce7;border:1.5px solid #16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#16a34a;font-weight:700">✓</span></div><div style="font-size:.67rem;color:var(--body);line-height:1.7">ワークフロー保存・共有（再現性あり）</div></div>
+          <div style="display:flex;gap:9px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:50%;background:#dcfce7;border:1.5px solid #16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#16a34a;font-weight:700">✓</span></div><div style="font-size:.67rem;color:var(--body);line-height:1.7">高速生成（納期厳守・複数シーン対応）</div></div>
+          <div style="display:flex;gap:9px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:50%;background:#dcfce7;border:1.5px solid #16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#16a34a;font-weight:700">✓</span></div><div style="font-size:.67rem;color:var(--body);line-height:1.7">複数メンバーが同時接続して分業制作</div></div>
+          <div style="display:flex;gap:9px;align-items:flex-start"><div style="width:18px;height:18px;border-radius:50%;background:#dcfce7;border:1.5px solid #16a34a;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#16a34a;font-weight:700">✓</span></div><div style="font-size:.67rem;color:var(--body);line-height:1.7">最新モデル（WAN 2.1, Flux.1など）即対応</div></div>
+        </div>
+      </div>
+      <div style="background:rgba(184,34,25,.04);border:1px solid rgba(184,34,25,.15);padding:13px 16px;border-radius:4px">
+        <div style="font-size:.63rem;font-weight:700;color:var(--ink);line-height:1.9">「自宅のMacBookで企業向けAI映画を納品する」という働き方は、GPUサーバーがあって初めて実現します。スクール内の仕組みの詳細は次のスライドで解説します。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 07 — GPUサーバー</span></div>
+</div>
+
+<!-- ══ 09: チームの仕組み図解（新規） ══ -->
+<div class="slide" style="background:var(--bg)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header" style="background:var(--bg)">
+    <div class="slide-header-left"><div class="chap-badge" style="background:var(--ink)">NEW</div><div><div class="chap-label">SPECIAL CONTENT</div><div class="chap-title">スクール生だけに開放される「稼げる仕組み」の全貌</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:20px 40px 16px;display:flex;flex-direction:column;gap:14px">
+    <div style="background:rgba(184,34,25,.05);border:1px solid rgba(184,34,25,.18);padding:9px 16px;border-radius:4px;text-align:center">
+      <span style="font-size:.72rem;font-weight:700;color:var(--red)">一般公開なし ｜ RED SCHOOLスクール生のみに解放されている仕組みです</span>
+    </div>
+    <!-- フロー図 -->
+    <div style="background:var(--white);border:1px solid var(--border);padding:18px 20px;border-radius:4px;flex:1">
+      <div style="font-size:.56rem;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:14px;text-align:center">案件の流れ — どうお金が動くか</div>
+      <div style="display:flex;align-items:stretch;justify-content:center;gap:0;overflow-x:auto">
+        <!-- Step 1 -->
+        <div style="display:flex;flex-direction:column;align-items:center;min-width:168px;flex-shrink:0">
+          <div style="width:100%;background:#0a1628;border-radius:8px;padding:16px 14px;text-align:center;border:1.5px solid rgba(255,255,255,.08)">
+            <div style="font-size:.52rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.25);margin-bottom:6px">STEP 01</div>
+            <div style="font-size:1.4rem;margin-bottom:5px">🏢</div>
+            <div style="font-size:.64rem;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.4">大手・ナショクラ</div>
+            <div style="font-size:.56rem;color:rgba(255,255,255,.45);line-height:1.7">Netflix / イオンシネマ<br>CM制作会社 etc.</div>
+            <div style="margin-top:8px;background:rgba(184,34,25,.2);border:1px solid rgba(184,34,25,.35);padding:5px 8px;border-radius:3px"><div style="font-size:.6rem;font-weight:700;color:#fca5a5">予算：数十万〜1,000万+</div></div>
+          </div>
+          <div style="font-size:.58rem;color:var(--muted);margin-top:7px;text-align:center">企業がAI動画制作の<br>発注をする</div>
+        </div>
+        <!-- Arrow 1 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:36px;padding-left:2px;padding-right:2px;min-width:54px;flex-shrink:0">
+          <div style="font-size:.52rem;font-weight:700;color:var(--red);text-align:center;margin-bottom:4px;letter-spacing:.06em">受注</div>
+          <svg width="50" height="28" viewBox="0 0 50 28"><defs><marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b82219"/></marker></defs><path d="M 4,14 L 44,14" stroke="#b82219" stroke-width="2.5" marker-end="url(#a1)"/></svg>
+          <div style="font-size:.52rem;color:var(--muted);text-align:center;margin-top:2px">契約締結</div>
+        </div>
+        <!-- Step 2 -->
+        <div style="display:flex;flex-direction:column;align-items:center;min-width:168px;flex-shrink:0">
+          <div style="width:100%;background:#7f1d1d;border-radius:8px;padding:16px 14px;text-align:center;border:2px solid var(--red)">
+            <div style="font-size:.52rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.35);margin-bottom:6px">STEP 02</div>
+            <div style="font-size:1.4rem;margin-bottom:5px">🎬</div>
+            <div style="font-size:.64rem;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.4">RED SCHOOL 運営</div>
+            <div style="font-size:.56rem;color:rgba(255,255,255,.55);line-height:1.7">映画監督・AI制作チーム<br>案件管理・品質チェック</div>
+            <div style="margin-top:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 8px;border-radius:3px"><div style="font-size:.6rem;font-weight:700;color:#fff">案件をシーン単位に分解して発注</div></div>
+          </div>
+          <div style="font-size:.58rem;color:var(--muted);margin-top:7px;text-align:center">案件をシーン単位に分割し<br>制作パートナーへ割り当て</div>
+        </div>
+        <!-- Arrow 2 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:36px;padding-left:2px;padding-right:2px;min-width:54px;flex-shrink:0">
+          <div style="font-size:.52rem;font-weight:700;color:var(--teal);text-align:center;margin-bottom:4px;letter-spacing:.06em">配分</div>
+          <svg width="50" height="28" viewBox="0 0 50 28"><defs><marker id="a2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0891b2"/></marker></defs><path d="M 4,14 L 44,14" stroke="#0891b2" stroke-width="2.5" marker-end="url(#a2)"/></svg>
+          <div style="font-size:.52rem;color:var(--muted);text-align:center;margin-top:2px">シーン割当て</div>
+        </div>
+        <!-- Step 3 -->
+        <div style="display:flex;flex-direction:column;align-items:center;min-width:230px;flex-shrink:0">
+          <div style="width:100%;background:linear-gradient(135deg,#0c4a6e,#1e3a5f);border-radius:8px;padding:16px 14px;text-align:center;border:1.5px solid #1e40af">
+            <div style="font-size:.52rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.35);margin-bottom:6px">STEP 03</div>
+            <div style="font-size:1.4rem;margin-bottom:5px">👥</div>
+            <div style="font-size:.64rem;font-weight:700;color:#fff;margin-bottom:5px">クリエイティブパートナー<br>（スクール受講生）</div>
+            <div style="display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+              <div style="background:rgba(255,255,255,.12);border-radius:4px;padding:3px 8px;font-size:.54rem;color:#bae6fd;font-weight:700">Aさん</div>
+              <div style="background:rgba(255,255,255,.12);border-radius:4px;padding:3px 8px;font-size:.54rem;color:#bae6fd;font-weight:700">Bさん</div>
+              <div style="background:rgba(255,255,255,.12);border-radius:4px;padding:3px 8px;font-size:.54rem;color:#bae6fd;font-weight:700">Cさん</div>
+              <div style="background:rgba(255,255,255,.12);border-radius:4px;padding:3px 8px;font-size:.54rem;color:rgba(255,255,255,.4)">+多数</div>
+            </div>
+            <div style="background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.4);padding:5px 8px;border-radius:3px"><div style="font-size:.6rem;font-weight:700;color:#bfdbfe">自宅PCから共有GPUサーバーへ接続</div></div>
+          </div>
+          <div style="font-size:.58rem;color:var(--muted);margin-top:7px;text-align:center">各自が担当シーンを制作・提出<br>採用分だけ買取り</div>
+        </div>
+        <!-- Arrow 3 (bidirectional money) -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:36px;padding-left:2px;padding-right:2px;min-width:54px;flex-shrink:0">
+          <div style="font-size:.52rem;font-weight:700;color:#16a34a;text-align:center;margin-bottom:4px;letter-spacing:.06em">報酬</div>
+          <svg width="50" height="28" viewBox="0 0 50 28"><defs><marker id="a3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#16a34a"/></marker></defs><path d="M 44,14 L 4,14" stroke="#16a34a" stroke-width="2.5" marker-end="url(#a3)"/></svg>
+          <div style="font-size:.52rem;color:#16a34a;text-align:center;margin-top:2px;font-weight:700">買取り</div>
+        </div>
+        <!-- Step 4 -->
+        <div style="display:flex;flex-direction:column;align-items:center;min-width:168px;flex-shrink:0">
+          <div style="width:100%;background:#052e16;border-radius:8px;padding:16px 14px;text-align:center;border:1.5px solid #16a34a">
+            <div style="font-size:.52rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.35);margin-bottom:6px">STEP 04</div>
+            <div style="font-size:1.4rem;margin-bottom:5px">💴</div>
+            <div style="font-size:.64rem;font-weight:700;color:#fff;margin-bottom:5px;line-height:1.4">採用シーンの報酬</div>
+            <div style="font-size:.56rem;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:7px">採用されたシーン数×<br>シーン単価で受け取り</div>
+            <div style="background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.35);padding:7px 8px;border-radius:3px">
+              <div style="font-size:.62rem;font-weight:700;color:#86efac">@5,000〜10,000円/シーン</div>
+              <div style="font-size:.55rem;color:rgba(255,255,255,.4);margin-top:2px">※案件・クオリティにより変動</div>
+            </div>
+          </div>
+          <div style="font-size:.58rem;color:var(--muted);margin-top:7px;text-align:center">品質チェック通過で<br>報酬確定・振込</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;background:rgba(22,101,52,.06);border:1px dashed rgba(22,101,52,.3);padding:9px 16px;border-radius:4px;text-align:center">
+        <span style="font-size:.7rem;font-weight:700;color:#166534">スクール生は、大手企業の案件に「チームの一員」として参画できる。これが一般のフリーランスには存在しない、最大の参入メリットです。</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Special Content — チームの仕組み</span></div>
+</div>
+
+<!-- ══ 10: 週末の午前中シミュレーション（新規） ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge" style="background:var(--ink)">NEW</div><div><div class="chap-label">EARNING SIMULATION</div><div class="chap-title">週末の午前中だけで稼ぐ — 具体的な収益シミュレーション</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:18px 40px 14px;display:flex;gap:20px">
+    <!-- 左：シミュレーション本体 -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:13px">
+      <div style="background:#0a1628;border-radius:8px;padding:16px 20px">
+        <div style="font-size:.54rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3);margin-bottom:10px">CASE STUDY — よくある週末の作業例</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:12px 14px;border-radius:6px;text-align:center">
+            <div style="font-size:1.2rem;margin-bottom:5px">⏱️</div>
+            <div style="font-size:.56rem;color:rgba(255,255,255,.35);letter-spacing:.1em;margin-bottom:3px">作業時間</div>
+            <div style="font-size:1rem;font-weight:700;color:#fff">土曜 3〜4時間</div>
+            <div style="font-size:.58rem;color:rgba(255,255,255,.4);margin-top:3px">（午前中のみ）</div>
+          </div>
+          <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:12px 14px;border-radius:6px;text-align:center">
+            <div style="font-size:1.2rem;margin-bottom:5px">🎬</div>
+            <div style="font-size:.56rem;color:rgba(255,255,255,.35);letter-spacing:.1em;margin-bottom:3px">制作シーン数</div>
+            <div style="font-size:1rem;font-weight:700;color:#fff">20シーン制作</div>
+            <div style="font-size:.58rem;color:rgba(255,255,255,.4);margin-top:3px">（GPUサーバーで高速生成）</div>
+          </div>
+          <div style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);padding:12px 14px;border-radius:6px;text-align:center">
+            <div style="font-size:1.2rem;margin-bottom:5px">✅</div>
+            <div style="font-size:.56rem;color:rgba(74,222,128,.6);letter-spacing:.1em;margin-bottom:3px">採用シーン数</div>
+            <div style="font-size:1rem;font-weight:700;color:#4ade80">5シーン採用</div>
+            <div style="font-size:.58rem;color:rgba(74,222,128,.5);margin-top:3px">（採用率25%＝よくある数字）</div>
+          </div>
+        </div>
+      </div>
+      <!-- 収益計算 -->
+      <div style="background:var(--bg);border:1px solid var(--border);padding:14px 18px;border-radius:6px">
+        <div style="font-size:.56rem;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:10px">1回の作業で得られる収益</div>
+        <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;margin-bottom:6px">
+          <div style="background:var(--white);border:1px solid var(--border);padding:10px 12px;border-radius:4px;text-align:center"><div style="font-size:.55rem;color:var(--muted);margin-bottom:3px">採用シーン</div><div style="font-size:1.1rem;font-weight:900;color:var(--ink)">5シーン</div></div>
+          <div style="font-size:1.2rem;color:var(--muted);text-align:center">×</div>
+          <div style="background:var(--white);border:1px solid var(--border);padding:10px 12px;border-radius:4px;text-align:center"><div style="font-size:.55rem;color:var(--muted);margin-bottom:3px">シーン単価</div><div style="font-size:1rem;font-weight:900;color:var(--ink)">5,000〜10,000円</div></div>
+          <div style="font-size:1.2rem;color:var(--muted);text-align:center">=</div>
+          <div style="background:#052e16;border:2px solid #16a34a;padding:10px 12px;border-radius:4px;text-align:center"><div style="font-size:.55rem;color:rgba(74,222,128,.6);margin-bottom:3px">1回の報酬</div><div style="font-size:1.3rem;font-weight:900;color:#4ade80">2.5〜5万円</div></div>
+        </div>
+      </div>
+      <!-- 月次・年次 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--bg);border:1px solid var(--border);padding:12px 16px;border-radius:4px">
+          <div style="font-size:.54rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin-bottom:7px">月次（毎週末参加の場合）</div>
+          <div style="font-size:.68rem;color:var(--body);line-height:2;margin-bottom:6px">週2.5〜5万円 × 月4回</div>
+          <div style="font-size:1.15rem;font-weight:900;color:var(--ink)">月10〜20万円</div>
+          <div style="margin-top:5px;font-size:.6rem;color:var(--muted)">※副業・在宅・フルリモート</div>
+        </div>
+        <div style="background:#0a1628;border:1px solid rgba(255,255,255,.1);padding:12px 16px;border-radius:4px">
+          <div style="font-size:.54rem;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.1em;margin-bottom:7px">レベルアップ後（直受け参画）</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.5);line-height:2;margin-bottom:6px">1案件で直接受け取れるケース</div>
+          <div style="font-size:1.15rem;font-weight:900;color:#fbbf24">50〜100万円/案件</div>
+          <div style="margin-top:5px;font-size:.6rem;color:rgba(255,255,255,.3)">※スキル・実績によって変動</div>
+        </div>
+      </div>
+    </div>
+    <!-- 右：「その報酬で何ができるか」 -->
+    <div style="width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:.58rem;font-weight:700;letter-spacing:.14em;color:var(--muted);padding-bottom:7px;border-bottom:2px solid var(--red)">「2.5万〜5万円」があれば何ができるか</div>
+      <div style="display:grid;gap:8px;flex:1">
+        <div style="background:var(--bg);border:1px solid var(--border);padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:1.1rem;flex-shrink:0">🏯</span>
+          <div><div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:2px">ディズニーリゾートへ家族で</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">4人家族のディズニー入場料＋昼食代が丸ごとカバー。「仕事が遊び代になった」体験。</div></div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:1.1rem;flex-shrink:0">🏨</span>
+          <div><div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:2px">ホテル代・旅行費用に</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">国内旅行2泊3日が実質タダに。家族旅行の費用を副業収入が支える新しい生活スタイル。</div></div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:1.1rem;flex-shrink:0">📈</span>
+          <div><div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:2px">NISA・投資枠を埋める</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">月2〜3万のNISA積立を副業収入で賄える。将来の資産形成に直結する使い方。</div></div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:1.1rem;flex-shrink:0">📚</span>
+          <div><div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:2px">子どもの教育費に</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">習い事・塾代・学用品費。家計を圧迫せずに子どもの選択肢を広げられる。</div></div>
+        </div>
+        <div style="background:rgba(184,34,25,.05);border:1px solid rgba(184,34,25,.18);padding:11px 14px;border-radius:4px;display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:1.1rem;flex-shrink:0">🏫</span>
+          <div><div style="font-size:.66rem;font-weight:700;color:var(--red);margin-bottom:2px">スクールへの支払いが自己完結</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">スクール受講費用を、スクールで稼いだ報酬で支払える構造。実質リスクゼロで学べる仕組みです。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Earning Simulation — 週末の午前中</span></div>
+</div>
+
+<!-- ══ 11: FAQ（GPUコスト質問追加） ══ -->
+<div class="slide" style="background:var(--bg)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header" style="background:var(--bg)">
+    <div class="slide-header-left"><div class="chap-badge">8</div><div><div class="chap-label">CHAPTER 08</div><div class="chap-title">よくある質問と不安への回答</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:18px 40px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q1</span>プログラミングの知識は必要ですか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">不要です。</strong>ComfyUIはノードを「つなぐ」GUIツールです。テンプレートを読み込めば最初から動く状態でスタートできます。プロンプト（日本語でもOK）を変えるだけで使い始められます。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q2</span>自分のPCのスペックが低いと厳しいですか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">GPUサーバーを使えば問題ありません。</strong>ComfyUIはサーバー側で処理し、手元のPCには画面だけが届く仕組み（クラウドゲームと同じ）。自宅のMacBookやWindowsノートから接続して本番級の映像が作れます。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q3</span>ノードの種類をすべて覚えないといけませんか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">覚えなくていいです。</strong>実際の作業では5〜6個のノードしか使いません。テンプレートを使い回すことで、ノードを一から覚えなくても実務レベルの制作ができます。使いながら自然に覚えていきます。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px;border:2px solid rgba(22,101,52,.25)">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(22,101,52,.15);color:var(--green);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">NEW</span>GPUサーバーの費用は自分で払うのですか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--green);padding-left:10px"><strong style="color:var(--green)">スクール内では不要です。</strong>運営が保有するNVIDIA製GPUサーバーをチームで共有利用できます。個人でのサーバー費用負担はありません。案件に参画しながら、稼いだ報酬がスクール費用に充当できる仕組みです。</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q4</span>英語が読めないと使えませんか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">日本語で問題ありません。</strong>ComfyUI Desktop版は日本語UIに対応済み。プロンプトは翻訳ツールを使えばOKで、スクール内の解説もすべて日本語です。英語力は一切不要です。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q5</span>新しいAIが次々と出てきて、すぐ陳腐化しませんか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">ComfyUIは「モデルを乗せる土台」なので陳腐化しにくい。</strong>新しいモデル（Wan2.1→次世代）が出てもワークフローを書き換えるだけ。むしろ新モデルが出るほど表現力が上がるメリットがあります。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q6</span>著作権・肖像権などの法的リスクが心配です。</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">スクール内で権利知識を体系的に学べます。</strong>企業案件では著作権・IP管理が最重要。「モデルの学習データ」「生成物の商用利用」「肖像権」まで実務目線で解説しています。正しい知識が差別化につながります。</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);padding:13px 15px">
+        <div style="font-size:.66rem;font-weight:700;color:var(--ink);margin-bottom:5px;display:flex;gap:7px;align-items:flex-start"><span style="background:rgba(8,145,178,.12);color:var(--teal);padding:1px 7px;border-radius:10px;font-size:.55rem;flex-shrink:0;line-height:1.8">Q7</span>映像の知識がゼロでも参加できますか？</div>
+        <div style="font-size:.66rem;color:var(--body);line-height:1.9;border-left:3px solid var(--teal);padding-left:10px"><strong style="color:var(--teal)">はい、未経験者からスタートしたメンバーが多数います。</strong>PCを持っていなかった主婦の方、動画編集未経験の会社員など。「映像センス」よりも「正しい手順を踏むこと」の方が重要です。</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 08 — FAQ</span></div>
+</div>
+
+<!-- ══ 12: 0→3ヶ月ロードマップ（comfy.org URL追加） ══ -->
+<div class="slide" style="background:var(--white)">
+  <div style="height:5px;background:var(--red)"></div>
+  <div class="slide-header">
+    <div class="slide-header-left"><div class="chap-badge">9</div><div><div class="chap-label">CHAPTER 09</div><div class="chap-title">0→3ヶ月 ロードマップ — 「仕事できる」状態を最短で作る</div></div></div>
+    <div class="doc-title-s">ComfyUI 入門ガイド</div>
+  </div>
+  <div style="flex:1;padding:20px 40px 14px;display:flex;flex-direction:column;gap:14px">
+    <p style="font-size:.73rem;color:var(--muted);line-height:1.9">「完璧に理解してから始める」必要はありません。<strong style="color:var(--ink)">動かしながら覚える</strong>のがComfyUIの正しい学び方です。以下のロードマップは「最短で実績を作る」ことを最優先にした順序です。</p>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+      <div style="border:1px solid var(--border);overflow:hidden">
+        <div style="background:#0a1628;padding:14px 18px"><div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3);margin-bottom:4px">MONTH 01</div><div style="font-size:1rem;font-weight:900;color:#fff;font-family:'Noto Serif JP',serif">基礎習得</div><div style="font-size:.68rem;color:rgba(255,255,255,.45);margin-top:3px">まず動かしてみる</div></div>
+        <div style="padding:14px 18px;background:var(--bg);height:100%">
+          <div style="display:grid;gap:8px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">1</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">ComfyUI Desktop導入</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">公式サイト（comfyanonymous.github.io）からインストール。10分で完了。</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">2</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">テンプレートで初生成</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">用意されたワークフローを読み込み、Queue Promptをクリック。まず「動く」体験をする。</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">3</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">プロンプト変更で実験</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">各ノードの役割を体感しながら、プロンプトだけ変えて20〜50枚生成してみる。</div></div></div>
+            <div style="background:rgba(8,145,178,.08);border:1px dashed rgba(8,145,178,.3);padding:7px 10px;border-radius:3px"><div style="font-size:.6rem;color:var(--teal);font-weight:700">📌 参考：comfy.org（日本語チュートリアルあり）</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);overflow:hidden">
+        <div style="background:#1c1c2e;padding:14px 18px;border-top:2px solid var(--red)"><div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3);margin-bottom:4px">MONTH 02</div><div style="font-size:1rem;font-weight:900;color:#fff;font-family:'Noto Serif JP',serif">実践と実績</div><div style="font-size:.68rem;color:rgba(255,255,255,.45);margin-top:3px">チームに参加し実際に稼ぐ</div></div>
+        <div style="padding:14px 18px;background:var(--bg);height:100%">
+          <div style="display:grid;gap:8px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">4</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">GPUサーバーに接続</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">チームの共有サーバーに繋いで高速生成を体感。自宅PCのスペックに依存しなくなる。</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">5</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">初案件に参加（シーン制作）</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">週末の数時間で担当シーンを制作。採用されれば初報酬。失敗しても学びがある。</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">6</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">フィードバックを受けて改善</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">採用されなかったシーンの理由を分析。採用率を上げる修正力が収益に直結。</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border);overflow:hidden">
+        <div style="background:#052e16;padding:14px 18px;border-top:2px solid #16a34a"><div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3);margin-bottom:4px">MONTH 03</div><div style="font-size:1rem;font-weight:900;color:#fff;font-family:'Noto Serif JP',serif">戦力化・収益化</div><div style="font-size:.68rem;color:rgba(74,222,128,.6);margin-top:3px">月10〜20万の安定へ</div></div>
+        <div style="padding:14px 18px;background:var(--bg);height:100%">
+          <div style="display:grid;gap:8px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">7</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">複数案件を並行して担当</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">経験が増えると担当できる案件の種類が増え、月収が安定し始める。</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">8</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">専門分野を深掘り</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">人物動画・アニメ・商品プロモーションなど得意ジャンルを作ると、特定案件での採用率が上がる。</div></div></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:20px;height:20px;border-radius:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.55rem;color:#fff;font-weight:700">9</span></div><div><div style="font-size:.65rem;font-weight:700;color:var(--ink)">直受けへの道が開かれる</div><div style="font-size:.6rem;color:var(--muted);line-height:1.7">実績を積んだメンバーには、1案件50〜100万円規模の直接受注の機会が提供される。</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="insight" style="margin-top:0">
+      <div class="insight-label">重要な視点</div>
+      <div class="insight-text">「3ヶ月で完璧になれる」ということではありません。<strong style="color:var(--ink)">3ヶ月で「仕事として成立する最初の実績」を作れる</strong>ということ。チームの中で動いた経験は、独学と比べて習得スピードが全く異なります。</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>ComfyUI 入門ガイド</span><span>Chapter 09 — 0→3ヶ月ロードマップ</span></div>
+</div>
+
+<!-- ══ 13: まとめ・CTA ══ -->
+<div class="slide" style="background:#0a1628">
+  <div style="height:5px;background:var(--red)"></div>
+  <div style="flex:1;display:grid;grid-template-columns:580px 1fr;gap:0">
+    <div style="padding:40px 52px;display:flex;flex-direction:column;gap:20px;justify-content:center">
+      <div>
+        <div style="font-size:.52rem;font-weight:700;letter-spacing:.24em;color:rgba(255,255,255,.3);margin-bottom:8px">SUMMARY</div>
+        <h2 style="font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:900;color:#fff;line-height:1.3">この資料で<br>わかったこと</h2>
+        <div style="width:36px;height:3px;background:var(--red);margin-top:12px"></div>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="min-width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.6rem;font-weight:700;color:#fff">1</span></div><div style="font-size:.75rem;color:rgba(255,255,255,.75);line-height:1.9">ComfyUIは「箱と線をつなぐ」シンプルなツール。画面は複雑に見えても、仕組みは料理レシピと同じ。</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="min-width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.6rem;font-weight:700;color:#fff">2</span></div><div style="font-size:.75rem;color:rgba(255,255,255,.75);line-height:1.9">プロが使う理由は「無料・オフライン・再現性・企業案件対応」の4点が揃う唯一のツールだから。</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="min-width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.6rem;font-weight:700;color:#fff">3</span></div><div style="font-size:.75rem;color:rgba(255,255,255,.75);line-height:1.9">週末の午前中だけでも、1回2.5〜5万円の報酬が得られる「チームで分け合う仕組み」がある。</div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><div style="min-width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:.6rem;font-weight:700;color:#fff">4</span></div><div style="font-size:.75rem;color:rgba(255,255,255,.75);line-height:1.9">3ヶ月で「仕事として最初の実績を作れる」状態を目指す。スキルより環境と手順が先。</div></div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.03);border-left:1px solid rgba(255,255,255,.07);padding:40px 44px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+      <div style="background:var(--red);padding:1px;border-radius:6px;overflow:hidden">
+        <div style="background:#1a0503;padding:24px 26px;border-radius:5px">
+          <div style="font-size:.52rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3);margin-bottom:8px">NEXT STEP</div>
+          <div style="font-size:1.1rem;font-weight:900;color:#fff;font-family:'Noto Serif JP',serif;margin-bottom:6px;line-height:1.4">無料WEBセミナーで<br>実際の動作を確認する</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.5);margin-bottom:14px;line-height:1.9">資料だけでは伝わらない「実際の速さ・品質・仕組みの詳細」をライブで解説します。</div>
+          <div style="display:grid;gap:7px;margin-bottom:14px">
+            <div style="display:flex;gap:7px;font-size:.65rem;color:rgba(255,255,255,.7)"><span style="color:var(--red);font-weight:700;flex-shrink:0">▶</span>ComfyUIのライブデモ（生成の瞬間を目撃）</div>
+            <div style="display:flex;gap:7px;font-size:.65rem;color:rgba(255,255,255,.7)"><span style="color:var(--red);font-weight:700;flex-shrink:0">▶</span>GPUサーバーでの高速生成をリアルタイムで確認</div>
+            <div style="display:flex;gap:7px;font-size:.65rem;color:rgba(255,255,255,.7)"><span style="color:var(--red);font-weight:700;flex-shrink:0">▶</span>チームで案件を分け合う仕組みの詳細説明</div>
+            <div style="display:flex;gap:7px;font-size:.65rem;color:rgba(255,255,255,.7)"><span style="color:var(--red);font-weight:700;flex-shrink:0">▶</span>週末の午前中シミュレーションの実例紹介</div>
+          </div>
+          <div style="background:var(--red);padding:12px 20px;border-radius:4px;text-align:center;cursor:pointer">
+            <div style="font-size:.8rem;font-weight:700;color:#fff">無料WEBセミナーに申し込む</div>
+            <div style="font-size:.56rem;color:rgba(255,255,255,.6);margin-top:2px">参加費0円 ・ オンライン開催</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.07)">
+        <div style="font-size:.56rem;color:rgba(255,255,255,.2);margin-bottom:4px">Produced by</div>
+        <div style="font-size:.82rem;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.1em">RED SCHOOL</div>
+        <div style="font-size:.55rem;color:rgba(255,255,255,.2)">AI動画クリエイター養成スクール</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+const TOTAL = 13;
+let cur = 0;
+let editMode = false;
+
+const slides = document.querySelectorAll('.slide');
+const dotsWrap = document.getElementById('dots');
+const counter = document.getElementById('counter');
+
+// Build dots
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsWrap.appendChild(d);
+}
+
+function updateNav() {
+  counter.textContent = (cur + 1) + ' / ' + TOTAL;
+  document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+}
+
+function goTo(n) {
+  if (n < 0 || n >= TOTAL) return;
+  slides[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active');
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function changeSlide(dir) { goTo(cur + dir); }
+
+document.addEventListener('keydown', e => {
+  if (editMode && e.target && e.target.isContentEditable) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); changeSlide(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+  if ((e.metaKey || e.ctrlKey) && e.key === 'e') { e.preventDefault(); toggleEdit(); }
+});
+
+const SELS = 'h1,h2,h3,h4,p,li,.insight-text,.chap-title,.doc-title-s,.chap-label,.insight-label,.faq-q,.faq-a';
+
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById('editBtn');
+  btn.classList.toggle('on', editMode);
+  document.body.classList.toggle('edit-mode', editMode);
+  slides.forEach(s => {
+    s.querySelectorAll(SELS).forEach(el => {
+      if (editMode) { el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'false'); }
+      else { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); }
+    });
+  });
+  showToast(editMode ? '✏ 編集モード ON — テキストをクリックして編集' : '✅ 編集モード OFF');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+}
+
+updateNav();
+</script>
+</body>
+</html>

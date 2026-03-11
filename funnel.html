@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セールスファネル完全設計書 | RED SCHOOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#b82219;--ink:#1c1c1c;--body:#3d3d3d;--muted:#888;
+      --border:#e2ddd7;--bg:#f8f6f3;--cream:#fdf9f5;--white:#fff;
+      --line:#06c755;--navy:#0a1628;--gold:#c9963a;
+    }
+    body{font-family:'Noto Sans JP',sans-serif;background:#e8e4de;color:var(--ink);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:900px;margin:0 auto;padding:40px 24px}
+    h1{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:900;color:var(--ink);margin-bottom:8px}
+    /* セクションカード */
+    .card{background:var(--white);border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:32px;overflow:hidden}
+    .card-head{padding:18px 28px;display:flex;align-items:center;gap:12px}
+    .card-head.red{background:var(--red)}
+    .card-head.line-green{background:var(--line)}
+    .card-head.navy{background:var(--navy)}
+    .card-head.gold{background:linear-gradient(90deg,#8a6318,var(--gold),#8a6318)}
+    .card-head.gray{background:#555}
+    .card-head-num{font-size:1.5rem;font-weight:900;color:rgba(255,255,255,.35);font-family:'Noto Serif JP',serif;flex-shrink:0;min-width:32px}
+    .card-head-label{font-size:.6rem;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.55);display:block;margin-bottom:2px}
+    .card-head-title{font-size:.95rem;font-weight:700;color:#fff;line-height:1.4}
+    .card-body{padding:28px}
+    /* ファネル図 */
+    .funnel-steps{display:flex;flex-direction:column;gap:0;margin:16px 0}
+    .funnel-step{display:flex;align-items:stretch;gap:0;position:relative}
+    .funnel-step::after{content:'▼';position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);color:var(--red);font-size:1rem;z-index:1}
+    .funnel-step:last-child::after{display:none}
+    .funnel-box{flex:1;padding:14px 20px;margin-bottom:22px;text-align:center;position:relative}
+    .funnel-box.type-entry{background:#e8f5e9;border:1.5px solid #4caf50}
+    .funnel-box.type-step{background:#e3f2fd;border:1.5px solid #2196f3}
+    .funnel-box.type-event{background:#fff3e0;border:1.5px solid var(--gold)}
+    .funnel-box.type-close{background:#fce4ec;border:1.5px solid var(--red)}
+    .funnel-box-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+    .funnel-box-title{font-size:.88rem;font-weight:700;color:var(--ink)}
+    .funnel-box-sub{font-size:.72rem;color:var(--body);margin-top:3px}
+    /* タグ */
+    .tag{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.6rem;font-weight:700;letter-spacing:.06em;margin-right:4px;margin-bottom:4px}
+    .tag.line{background:#e8f5e9;color:#2e7d32}
+    .tag.mail{background:#e3f2fd;color:#1565c0}
+    .tag.banner{background:#fff3e0;color:#e65100}
+    .tag.day{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+    /* メッセージカード */
+    .msg-card{border:1px solid var(--border);margin-bottom:24px;border-radius:2px}
+    .msg-head{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--bg);border-bottom:1px solid var(--border)}
+    .msg-day{font-size:.72rem;font-weight:700;color:var(--red);letter-spacing:.08em}
+    .msg-title{font-size:.82rem;font-weight:700;color:var(--ink);flex:1;padding:0 16px}
+    .msg-body{padding:20px 18px}
+    .msg-label{font-size:.58rem;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+    .line-msg{background:#e8f5e9;border:1px solid #c8e6c9;border-radius:8px;padding:16px 18px;margin-bottom:12px;white-space:pre-line;font-size:.83rem;line-height:1.85;color:var(--ink)}
+    .email-msg{border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:12px}
+    .email-subject{background:var(--navy);color:#fff;padding:10px 16px;font-size:.78rem;font-weight:700}
+    .email-subject span{color:rgba(255,255,255,.4);font-weight:400;font-size:.68rem;margin-right:8px}
+    .email-body{padding:16px 18px;font-size:.82rem;line-height:1.95;color:var(--ink);white-space:pre-line;background:var(--white)}
+    /* バナーデザイン */
+    .banner-preview{margin:12px 0;border-radius:4px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+    .banner-preview img{width:100%;display:block}
+    /* 注釈 */
+    .memo{background:#fffde7;border-left:3px solid #fbc02d;padding:10px 14px;font-size:.75rem;color:#5d4037;margin:12px 0;line-height:1.7}
+    .rule{height:1px;background:var(--border);margin:20px 0}
+    .page-title{background:var(--white);padding:40px 28px 32px;margin-bottom:32px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+    .page-title-label{font-size:.58rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:8px}
+    .page-title h1{font-size:1.5rem;margin-bottom:8px}
+    .page-title p{font-size:.82rem;color:var(--muted)}
+    [contenteditable="true"]{outline:1px dashed rgba(184,34,25,.25);border-radius:2px}
+    [contenteditable="true"]:focus{outline:1.5px solid var(--red);background:rgba(184,34,25,.03)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- タイトル -->
+<div class="page-title">
+  <div class="page-title-label">SALES FUNNEL DESIGN</div>
+  <h1>AI動画スクール<br>セールスファネル 完全設計書</h1>
+  <p>LINE + メール ／ 10ステップ ／ WEB説明会誘導型</p>
+</div>
+
+<!-- ════════════════════════ ファネル全体図 ════════════════════════ -->
+<div class="card">
+  <div class="card-head navy">
+    <div><div class="card-head-label">OVERVIEW</div><div class="card-head-title">ファネル全体の流れ</div></div>
+  </div>
+  <div class="card-body">
+    <div class="funnel-steps">
+      <div class="funnel-step">
+        <div class="funnel-box type-entry">
+          <div class="funnel-box-label">ENTRY POINT</div>
+          <div class="funnel-box-title">📥 LINE登録 / メルマガ登録</div>
+          <div class="funnel-box-sub">広告・LP・プロフィールリンクから</div>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-box type-step">
+          <div class="funnel-box-label">DAY 0 ／ STEP 1</div>
+          <div class="funnel-box-title">🎁 ウェルカム + 電子書籍プレゼント</div>
+          <div class="funnel-box-sub">即日配信。信頼獲得・開封習慣をつくる</div>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-box type-step">
+          <div class="funnel-box-label">DAY 1〜4 ／ STEP 2〜5</div>
+          <div class="funnel-box-title">📚 教育ステップ（問題提起 → 3つの壁）</div>
+          <div class="funnel-box-sub">「なぜ稼げないか」「どうすれば変わるか」を段階的に理解させる</div>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-box type-step">
+          <div class="funnel-box-label">DAY 5〜7 ／ STEP 6〜8</div>
+          <div class="funnel-box-title">👤 社会的証明（事例 × 3本）</div>
+          <div class="funnel-box-sub">「自分にもできそう」という自己投影を促す</div>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-box type-event">
+          <div class="funnel-box-label">DAY 8〜9 ／ STEP 9〜10</div>
+          <div class="funnel-box-title">🎯 無料WEB説明会への招待（2通）</div>
+          <div class="funnel-box-sub">ベネフィット訴求 → 登録CTA</div>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-box type-close">
+          <div class="funnel-box-label">DAY 10〜11 ／ STEP 11〜12</div>
+          <div class="funnel-box-title">⏰ 緊急性クロージング（2通）</div>
+          <div class="funnel-box-sub">締め切り・限定席・反論処理</div>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-box type-close" style="background:#fce4ec;border-color:var(--red)">
+          <div class="funnel-box-label">CONVERSION</div>
+          <div class="funnel-box-title">🎬 無料WEB説明会 → 個別相談 → 入会</div>
+          <div class="funnel-box-sub">説明会内でのクロージング</div>
+        </div>
+      </div>
+    </div>
+    <div class="memo">
+      💡 <strong>ポイント：</strong>LINE配信はメッセージを短く（スマホで読みやすく）、メールは詳細な物語・データで補完する。同じ内容を両方から送ることで接触頻度を上げ、転換率を高める。
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ STEP 1 ════════════════════════ -->
+<div class="card">
+  <div class="card-head line-green">
+    <div class="card-head-num">01</div>
+    <div><div class="card-head-label">DAY 0 ／ 登録直後・即時配信</div><div class="card-head-title">ウェルカム ＋ 電子書籍プレゼント</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>第一印象で「信頼できる人」と認知させ、開封習慣を作る。プレゼントを届けることで返報性の原理を働かせる。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です！
+
+登録ありがとうございます🙌
+
+約束通り、無料電子書籍をお届けします。
+
+📖【無料電子書籍】
+「AIを学んでも1円も稼げない理由」
+
+▼ こちらから今すぐ読めます
+→ [電子書籍URL]
+
+---
+
+この本では、
+AIを一通り学んだのに
+「なぜかお金にならない」
+その本当の理由をお伝えします。
+
+「AI後進国」と呼ばれる日本で、
+企業から直接仕事をもらい続ける人と
+そうでない人の違い。
+
+ぜひ最後まで読んでみてください。
+
+明日、続きの話をしますね。
+谷内田（やちだ）</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>【電子書籍プレゼント🎁】「AIを学んでも1円も稼げない理由」をお届けします</div>
+      <div class="email-body" contenteditable="true">〇〇さん、はじめまして。
+
+谷内田（やちだ）です。
+
+登録していただき、ありがとうございます。
+約束通り、今すぐ読める無料電子書籍をお届けします。
+
+━━━━━━━━━━━━━━━━━━
+📖 無料電子書籍
+「AIを学んでも1円も稼げない理由」
+━━━━━━━━━━━━━━━━━━
+
+▼ こちらから今すぐお読みいただけます
+→ [電子書籍URL]
+
+---
+
+この電子書籍では、AI動画で
+実際に企業から仕事を受注している
+私の視点から、
+
+「なぜ、AIをちゃんと学んでも
+ 収入につながらないのか」
+
+その構造的な理由をお伝えします。
+
+ポイントは「3つの壁」です。
+
+・希少性の壁
+・権利の壁
+・環境の壁
+
+この3つを知るだけで、
+AI動画への向き合い方が
+180度変わると思います。
+
+ぜひ今夜、読んでみてください。
+
+━━━━━━━━━━━━━━━━━━
+明日から数日間、
+この3つの壁についての詳細と
+実際に壁を越えた人たちの事例を
+メールでお届けします。
+
+届かない場合は迷惑メールフォルダを
+ご確認ください。
+━━━━━━━━━━━━━━━━━━
+
+谷内田 彰久（やちだ あきひさ）
+RED MAKER株式会社 ／ REDX東京
+映画監督 ／ 生成AI動画プロデューサー
+
+※ 配信停止はこちら → [配信停止URL]</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 2 ════════════════════════ -->
+<div class="card">
+  <div class="card-head red">
+    <div class="card-head-num">02</div>
+    <div><div class="card-head-label">DAY 1 ／ 問題提起</div><div class="card-head-title">「AIを学んでも稼げない」本当の理由</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「それ、私のことだ」と思わせる問題提起。努力しても結果が出ない理由は「あなたのせいではない」とフレームを変える。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+突然ですが、聞いてもいいですか？
+
+---
+
+あなたは今、
+こんな状況ではないですか？
+
+✅ AIスクールに高いお金を払った
+✅ 毎日情報収集してる
+✅ 実際に動画も作れるようになった
+
+でも…
+
+❌ 収入はほとんど増えていない
+❌ 何をすればいいかわからない
+❌ このまま続けていいのか不安
+
+---
+
+実はこれ、あなたのせいじゃないんです。
+
+AI業界には
+「大きな構造的問題」があって、
+それを知らないまま学んでいると
+どれだけ頑張っても
+お金にならない仕組みになっています。
+
+その問題の正体を
+明日から3日間、順番に説明します。
+
+まず今日は
+
+「日本がAI後進国と呼ばれる理由」
+
+を読んでみてください。
+
+→ [電子書籍URL（第1章）]
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>AIスクールで学んでも稼げない人に共通する「ある盲点」</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+昨日は電子書籍の受け取りありがとうございました。
+今日から本題に入ります。
+
+---
+
+少し厳しいことを言いますね。
+
+今、日本には
+「AIを学んでいるつもりなのに
+ 全くお金にならない人」が
+大量にいます。
+
+そしてその多くは
+「自分の努力や才能が足りないせいだ」
+と思い込んでいます。
+
+でも、それは違います。
+
+---
+
+私はREDX東京という組織を通じて
+Netflix・Amazon・イオンシネマなどの
+大手企業からAI動画制作を
+委託される立場にいます。
+
+毎日のように
+「AI動画が作れる人を探しているのに
+ 見つからない」
+という企業側の悩みを聞きます。
+
+一方で個人のクリエイターからは
+「学んでもお金にならない」
+という正反対の悩みを聞きます。
+
+この矛盾、気づきましたか？
+
+需要は確実にある。
+でも、個人には届いていない。
+
+---
+
+なぜ、このギャップが生まれるのか。
+
+理由は「3つの壁」にあります。
+
+この壁を知らずに勉強を続けていると、
+新しいAIツールが出るたびに
+また課金して、また勉強して、
+でも結果は変わらない……
+
+「終わりのない無限ループ」に入ります。
+
+ここから3日間で
+この壁の正体を全てお伝えします。
+
+今日は「1つ目の壁：希少性の壁」の
+予告だけしておきます。
+
+---
+
+あなたが今やっている仕事（または学んでいるスキル）は、
+「誰にでもできること」ではないですか？
+
+もしそうなら、残念ながら
+市場はすでに飽和しています。
+
+明日、その具体的な解決策をお伝えします。
+
+谷内田 彰久
+━━━━━━━━━━━━━━━━━━
+P.S. 電子書籍の「はじめに」だけでも
+読んでみてください。
+「企業と個人のズレ」について
+さらに詳しく書いてあります。
+→ [電子書籍URL]
+━━━━━━━━━━━━━━━━━━</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 3 ════════════════════════ -->
+<div class="card">
+  <div class="card-head red">
+    <div class="card-head-num">03</div>
+    <div><div class="card-head-label">DAY 2 ／ 教育①</div><div class="card-head-title">【第1の壁】希少性の壁 — 「誰でもできる仕事に価値はない」</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「AIライティングや画像生成では稼げない理由」を論理的に説明し、「企業案件市場」という別の選択肢に興味を持たせる。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+今日は「1つ目の壁」の話。
+
+---
+
+クラウドワークスやランサーズを
+見たことありますか？
+
+・AI動画編集：1本500円
+・AIライティング：1記事1,000円
+・AI画像生成：1枚数十円
+
+これが現実です。
+
+なぜこうなるか、わかりますか？
+
+「誰でもできること」は
+必ず単価が下がるからです。
+
+---
+
+AIツールが進化したことで
+誰でも動画を作れる時代になりました。
+
+でもそれは同時に
+「あなたの仕事に価値がなくなった」
+ということでもあります。
+
+じゃあ、どうすればいいのか？
+
+答えは「企業のAI動画案件」に行くことです。
+
+弊社の案件例：
+・社内研修動画：20万円〜
+・企業CM制作：50万〜300万円
+・AI映画・予告編：100万〜600万円超
+
+「誰にでも発注」はしない。
+だから「安くなりようがない」。
+
+これが希少性の正体です。
+
+詳しくは電子書籍の第2章で→ [URL]
+
+明日は「2つ目の壁」の話をします。
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>【警告】「AIライター」や「AI画像生成」で稼ごうとしている人へ</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日は少し厳しいことを言います。
+でも、これを知らないと
+何年勉強しても変わらないので
+正直に話しますね。
+
+---
+
+今日のテーマ：
+「誰でもできること」をやり続けると、どうなるか
+
+---
+
+今、クラウドソーシングサイトで
+AI関連の仕事を探すと、こんな案件が並んでいます。
+
+・YouTubeショート動画編集：1本500円
+・AIライティング：1記事1,000円
+・AI画像生成：1枚数十円
+
+ここで少し冷静に考えてみてください。
+
+1本の動画を作るには
+・構成を考える
+・プロンプトを作る
+・生成を待つ
+・修正する
+・納品する
+
+これだけの工程があります。
+しかもAIツールのサブスクリプション代もかかる。
+
+時給換算すると数百円。場合によっては赤字です。
+
+---
+
+なぜ、こうなるのでしょうか。
+
+経済学の基本原則があります。
+
+「誰でもできる仕事は、必ず低単価になる」
+
+AIによって、誰でも動画を作れる時代になった。
+それは同時に「あなたの差別化がなくなった」ということです。
+
+今日100人いた競合が、明日には1,000人になる。
+価格競争が起きて、単価は底に向かって落ちていきます。
+
+これが「希少性の壁」の正体です。
+
+---
+
+では、どうすればいいのか。
+
+答えはシンプルです。
+
+「誰でもできる市場」を出て、
+「誰にでも発注しない市場」に行けばいい。
+
+その市場が「企業のAI動画案件」です。
+
+弊社（REDX東京）では、実際にこのような案件を受注しています：
+
+┌────────────────────────────┐
+│ 社内研修動画（AIアバター）  ： 数万〜20万円 │
+│ 採用インタビュー動画        ： 10万〜50万円 │
+│ 商品PR動画                 ： 20万〜80万円 │
+│ 企業CM制作（AI活用）        ： 50万〜300万円 │
+│ AI映画・予告編              ： 100万〜600万円超 │
+└────────────────────────────┘
+
+なぜこんな高単価が成立するのか。
+
+企業は「自社のブランドを守る動画」が必要だからです。
+「誰にでも安く大量発注」はしません。
+
+だからこそ、この市場には「希少性」が生まれます。
+
+---
+
+でも、企業案件を受注するには
+もう一つの壁があります。
+
+明日お話しする「権利の壁」です。
+
+実は、ほとんどのAIクリエイターが
+この壁を知らずに参入しようとして
+企業から相手にされていません。
+
+明日のメールを楽しみにしていてください。
+
+谷内田 彰久
+━━━━━━━━━━━━━━━━━━
+P.S. 電子書籍の第2章に
+「希少性を手に入れる具体的な方法」が
+書いてあります。まだ読んでいない方は
+ぜひ今日読んでみてください。
+→ [電子書籍URL]
+━━━━━━━━━━━━━━━━━━</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ STEP 4 ════════════════════════ -->
+<div class="card">
+  <div class="card-head red">
+    <div class="card-head-num">04</div>
+    <div><div class="card-head-label">DAY 3 ／ 教育②</div><div class="card-head-title">【第2の壁】権利の壁 — Netflixが示した「5つの条件」</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「技術だけでは不十分」を示し、権利・法律の知識を持つことが希少価値になると気づかせる。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+今日は「2つ目の壁：権利の壁」です。
+
+---
+
+SNSでこういうAI動画、見たことありますか？
+
+・有名人のディープフェイク
+・人気アニメキャラのAIバトル
+・映画風のAI作品
+
+確かに面白い。
+でも企業の仕事としては絶対に使えません。
+
+著作権・肖像権・ブランド権利の問題があるから。
+
+---
+
+実はNetflixも公式に定めています。
+
+AI制作パートナーへの「5つの条件」：
+
+✅ 著作権を侵害しないこと
+✅ 学習用途に使わないこと
+✅ 企業環境で使用すること
+✅ 出演者の肖像を無断使用しないこと
+✅ 最終成果物への無断組み込みNG
+
+これを理解した上で動画を作れる人は
+まだほとんどいません。
+
+だからこそ今が「参入チャンス」です。
+
+明日は最後の壁「環境の壁」です。
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>Netflixが公表した「AIクリエイター5つの条件」を知っていますか？</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日は「2つ目の壁：権利の壁」についてお話しします。
+
+これは、技術があっても企業から
+仕事をもらえない最大の理由の一つです。
+
+---
+
+SNSで一度は見たことがあるはずです。
+
+・有名人の顔をAIで合成した動画
+・人気アニメのキャラクターを使ったAI映像
+・映画のシーンをAIで再構成した作品
+
+確かに技術的には面白いコンテンツです。
+拡散もされますし、再生数も伸びます。
+
+でも企業から見ると、これらは「絶対にNGな素材」です。
+
+なぜか。
+
+著作権・肖像権・ブランド権利——
+これらをすべてクリアしないと、
+企業は一切使えないからです。
+
+もし権利問題で炎上したら、
+企業にとっての損失は計り知れません。
+だから企業は「安心して任せられる相手」しか選ばない。
+
+---
+
+最近、Netflixがこんな声明を出しました。
+
+「AI制作パートナーが守るべき5つの条件」として、
+次のルールを公式ガイドラインとして定めています：
+
+① 著作権を侵害せず、特定作品を模倣しないこと
+② 入出力データを学習用途に利用しないこと
+③ 可能な限りエンタープライズ環境で使用すること
+④ AI生成物を最終成果物に無断で含めないこと
+⑤ 出演者や組合が関与する仕事を無断で置き換えないこと
+
+これを全てYESで答えられる人だけが
+Netflixのパートナーになれます。
+
+今、日本でこの条件を理解した上で
+AI動画を制作できる人は——ほとんどいません。
+
+---
+
+これは「チャンス」です。
+
+技術を持ちながら権利も理解している人は
+企業から見て「圧倒的に希少な存在」になれます。
+
+ほとんどの人がツールの使い方ばかり学んでいる中で、
+「権利・法律・制作フロー」まで理解している人が
+大きな差別化要因を持てるのです。
+
+---
+
+明日は最後の「3つ目の壁：環境の壁」です。
+
+実は、PCのスペックが低い人や
+まとまった時間が取れない人でも
+企業案件を受注できている理由があります。
+
+その仕組みをお伝えします。
+
+谷内田 彰久
+━━━━━━━━━━━━━━━━━━
+P.S. 権利の壁について、
+電子書籍の第2章でより詳しく
+解説しています。
+→ [電子書籍URL]
+━━━━━━━━━━━━━━━━━━</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 5 ════════════════════════ -->
+<div class="card">
+  <div class="card-head red">
+    <div class="card-head-num">05</div>
+    <div><div class="card-head-label">DAY 4 ／ 教育③</div><div class="card-head-title">【第3の壁】環境の壁 — 自宅の古いPCでも企業案件が取れる理由</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「環境がないから無理」という最大の反論を先回りして処理。GPUサーバー環境という解決策に興味を持たせ、「説明会で詳細を聞きたい」という動機を植え付ける。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+今日は3つ目の壁「環境の壁」です。
+これが一番「目から鱗」かもしれません。
+
+---
+
+よく聞かれます。
+
+「PCのスペックが低くて…」
+「まとまった時間が取れなくて…」
+
+でも実は、
+これ、全部解決できます。
+
+---
+
+弊社にはPCすら持っていなかった主婦が
+企業のSNS広告を受注した事例があります。
+
+古いノートPCを「リモコン」代わりに使い、
+実際の生成は企業レベルのGPUサーバーに
+すべてやってもらうという方法です。
+
+これいわば「クラウドゲーミング」と同じ仕組み。
+
+自分のPCで処理せず
+高性能なサーバーに繋いで仕事するだけ。
+
+---
+
+そして最後の壁が「人間関係の環境」です。
+
+一人でやるより
+・映像制作の経験がある仲間
+・企業案件ルートを持つ組織
+
+と一緒にやる方が
+圧倒的に速く、大きく稼げます。
+
+この3つの壁を超える具体的な方法は
+来週の無料WEB説明会でお伝えします。
+
+登録はこちら→ [URL]
+（残席わずか）
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>「古いPCしかない」主婦が企業案件を受注した理由</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日で「3つの壁」の最後、
+「環境の壁」についてお話しします。
+
+---
+
+「自分はPCのスペックが低いから無理」
+「まとまった時間が取れないから無理」
+
+こういった声をよく聞きます。
+
+でも、弊社には
+「古いノートPCしか持っていなかった主婦」が
+企業のSNS広告を受注した事例があります。
+
+どうやって？
+
+「環境を借りた」からです。
+
+---
+
+少し聞いたことがあるかもしれませんが
+「クラウドゲーミング」という技術があります。
+
+クラウド上の高性能なサーバーに接続して
+手元の低スペックなデバイスから
+最新ゲームをプレイできる仕組みです。
+
+このクラウドゲームのプレイヤー数は
+2030年には6,500万人規模になると予測されています。
+
+この仕組みを生成AI動画に応用したのが
+私たちのアプローチです。
+
+自宅の古いノートPCは「リモコン」代わり。
+実際の高負荷な処理はすべて
+企業レベルのNVIDIA製GPUサーバーが行います。
+
+これにより：
+✅ 1,000カット分の動画を瞬時に生成
+✅ 機密情報の漏洩リスクゼロ（企業が安心して依頼できる）
+✅ フルリモートで高単価案件を受注可能
+✅ 家庭用PCの「24GBの壁」を超えて48GB以上が使える
+
+「PCスペックが低い」は
+もう言い訳にならない時代です。
+
+---
+
+もう一つ重要な「環境」があります。
+
+それが「人間関係の環境」です。
+
+AI動画を仕事にするには
+・最新のAIトレンドに詳しい仲間
+・映像制作・CM制作の経験者
+・実際に企業案件を持ってきてくれる組織
+
+これらと一緒に動くことで
+個人では絶対に辿り着けないスピードで
+収益化できます。
+
+一人で全てを揃えていくのは
+正直、難しいです。
+
+でも「環境に入ること」で
+その壁を一気に飛び越えられる。
+
+---
+
+この3日間で3つの壁をお伝えしました。
+
+次は、実際にこの壁を越えた人たちの
+リアルなストーリーをお伝えします。
+
+「特別な人が成功した話」ではありません。
+普通の会社員、主婦、元動画編集者……
+
+あなたと同じような人たちが
+どうやって変わったのか。
+
+明日からお話しします。
+
+谷内田 彰久
+━━━━━━━━━━━━━━━━━━
+無料WEB説明会では、この「環境」の
+正体（GPUサーバーの仕組み・企業案件の
+実例）を全部公開します。
+→ [説明会申込URL]（先行登録受付中）
+━━━━━━━━━━━━━━━━━━</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 6 ════════════════════════ -->
+<div class="card">
+  <div class="card-head gray">
+    <div class="card-head-num">06</div>
+    <div><div class="card-head-label">DAY 5 ／ 社会的証明①</div><div class="card-head-title">事例A：月収20万→単価10倍になった動画編集者・Kさんの話</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「自分と近い属性の人が成功している」という自己投影を促す。解決策の具体性を高め、信頼度を上げる。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+今日は実際に変わった人の話をします。
+
+---
+
+Kさん（30代男性）は
+もともとYouTube動画編集者でした。
+
+単価は1本3,000円。
+朝から晩までテロップを入れ続けて
+月収はやっと20万円。
+腱鞘炎になりながらも続けていました。
+
+そんな彼が選んだのは
+「高額PCを買って一から勉強する」
+ことではありませんでした。
+
+---
+
+彼がやったのは
+「プロが構築した制作環境に乗る」
+ことだけ。
+
+用意された「型」に素材を流し込み、
+サーバー上で高速生成させる。
+
+「作業者」から「工場のオーナー」に
+ポジションを移したのです。
+
+結果：単価は以前の10倍以上。
+今では「AI映像ディレクター」として
+複数の企業案件を並行受注中です。
+
+---
+
+彼が特別だったわけじゃない。
+
+変えたのは「戦い方と環境」だけです。
+
+明日はもう一人の事例をお伝えします。
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>「1本3,000円の動画編集者」が単価10倍になった方法</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日から3日間、実際に「3つの壁」を超えて
+人生が変わった人たちをご紹介します。
+
+---
+
+【Kさん 30代男性 ／ 元YouTube動画編集者】
+
+Kさんが私に相談してきた時、
+彼の口癖は「もう限界かもしれない」でした。
+
+YouTubeチャンネルの動画編集。
+単価は1本3,000円。
+
+朝7時に起きてPCを開き、
+夜11時まで延々とテロップを打ち込む。
+
+それを毎日繰り返して
+月収はやっと20万円。
+
+しかも腱鞘炎になり始めていた。
+
+「このまま続けていいのか」
+「AIが普及したら自分の仕事はなくなるのか」
+
+そんな不安を抱えながら
+AI動画を独学で学び始めましたが、
+どこで稼げばいいかわからない状態でした。
+
+---
+
+彼が変えたのは、たった一つのことです。
+
+「自分でPCを買って高額な設備投資をする」ではなく、
+「すでに構築されたプロの制作環境を借りる」
+
+これだけです。
+
+弊社が保有するNVIDIA製GPUサーバーと
+ComfyUIで構築された制作ノード（設計図）に
+乗っかることを選びました。
+
+彼がやったことは
+自分でプロンプトをゼロから考えることではなく、
+用意された設計図に素材を流し込んで
+サーバー上で高速生成させること。
+
+「作業者」から「工場のオーナー」へ
+ポジションを変えたのです。
+
+結果、細かく編集する時間はほぼゼロになり、
+AIが生成した高品質な素材を企業に納品するだけで
+単価は以前の10倍以上になりました。
+
+空いた時間でさらに案件を回し、
+今では「AI映像ディレクター」として
+複数の企業案件を並行受注しています。
+
+---
+
+「Kさんが特別だった」わけじゃない。
+彼は動画編集の経験があったとはいえ、
+AI動画は完全な未経験からのスタートでした。
+
+変えたのは「戦い方と環境」だけ。
+
+明日は、PCすら持っていなかった
+40代主婦の話をします。
+
+谷内田 彰久</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ STEP 7 ════════════════════════ -->
+<div class="card">
+  <div class="card-head gray">
+    <div class="card-head-num">07</div>
+    <div><div class="card-head-label">DAY 6 ／ 社会的証明②</div><div class="card-head-title">事例B：PCなしの主婦Mさんが企業広告クリエイターになった話</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「忙しい・環境がない」という反論を事前処理。「自分でも始められる」という希望を持たせる。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+昨日のKさんに続いて、
+今日はMさん（40代女性）の話です。
+
+---
+
+Mさんには「何もありませんでした」。
+
+ハイスペックPCどころか
+古いノートPCしかない。
+
+子育てと家事で
+まとまった時間も取れない。
+
+AIの知識はゼロ。
+
+そんな彼女が企業のSNS広告を
+受注できた理由は何か。
+
+---
+
+答えは「クラウドのGPUサーバーに
+接続する権利を手に入れた」こと。
+
+自宅の古いPCは「リモコン」代わり。
+重たい処理はすべてサーバーがやる。
+
+隙間時間にスマホから指示を出すだけで
+サーバーが夜中に動画を生成してくれる。
+
+「環境を借りた」だけで
+PCスペックの壁を消し去りました。
+
+---
+
+Kさんは「時間の壁」を
+Mさんは「環境の壁」を
+
+どちらも「自分で解決しようとしなかった」
+ことが共通しています。
+
+ポイントは
+「すでに整った環境に乗ること」です。
+
+この仕組みの全貌は来週の説明会で公開します。
+→ [説明会URL]
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>「PCなし・時間なし・知識ゼロ」の主婦が企業広告を受注した話</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日は、昨日のKさんとは全く違うタイプの
+「Mさん（40代女性）」のケースをご紹介します。
+
+---
+
+Mさんがスクールに来た時、
+正直なところ「難しいかもしれない」と思いました。
+
+理由は3つ。
+
+①ハイスペックPCどころか、古いノートPCしか持っていない
+②子育てと家事で、1〜2時間以上まとまった時間が取れない
+③AIの知識はほぼゼロ
+
+これは「3つの壁」でいう
+「環境の壁」そのものでした。
+
+しかし彼女は変わりました。
+
+---
+
+変化のきっかけは、一つの考え方の転換でした。
+
+「自分のPCで動画を生成しようとするな。
+ 環境を借りればいい」
+
+弊社が提供しているGPUサーバー環境では
+クラウドゲーミングと同じ仕組みで
+手元の古いノートPCを「リモコン」として使い、
+実際の重い処理は企業レベルのサーバーが全て行います。
+
+彼女は夜、子どもが寝た後に
+スマホかノートPCからサーバーに指示を出します。
+
+そして翌朝、起きたら動画が完成している。
+
+作業時間は1日30分〜1時間。
+それだけで企業案件を回し始めました。
+
+今では彼女が作ったAI動画が
+実際の企業のSNS広告として採用されています。
+
+---
+
+KさんもMさんも、独学で苦しみ続けたわけではありません。
+
+共通しているのは
+「すでに整った環境に乗ること」を選んだことだけです。
+
+● 個人で営業しない（チームや組織として受ける）
+● 個人のPCで戦わない（業務用サーバー環境を使う）
+● ゼロから作らない（プロが作った「型」を使う）
+
+この「環境の差」が、結果の差を生んでいます。
+
+---
+
+明日は、この2人以外の事例もご紹介します。
+
+実は、副業禁止の会社員が月30万円を
+副業で稼ぎ始めた話や、
+AI未経験の元営業マンが4ヶ月で
+100万円の案件を受注した話があります。
+
+谷内田 彰久</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 8 ════════════════════════ -->
+<div class="card">
+  <div class="card-head gray">
+    <div class="card-head-num">08</div>
+    <div><div class="card-head-label">DAY 7 ／ 社会的証明③</div><div class="card-head-title">事例C・D・E：会社員・デザイナー・元営業マン——「みんなやってる」感</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「自分と近い属性の人が次々と成功している」という大勢感を作る。様々な属性（会社員・デザイナー・営業マン）をカバーして自己投影を促す。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+KさんMさんに続いて
+今日はさらに3人の事例です。
+
+---
+
+【Tさん・30代会社員】
+「副業禁止の会社に勤めながら
+ 3ヶ月で月30万円」
+
+早朝1〜2時間の作業のみ。
+サーバーが夜中に動画を生成してくれるので
+本業に影響ゼロ。
+
+---
+
+【Aさん・20代グラフィックデザイナー】
+「既存クライアントからの単価が
+ 3倍以上になった」
+
+1案件5万円が限界だったのが
+同じクライアントから15万円以上の
+継続案件に変わった。
+
+---
+
+【Nさん・50代元営業マン】
+「AI未経験なのに
+ 4ヶ月で100万円案件を受注」
+
+AIの操作より「企業の課題整理」が
+武器になった。
+
+---
+
+特別な人じゃない。
+普通の人が、環境を変えただけで
+結果が変わっています。
+
+あなたも変われる可能性があります。
+
+明日、無料WEB説明会の詳細をお伝えします。
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>「副業禁止の会社員」「AI未経験の営業マン」が稼いでいる理由</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+KさんMさんに続いて、今日はさらに3人の事例をご紹介します。
+
+「自分とは違う話でしょ」と思っているかもしれませんが
+おそらく今日は、誰か一人があなたに刺さると思います。
+
+---
+
+【事例C：Tさん 30代男性 ／ IT企業会社員】
+
+副業禁止の会社に勤めていたTさん。
+副業に興味はあったが「ルール違反はしたくない」と
+なかなか一歩を踏み出せないでいました。
+
+AI動画の企業案件は海外向けや社内研修向けが多く、
+本業と切り離しやすいという特性を活かし、
+まず小さな案件から副業スタート。
+
+最初は月5万円。
+でも半年後には「本業以外で月30万円以上」を安定。
+
+作業は主に早朝の1〜2時間。
+夜中にサーバーが自動生成してくれた素材を
+朝に確認・納品するだけ。
+
+「本業はもうセーフティネット。
+ 稼ぎは副業でとっくに超えています」
+今は独立を本気で考え始めています。
+
+---
+
+【事例D：Aさん 20代女性 ／ フリーランスデザイナー】
+
+グラフィックデザインのフリーランスとして
+クライアントから「AI動画もできる？」と聞かれるようになり参入。
+
+もともとのデザインセンスと
+「何がブランドを守るか」という視点が強みに。
+
+1案件5万円が限界だったのが
+同じクライアントから15万円以上の案件を
+継続受注できるように。
+
+「ツールが変わっただけで、センスが評価される」
+現在、月収40万円以上をフルリモートで安定。
+
+---
+
+【事例E：Nさん 50代男性 ／ 元営業マン ／ AI未経験】
+
+「自分にはITスキルがない」と半信半疑だったNさん。
+
+でも20年以上の営業経験が武器になった。
+企業のニーズを引き出す力・提案力——
+AI動画の制作そのものより、
+この「クライアントワーク」の部分が
+圧倒的に強かった。
+
+技術的な部分はチームとサーバー環境が補ってくれる。
+それを知ってから躊躇なく提案するようになり、
+
+参入から4ヶ月後、
+大手製造業から「新商品PRのAI動画制作」で
+100万円超の案件を受注。
+
+「若い頃に学んでいれば、と悔しいくらいです」
+
+---
+
+5人の事例をご紹介しました。
+
+元動画編集者、主婦、会社員、デザイナー、元営業マン。
+
+全員に共通しているのは
+「特別な才能があったわけではない」ということ。
+
+共通しているのは「戦い方と環境を変えた」ことだけです。
+
+明日は、この「環境」の正体を全部お話しする
+無料WEB説明会のご案内をします。
+
+楽しみにしていてください。
+
+谷内田 彰久</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ STEP 9 ════════════════════════ -->
+<div class="card">
+  <div class="card-head gold">
+    <div class="card-head-num">09</div>
+    <div><div class="card-head-label">DAY 8 ／ 招待①</div><div class="card-head-title">無料WEB説明会への招待（1通目）— ベネフィット訴求</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「説明会で何が得られるか」を具体的に並べて申込動機を作る。「無料・損しない」という安心感も添える。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+いよいよです。
+
+この1週間、
+・3つの壁の話
+・5人の事例
+
+をお届けしてきましたが、
+「もっと詳しく知りたい」と思っている方に
+一つご案内があります。
+
+---
+
+🎬 無料WEB説明会を開催します
+
+「AI動画で企業案件を受注する
+ 具体的な方法」
+
+電子書籍には書けなかった内容を
+全て公開する場です。
+
+説明会で公開するもの：
+
+✅ 企業案件の獲得方法（実例付き）
+✅ 実際のAI動画制作フロー
+✅ GPUサーバーの仕組みと費用感
+✅ ComfyUIテンプレートの中身
+✅ 月100万円受注した案件の全貌
+✅ 参加者限定：ComfyUIノード資料プレゼント
+
+無料です。
+この場での販売は一切ありません。
+
+▼ 今すぐ登録
+→ [説明会申込URL]
+
+※残席わずかです
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>【無料公開】「企業案件の取り方・GPUサーバーの仕組み・100万円案件の実例」を全部話します</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+この1週間、
+・なぜAIを学んでも稼げないのか
+・3つの壁の正体
+・実際に壁を超えた5人の事例
+
+をお伝えしてきました。
+
+「もっと具体的に知りたい」
+「自分はどうすればいいのか話を聞きたい」
+
+そう思っている方のために
+無料WEB説明会をご用意しました。
+
+━━━━━━━━━━━━━━━━━━
+🎬 RED SCHOOL 無料WEB説明会
+「AI動画で企業案件を受注する
+ 本当の方法」
+━━━━━━━━━━━━━━━━━━
+
+この説明会では、電子書籍には書けなかった
+全ての内容を包み隠さず公開します。
+
+---
+
+【説明会で公開する6つの内容】
+
+1. 企業案件を獲得する方法（実例・営業トーク付き）
+2. 実際のAI動画制作フロー（Before→After映像あり）
+3. GPUサーバーの仕組みと費用感・コストの現実
+4. ComfyUIテンプレートの中身（実際の画面を見せます）
+5. 月100万円クリエイターの案件実例（名刺・見積書レベルまで）
+6. 弊社（REDX東京）と協力してできること
+
+---
+
+これは単なるセミナーではありません。
+
+「なぜ自分が今まで稼げなかったのか」が
+完全に腑に落ちて、
+
+「これからどうすればいいのか」が
+明確に見える場にします。
+
+---
+
+参加は完全無料です。
+この場での販売・勧誘は一切ありません。
+
+ただ一つ、お願いがあります。
+
+「話だけ聞いて何もしない人」より
+「本気で現状を変えたい人」に
+来てもらいたいと思っています。
+
+もしあなたが
+● AIを学んでいるのに収入が増えていない
+● 企業案件に挑戦したいが方法がわからない
+● フルリモートで安定した収入源を作りたい
+
+この一つでも当てはまるなら
+ぜひ参加してください。
+
+▼ 無料で今すぐ登録する
+→ [説明会申込URL]
+
+※残席に限りがあります。お早めにどうぞ。
+
+━━━━━━━━━━━━━━━━━━
+参加特典：
+説明会参加者全員に
+「プロ仕様のComfyUIノード解説資料」
+をプレゼントします。
+━━━━━━━━━━━━━━━━━━
+
+谷内田 彰久
+REDX東京 ／ RED MAKER株式会社</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 10 ════════════════════════ -->
+<div class="card">
+  <div class="card-head gold">
+    <div class="card-head-num">10</div>
+    <div><div class="card-head-label">DAY 9 ／ 招待②</div><div class="card-head-title">招待2通目 — 市場データ×感情訴求でダメ押し</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「今すぐやらないとチャンスを逃す」という危機感を市場データで強化。感情的な訴求と論理的な根拠を組み合わせる。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+少し考えてほしいことがあります。
+
+---
+
+2034年、AI動画市場は今の5倍になります。
+（調査会社Exactitude Consultancy）
+
+BCGの調査では
+世界のマーケティング担当者の71%が
+「今後3年で生成AIに15億円以上を投資する」
+と答えています。
+
+そして今、
+Netflix・コカ・コーラ・イオンシネマが
+AI動画制作者を探しています。
+
+でも——
+日本にはまだほとんどいないんです。
+
+---
+
+この状況、チャンスだと思いませんか？
+
+「スキルを身につける前に
+ 市場を正しく選ぶ」
+
+それだけで、あなたの5年後は
+全く変わってきます。
+
+---
+
+明日、無料説明会の締め切りです。
+
+→ [説明会申込URL]
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>「10年で5倍の市場」に乗り遅れる前に、一つだけ確認してください</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日は少しだけ「数字の話」をします。
+
+---
+
+AI動画市場の現実です：
+
+・世界のAI動画市場：2024年の約1,200億円から
+  2034年には約5,600億円へ（約5倍）
+
+・スーパーボウル2026年大会：
+  広告枠全体の約23%がAI関連テーマ
+
+・BCGの調査：
+  世界のマーケティング担当者の71%が
+  「今後3年以内に生成AIに約15億円以上を投資する」
+  と回答
+
+・Netflix：
+  「年収1億円・フルリモートのAI人材」を募集
+  しかも採用者を探せない状況
+
+---
+
+この数字を見て何を感じますか？
+
+「すごい市場だな」
+「でも自分には関係ない話かな」
+
+もし後者だとしたら、
+それはとてももったいないことだと思います。
+
+---
+
+今のAI動画市場は
+「まだ誰もいない山の9合目」です。
+
+10年後に5倍になる市場で
+先行者として動き始めるのに
+これ以上のタイミングはありません。
+
+---
+
+一方で「後で学べばいい」と思っていると
+気づいた頃には市場が成熟して
+参入コストが10倍になっています。
+
+これはAIに限らず
+どの業界でも繰り返される
+歴史の法則です。
+
+---
+
+もしあなたが
+● AI動画で企業案件を受注したい
+● 月30万〜50万円の安定収入を作りたい
+● フルリモートで働ける環境を手に入れたい
+
+そう思っているなら
+明日が締め切りの無料説明会に
+今すぐ登録してください。
+
+▼ 無料で今すぐ登録する（明日締め切り）
+→ [説明会申込URL]
+
+ここでしか話せない内容を全部お伝えします。
+
+谷内田 彰久</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 11 ════════════════════════ -->
+<div class="card">
+  <div class="card-head red">
+    <div class="card-head-num">11</div>
+    <div><div class="card-head-label">DAY 10 ／ クロージング①</div><div class="card-head-title">締め切り24時間前 — 緊急性の訴求</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「まだ迷っている人」を動かす。緊急性と希少性で行動を引き出す。反論（「今じゃなくてもいい」）を処理する。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+⚠️ 無料WEB説明会まで24時間を切りました。
+
+まだ登録していない方へ——
+
+「後でいいや」
+
+その判断、本当に大丈夫ですか？
+
+---
+
+AIの世界は「昨日まですごい技術が
+今日には過去の遺産になる」世界です。
+
+チャンスの窓は、
+意外と短い時間しか開いていません。
+
+---
+
+今日の説明会では：
+
+✅ 企業案件を獲得する具体的な方法
+✅ 月100万円の案件実例
+✅ GPUサーバーの仕組み（費用感まで）
+✅ 無料特典：ComfyUIノード資料
+
+全て無料でお伝えします。
+
+▼ 残席わずか・今すぐ登録
+→ [説明会申込URL]
+
+締め切りは今日の24:00です。
+
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>【残席わずか】無料説明会の締め切りまで24時間。「まだいいや」の前に読んでください。</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+無料WEB説明会の締め切りまで
+残り24時間になりました。
+
+まだ登録していない方へ、
+一つだけ聞かせてください。
+
+---
+
+「まだいいや」と思っているとしたら、
+その理由は何ですか？
+
+「忙しい」「今はタイミングじゃない」「もう少し準備してから」
+
+わかります。
+私も同じことを思ったことがあります。
+
+でも一つ聞いてください。
+
+---
+
+あなたが「後でいいや」と思っている間、
+すでに動き始めている人がいます。
+
+Kさんは動いた。
+Mさんも動いた。
+Tさんもそうです。
+
+彼らが特別だったわけじゃない。
+ただ「動くタイミング」を間違えなかった。
+
+---
+
+AIの市場は「昨日の常識が今日には古い」世界です。
+
+Midjourney、Stable Diffusion、Sora、Kling、Vidu——
+次々と新しいツールが登場し、
+学んだことが3ヶ月で陳腐化することも珍しくない。
+
+でも「どの市場で戦うか」「誰と組むか」——
+この判断だけは、早くするほど有利です。
+
+---
+
+今日の説明会は無料です。
+この場での販売もありません。
+
+聞くだけで損はゼロ。
+知った上で「やらない」を選ぶ権利は
+あなたにあります。
+
+でも「知らないまま」でいる必要はない。
+
+▼ 残席わずか・今すぐ登録（締め切り：今日24:00）
+→ [説明会申込URL]
+
+谷内田 彰久</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════ STEP 12 ════════════════════════ -->
+<div class="card">
+  <div class="card-head red">
+    <div class="card-head-num">12</div>
+    <div><div class="card-head-label">DAY 11 ／ クロージング②</div><div class="card-head-title">最終案内 — 「これが最後」の明確な締め切りと反論処理</div></div>
+    <div style="margin-left:auto;display:flex;gap:6px;flex-shrink:0;"><span class="tag line">LINE</span><span class="tag mail">メール</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">🎯 <strong>目的：</strong>「もう締め切り」という明確な終わりを伝える。主要な反論（「自分には向いていない」「今じゃない」）を一つずつ潰す。</div>
+
+    <div class="msg-label">💬 LINE配信テキスト</div>
+    <div class="line-msg" contenteditable="true">谷内田です。
+
+今日が最後のご案内です。
+
+---
+
+今日で無料WEB説明会の
+募集を終了します。
+
+次回の開催は未定です。
+
+---
+
+最後に一つだけ。
+
+「自分には向いていないかも」
+と思っている方へ——
+
+・元YouTube編集者（Kさん）→ AI未経験から月収10倍
+・古いPCしかない主婦（Mさん）→ 隙間時間で企業案件受注
+・副業禁止の会社員（Tさん）→ 早朝1時間で月30万円
+・元営業マン・IT知識ゼロ（Nさん）→ 4ヶ月で100万円案件
+
+「自分には向いていない」と思う理由は
+たいてい、正しい情報を知らないだけです。
+
+▼ 最終登録はこちら（今日のみ）
+→ [説明会申込URL]
+
+また会いましょう。
+谷内田</div>
+
+    <div class="email-msg">
+      <div class="email-subject"><span>件名：</span>【最終】今日で募集を終了します。</div>
+      <div class="email-body" contenteditable="true">〇〇さん、こんにちは。谷内田です。
+
+今日が最後のご案内になります。
+
+本日をもって、無料WEB説明会の募集を締め切ります。
+次回の開催は未定です。
+
+---
+
+この10日間、長い話にお付き合いいただき
+ありがとうございました。
+
+「AIを学んでも稼げない理由」
+「3つの壁（希少性・権利・環境）」
+「5人の事例」
+
+これらを通じて伝えたかったのは
+一つのことだけです。
+
+「あなたが稼げないのは、あなたのせいじゃない」
+
+正しい市場で、正しい環境に入れば
+今のあなたでも変われる可能性がある。
+
+---
+
+最後に、よくある3つの疑問にお答えします。
+
+Q1. 「AIが苦手でも参加できますか？」
+→ できます。説明会ではAIの技術的な知識は前提としていません。「仕組み」と「環境」の話がメインです。
+
+Q2. 「高額なPCや機材は必要ですか？」
+→ 必要ありません。古いPCでも「環境を借りる」ことで問題を解決できる方法をお伝えします。
+
+Q3. 「説明会の後、強引に勧誘されませんか？」
+→ しません。この説明会での販売・勧誘は一切ありません。ただ、もし弊社のスクールに興味を持っていただけた場合は個別相談を設けています。
+
+---
+
+準備ができたと思った時、チャンスはすでに終わっていることがあります。
+
+でも今日が締め切りです。
+
+▼ 今すぐ無料で登録する（今日のみ受付）
+→ [説明会申込URL]
+
+本気で現状を変えたいあなたと
+説明会でお会いできることを楽しみにしています。
+
+谷内田 彰久
+RED MAKER株式会社 ／ REDX東京
+━━━━━━━━━━━━━━━━━━
+※ これ以降のご案内は配信されません。
+　次回開催をご希望の方は説明会登録後に
+　お申し出ください。
+━━━━━━━━━━━━━━━━━━</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ バナー画像（LINEリッチメッセージ） ════════════════════════ -->
+<div class="card">
+  <div class="card-head navy">
+    <div><div class="card-head-label">LINE RICH MESSAGE BANNERS</div><div class="card-head-title">LINEリッチメッセージ バナー画像デザイン（4種）</div></div>
+    <div style="margin-left:auto"><span class="tag banner">バナー</span></div>
+  </div>
+  <div class="card-body">
+    <div class="memo">📐 <strong>LINEリッチメッセージの推奨サイズ：</strong>1040 × 1040px（正方形）または 1040 × 520px（横長）。各バナーをブラウザでスクリーンショット撮影 → LINE管理画面にアップロードしてご使用ください。</div>
+
+    <!-- バナー1：ウェルカム / 電子書籍プレゼント -->
+    <p style="font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin:20px 0 8px">🎁 BANNER 01 ── ウェルカム ／ 電子書籍プレゼント（STEP 1用）</p>
+    <div class="banner-preview">
+      <div style="background:var(--navy);padding:40px 44px 0;position:relative;overflow:hidden;min-height:340px">
+        <div style="position:absolute;top:0;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(201,150,58,.08);"></div>
+        <div style="position:absolute;bottom:-80px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(184,34,25,.08);"></div>
+        <div style="position:relative;z-index:1">
+          <div style="display:inline-block;background:var(--red);color:#fff;font-size:.58rem;font-weight:700;letter-spacing:.16em;padding:4px 12px;margin-bottom:16px">無料プレゼント</div>
+          <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(1.3rem,4vw,2rem);font-weight:900;color:#fff;line-height:1.25;margin-bottom:12px">AIを学んでも<br><span style="color:#f5d98c">1円も稼げない</span><br>理由</h2>
+          <p style="color:rgba(255,255,255,.55);font-size:.75rem;line-height:1.7;margin-bottom:20px">元映画監督が教える、<br>生成動画AIを仕事にする本当の方法</p>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:var(--line);color:#fff;font-weight:700;font-size:.78rem;padding:10px 20px;border-radius:4px">
+            <span>今すぐ無料で読む</span>
+            <span>→</span>
+          </div>
+        </div>
+        <img src="images/header-v1.png" style="width:100%;display:block;margin-top:24px;opacity:.6">
+      </div>
+    </div>
+
+    <!-- バナー2：3つの壁 教育ステップ -->
+    <p style="font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin:28px 0 8px">📚 BANNER 02 ── 3つの壁 教育ステップ（STEP 3〜5用）</p>
+    <div class="banner-preview">
+      <div style="background:#fff;border:1.5px solid var(--border);padding:36px 40px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)"></div>
+        <div style="font-size:.56rem;font-weight:700;letter-spacing:.18em;color:var(--red);margin-bottom:12px">なぜ稼げないのか、理由があります</div>
+        <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(1.2rem,3.5vw,1.7rem);font-weight:900;color:var(--ink);line-height:1.3;margin-bottom:16px">AI動画ビジネスに潜む<br>「3つの壁」</h2>
+        <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+          <div style="flex:1;min-width:80px;border:1px solid var(--border);padding:10px 12px;text-align:center">
+            <div style="font-size:1.1rem;margin-bottom:4px">🚫</div>
+            <div style="font-size:.62rem;font-weight:700;color:var(--red)">希少性の壁</div>
+          </div>
+          <div style="flex:1;min-width:80px;border:1px solid var(--border);padding:10px 12px;text-align:center">
+            <div style="font-size:1.1rem;margin-bottom:4px">⚖️</div>
+            <div style="font-size:.62rem;font-weight:700;color:var(--red)">権利の壁</div>
+          </div>
+          <div style="flex:1;min-width:80px;border:1px solid var(--border);padding:10px 12px;text-align:center">
+            <div style="font-size:1.1rem;margin-bottom:4px">🖥️</div>
+            <div style="font-size:.62rem;font-weight:700;color:var(--red)">環境の壁</div>
+          </div>
+        </div>
+        <p style="font-size:.75rem;color:var(--body);line-height:1.75;margin-bottom:16px">この3つを知らないまま学び続けると<br>「終わりのない無限ループ」に入ります。</p>
+        <div style="background:var(--bg);padding:10px 14px;font-size:.72rem;color:var(--red);font-weight:700;border-left:3px solid var(--red)">
+          電子書籍で詳しく解説中 →
+        </div>
+      </div>
+    </div>
+
+    <!-- バナー3：事例紹介 -->
+    <p style="font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin:28px 0 8px">👤 BANNER 03 ── 事例・社会的証明（STEP 6〜8用）</p>
+    <div class="banner-preview">
+      <div style="background:var(--bg);padding:36px 40px;border:1.5px solid var(--border);position:relative;overflow:hidden">
+        <div style="font-size:.56rem;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:8px">STUDENT RESULT</div>
+        <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(1.1rem,3vw,1.5rem);font-weight:900;color:var(--ink);line-height:1.3;margin-bottom:16px">未経験から、変われた人たちがいます</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+          <div style="background:var(--white);border:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0">K</div>
+            <div><div style="font-size:.68rem;font-weight:700;color:var(--ink)">30代男性・元動画編集者</div><div style="font-size:.62rem;color:var(--red)">単価10倍以上・AI映像ディレクターへ転身</div></div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0">M</div>
+            <div><div style="font-size:.68rem;font-weight:700;color:var(--ink)">40代女性・主婦（PC・AI知識ゼロ）</div><div style="font-size:.62rem;color:var(--red)">隙間時間で企業SNS広告を受注</div></div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:#555;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0">N</div>
+            <div><div style="font-size:.68rem;font-weight:700;color:var(--ink)">50代男性・元営業マン・AI未経験</div><div style="font-size:.62rem;color:var(--red)">4ヶ月で100万円案件を受注</div></div>
+          </div>
+        </div>
+        <div style="font-size:.7rem;color:var(--muted);text-align:center">共通点はたった一つ。「環境を変えただけ」</div>
+      </div>
+    </div>
+
+    <!-- バナー4：WEB説明会CTA -->
+    <p style="font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.1em;margin:28px 0 8px">🎯 BANNER 04 ── 無料WEB説明会CTA（STEP 9〜12用）</p>
+    <div class="banner-preview">
+      <div style="background:linear-gradient(135deg,#0a1628 60%,#1a2d4a);padding:40px 44px;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(201,150,58,.12)"></div>
+        <div style="position:absolute;bottom:-20px;left:20px;width:100px;height:100px;border-radius:50%;background:rgba(184,34,25,.15)"></div>
+        <div style="position:relative;z-index:1">
+          <div style="display:inline-block;background:linear-gradient(90deg,#8a6318,var(--gold));color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.18em;padding:4px 12px;margin-bottom:16px">FREE WEBINAR</div>
+          <h2 style="font-family:'Noto Serif JP',serif;font-size:clamp(1.1rem,3.5vw,1.8rem);font-weight:900;color:#fff;line-height:1.3;margin-bottom:8px">企業から仕事をもらい続ける<br><span style="color:#f5d98c">AI動画クリエイター</span><br>になる方法</h2>
+          <p style="color:rgba(255,255,255,.5);font-size:.7rem;line-height:1.75;margin-bottom:20px">企業案件の実例・GPUサーバーの仕組み・<br>月100万円案件の全貌を無料で公開</p>
+          <div style="background:var(--red);color:#fff;font-weight:700;font-size:.8rem;padding:12px 24px;text-align:center;border-radius:2px;letter-spacing:.06em">
+            無料WEB説明会に申し込む →
+          </div>
+          <p style="color:rgba(255,255,255,.3);font-size:.6rem;text-align:center;margin-top:8px">残席わずか ／ 次回開催未定</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════ 運用メモ ════════════════════════ -->
+<div class="card">
+  <div class="card-head navy">
+    <div><div class="card-head-label">OPERATION NOTES</div><div class="card-head-title">運用メモ ／ A/Bテスト推奨ポイント</div></div>
+  </div>
+  <div class="card-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="border:1px solid var(--border);padding:16px">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--red);margin-bottom:8px">📊 A/Bテスト推奨</div>
+        <ul style="font-size:.75rem;color:var(--body);line-height:1.9;padding-left:16px">
+          <li>件名A：「1円も稼げない理由」<br>件名B：「AIを学んでも変わらない人の共通点」</li>
+          <li>CTA A：「無料WEB説明会に申し込む」<br>CTA B：「今すぐ詳細を見る」</li>
+          <li>配信曜日：火〜木（開封率が高い）</li>
+          <li>配信時間：午前7〜8時 or 夜21〜22時</li>
+        </ul>
+      </div>
+      <div style="border:1px solid var(--border);padding:16px">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--navy);margin-bottom:8px">⚙️ LINE配信ツール推奨設定</div>
+        <ul style="font-size:.75rem;color:var(--body);line-height:1.9;padding-left:16px">
+          <li>STEP 1：登録直後 即時配信</li>
+          <li>STEP 2〜8：各1日後に自動配信</li>
+          <li>STEP 9〜10：各1日後（計2日）</li>
+          <li>STEP 11〜12：各1日後（締め切り強調）</li>
+          <li>推奨ツール：Lステップ / Liny</li>
+        </ul>
+      </div>
+      <div style="border:1px solid var(--border);padding:16px">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:var(--gold);margin-bottom:8px">🔗 URL差し替えチェックリスト</div>
+        <ul style="font-size:.75rem;color:var(--body);line-height:1.9;padding-left:16px">
+          <li>[ ] 電子書籍URL（ebook.html）</li>
+          <li>[ ] 無料WEB説明会申込URL</li>
+          <li>[ ] 配信停止URL</li>
+          <li>[ ] 谷内田さんのLINE公式アカウントURL</li>
+        </ul>
+      </div>
+      <div style="border:1px solid var(--border);padding:16px">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.1em;color:#555;margin-bottom:8px">📈 KPI 目安</div>
+        <ul style="font-size:.75rem;color:var(--body);line-height:1.9;padding-left:16px">
+          <li>LINE開封率：40〜60%目標</li>
+          <li>メール開封率：20〜35%目標</li>
+          <li>説明会申込率：5〜15%目標</li>
+          <li>説明会→入会転換：30〜50%目標</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+</body>
+</html>

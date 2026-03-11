@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REDスクール ／ 広告クリエイティブ v2（落ち着いた温度感）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #1c1c1c; color: #fff; padding: 40px 28px; -webkit-font-smoothing: antialiased; }
+    h1 { font-size: .72rem; color: rgba(255,255,255,.25); letter-spacing: .14em; margin-bottom: 4px; }
+    .page-note { font-size: .7rem; color: rgba(255,255,255,.15); margin-bottom: 48px; line-height: 1.7; }
+    .group { margin-bottom: 72px; }
+    .group-label { font-size: .62rem; color: rgba(255,255,255,.2); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.07); padding-bottom: 10px; }
+    .group-desc { font-size: .72rem; color: rgba(255,255,255,.3); margin-bottom: 20px; line-height: 1.65; }
+    .canvas-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+
+    /* 1080×1080 → 320px表示（約30%） */
+    .cv { transform: scale(0.296); transform-origin: top left; flex-shrink: 0; }
+    .cv-wrap { width: 320px; height: 320px; flex-shrink: 0; overflow: hidden; position: relative; }
+
+    /* ════════════════════════════════════════
+       A: エディトリアル型
+       白地 / 雑誌の特集ページ感 / 落ち着いた赤
+    ════════════════════════════════════════ */
+    .ca {
+      width: 1080px; height: 1080px;
+      background: #fff;
+      display: flex; flex-direction: column;
+    }
+    .ca-header {
+      background: #111; padding: 36px 72px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ca-logo { font-size: 1.2rem; font-weight: 700; letter-spacing: .18em; color: #c9a84c; }
+    .ca-header-tag { font-size: 1rem; color: rgba(255,255,255,.3); letter-spacing: .1em; }
+    .ca-body { flex: 1; padding: 72px; display: flex; flex-direction: column; justify-content: center; }
+    .ca-kicker { font-size: 1.1rem; color: #c9281d; font-weight: 700; letter-spacing: .14em; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+    .ca-kicker::before { content: ''; width: 24px; height: 1.5px; background: #c9281d; display: block; }
+    .ca-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 5.6rem; font-weight: 900; line-height: 1.2;
+      color: #111; margin-bottom: 32px; letter-spacing: -.02em;
+    }
+    .ca-headline em { color: #c9281d; font-style: normal; }
+    .ca-body-text { font-size: 1.55rem; color: #555; line-height: 1.9; max-width: 800px; margin-bottom: 52px; }
+    .ca-body-text strong { color: #111; }
+    .ca-checks { display: flex; gap: 16px; flex-wrap: wrap; }
+    .ca-check {
+      background: #f5f4f2; border: 1px solid #e5e0d8;
+      border-radius: 4px; padding: 12px 22px;
+      font-size: 1.3rem; font-weight: 700; color: #333;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ca-check::before { content: '✓'; color: #c9281d; font-weight: 900; }
+    .ca-footer {
+      padding: 32px 72px;
+      border-top: 1px solid #e5e0d8;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ca-footer-text { font-size: 1.3rem; color: #888; }
+    .ca-cta { background: #c9281d; color: #fff; font-size: 1.4rem; font-weight: 700; padding: 16px 40px; border-radius: 3px; }
+
+    /* ════════════════════════════════════════
+       B: 一文型（大見出し一本）
+       黒 / セリフ体 / 静けさで止める
+    ════════════════════════════════════════ */
+    .cb {
+      width: 1080px; height: 1080px;
+      background: #0e0e0e;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 96px; position: relative;
+    }
+    .cb::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #c9281d; }
+    .cb-logo { position: absolute; top: 56px; left: 96px; font-size: 1.1rem; font-weight: 700; letter-spacing: .16em; color: #c9a84c; }
+    .cb-pre { font-size: 1.4rem; color: rgba(255,255,255,.35); letter-spacing: .1em; margin-bottom: 24px; }
+    .cb-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 6.2rem; font-weight: 900; color: #fff;
+      line-height: 1.25; margin-bottom: 40px; letter-spacing: -.03em;
+    }
+    .cb-headline em { color: #f44336; font-style: normal; display: block; }
+    .cb-divider { height: 1px; width: 80px; background: rgba(255,255,255,.15); margin-bottom: 36px; }
+    .cb-sub { font-size: 1.6rem; color: rgba(255,255,255,.45); line-height: 1.8; max-width: 700px; margin-bottom: 56px; }
+    .cb-sub strong { color: rgba(255,255,255,.75); }
+    .cb-cta-row { display: flex; align-items: center; gap: 28px; }
+    .cb-cta { background: #c9281d; color: #fff; font-size: 1.6rem; font-weight: 700; padding: 22px 52px; border-radius: 4px; }
+    .cb-note { font-size: 1.1rem; color: rgba(255,255,255,.25); }
+
+    /* ════════════════════════════════════════
+       C: 著者写真＋語りかけ型
+       写真 / 人間の顔 / 信頼醸成
+    ════════════════════════════════════════ */
+    .cc {
+      width: 1080px; height: 1080px;
+      background: #111;
+      display: grid; grid-template-columns: 420px 1fr;
+    }
+    .cc-photo {
+      position: relative; overflow: hidden;
+    }
+    .cc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 88% 20%; filter: grayscale(15%); }
+    .cc-photo-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px 24px; background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
+      font-size: 1rem; color: rgba(255,255,255,.55); line-height: 1.5;
+    }
+    .cc-right { display: flex; flex-direction: column; justify-content: center; padding: 72px 60px; }
+    .cc-kicker { font-size: 1.1rem; color: #c9a84c; letter-spacing: .14em; font-weight: 700; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+    .cc-kicker::before { content: ''; width: 18px; height: 1px; background: #c9a84c; }
+    .cc-quote {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.8rem; font-weight: 900; color: #fff;
+      line-height: 1.45; margin-bottom: 32px; letter-spacing: -.01em;
+    }
+    .cc-quote em { color: #f44336; font-style: normal; }
+    .cc-body { font-size: 1.4rem; color: rgba(255,255,255,.55); line-height: 1.85; margin-bottom: 44px; }
+    .cc-body strong { color: rgba(255,255,255,.8); }
+    .cc-tags { display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; }
+    .cc-tag { font-size: 1.25rem; color: rgba(255,255,255,.5); display: flex; align-items: center; gap: 12px; }
+    .cc-tag::before { content: '—'; color: #c9281d; }
+    .cc-cta { background: #c9281d; color: #fff; font-size: 1.5rem; font-weight: 700; padding: 20px 40px; border-radius: 3px; display: inline-block; text-align: center; }
+
+    /* ════════════════════════════════════════
+       D: タイムライン型（一日の描写）
+       物語 / 時刻 / 生活感
+    ════════════════════════════════════════ */
+    .cd {
+      width: 1080px; height: 1080px;
+      background: #f7f5f2;
+      display: flex; flex-direction: column; padding: 80px;
+    }
+    .cd-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 64px; }
+    .cd-logo-dark { font-size: 1.1rem; font-weight: 700; letter-spacing: .16em; color: #111; }
+    .cd-header-label { font-size: 1.05rem; color: #888; }
+    .cd-title { font-family: 'Noto Serif JP', serif; font-size: 3.2rem; font-weight: 900; color: #111; margin-bottom: 8px; line-height: 1.3; }
+    .cd-title em { color: #c9281d; font-style: normal; }
+    .cd-sub-title { font-size: 1.4rem; color: #888; margin-bottom: 52px; }
+    .cd-timeline { flex: 1; display: flex; flex-direction: column; gap: 0; }
+    .cd-row { display: flex; gap: 28px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid #e5e0d8; }
+    .cd-row:last-child { border-bottom: none; }
+    .cd-time { font-size: 1.15rem; font-weight: 700; color: #bbb; width: 72px; flex-shrink: 0; padding-top: 3px; letter-spacing: .05em; }
+    .cd-event { font-size: 1.4rem; color: #444; line-height: 1.5; }
+    .cd-event b { color: #111; font-weight: 900; }
+    .cd-event.red b { color: #c9281d; }
+    .cd-footer { margin-top: 44px; display: flex; align-items: center; justify-content: space-between; }
+    .cd-footer-note { font-size: 1.2rem; color: #aaa; }
+    .cd-footer-cta { background: #111; color: #fff; font-size: 1.35rem; font-weight: 700; padding: 18px 40px; border-radius: 3px; }
+
+    /* ════════════════════════════════════════
+       E: 問題提起型（ファクト型）
+       白地 / 統計 / 問いで終わる
+    ════════════════════════════════════════ */
+    .ce {
+      width: 1080px; height: 1080px;
+      background: #fff;
+      display: flex; flex-direction: column;
+    }
+    .ce-top { background: #c9281d; padding: 40px 72px; }
+    .ce-top-text { font-size: 1.2rem; font-weight: 700; letter-spacing: .12em; color: rgba(255,255,255,.7); }
+    .ce-body { flex: 1; padding: 72px; display: flex; flex-direction: column; justify-content: center; }
+    .ce-stat-row { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    .ce-stat-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 9.5rem; font-weight: 900; color: #c9281d;
+      line-height: 1; letter-spacing: -.06em;
+    }
+    .ce-stat-label { font-size: 1.8rem; font-weight: 700; color: #888; padding-bottom: 18px; line-height: 1.4; }
+    .ce-fact { font-size: 1.6rem; color: #444; line-height: 1.7; margin-bottom: 40px; border-left: 3px solid #e5e0d8; padding-left: 24px; }
+    .ce-fact strong { color: #111; }
+    .ce-question {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.8rem; font-weight: 900; color: #111; line-height: 1.4; margin-bottom: 48px;
+    }
+    .ce-question em { color: #c9281d; font-style: normal; }
+    .ce-answer-row { display: flex; align-items: center; gap: 0; }
+    .ce-answer-bar { background: #111; color: #fff; font-size: 1.4rem; font-weight: 700; padding: 18px 32px; flex: 1; }
+    .ce-answer-bar em { color: #ffd700; font-style: normal; }
+    .ce-answer-cta { background: #c9281d; color: #fff; font-size: 1.4rem; font-weight: 700; padding: 18px 36px; white-space: nowrap; }
+
+    /* ════════════════════════════════════════
+       F: ミニマリスト型（黒×一言）
+       余白 / セリフ体1行 / 品格
+    ════════════════════════════════════════ */
+    .cf {
+      width: 1080px; height: 1080px;
+      background: #0e0e0e;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 80px; position: relative; overflow: hidden;
+    }
+    .cf-bg-text {
+      position: absolute; bottom: -20px; right: -20px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28rem; font-weight: 900; color: rgba(255,255,255,.025);
+      line-height: 1; letter-spacing: -.08em; pointer-events: none; user-select: none;
+    }
+    .cf-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .cf-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: .16em; color: #c9a84c; }
+    .cf-year { font-size: 1rem; color: rgba(255,255,255,.2); letter-spacing: .12em; }
+    .cf-center { position: relative; z-index: 1; }
+    .cf-kicker { font-size: 1.2rem; color: rgba(255,255,255,.3); letter-spacing: .14em; margin-bottom: 28px; font-weight: 700; }
+    .cf-headline {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 5.6rem; font-weight: 900; color: #fff;
+      line-height: 1.3; letter-spacing: -.02em;
+    }
+    .cf-headline em { color: #f44336; font-style: normal; }
+    .cf-bottom { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; }
+    .cf-bottom-left { }
+    .cf-bottom-sub { font-size: 1.4rem; color: rgba(255,255,255,.35); line-height: 1.7; margin-bottom: 24px; max-width: 600px; }
+    .cf-bottom-sub strong { color: rgba(255,255,255,.6); }
+    .cf-cta { background: transparent; border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.6); font-size: 1.3rem; font-weight: 700; padding: 14px 32px; border-radius: 3px; display: inline-block; letter-spacing: .06em; }
+    .cf-right-note { font-size: 1rem; color: rgba(255,255,255,.15); text-align: right; line-height: 1.7; }
+
+    [contenteditable="true"] { outline: 1px dashed rgba(201,40,29,.3); border-radius: 2px; }
+    [contenteditable="true"]:focus { outline: 1px solid #c9281d; background: rgba(201,40,29,.04); }
+
+    @media(max-width:800px) { body { padding: 20px 12px; } }
+  </style>
+</head>
+<body>
+
+<h1>REDスクール ／ 広告クリエイティブ v2（落ち着いた温度感）</h1>
+<p class="page-note">v1と同じ構成で、コピーの温度をswipe-04と同じ「事実だけ言う・主張しない」スタイルに変更。<br>「！」「今すぐ！」「完全無料！」を使わずに、静けさで止める。</p>
+
+<!-- ═══ A: エディトリアル型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern A ｜ エディトリアル型（白地・雑誌感）</div>
+  <div class="group-desc">煽らない。事実と具体性だけで止める。「副業OK・未経験OK」を静かに並べる。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="ca">
+          <div class="ca-header">
+            <div class="ca-logo" contenteditable="true">RED SCHOOL</div>
+            <div class="ca-header-tag" contenteditable="true">次世代動画クリエイター養成 ／ 無料説明会</div>
+          </div>
+          <div class="ca-body">
+            <div class="ca-kicker" contenteditable="true">映画監督・谷内田 ／ RED MAKER株式会社</div>
+            <div class="ca-headline" contenteditable="true">
+              AIで動画を作る人より、<br>
+              <em>AIで動画を売る人</em>になる。
+            </div>
+            <div class="ca-body-text" contenteditable="true">
+              テレビ局・映画館・海外企業からAI動画の依頼が来ている。でも、<strong>任せられる外注先がいない</strong>。この需給ギャップが、今もっとも現実的なチャンスだ。
+            </div>
+            <div class="ca-checks">
+              <div class="ca-check" contenteditable="true">動画編集未経験OK</div>
+              <div class="ca-check" contenteditable="true">フルリモート完結</div>
+              <div class="ca-check" contenteditable="true">月額課金ゼロ</div>
+              <div class="ca-check" contenteditable="true">営業不要</div>
+            </div>
+          </div>
+          <div class="ca-footer">
+            <div class="ca-footer-text" contenteditable="true">ZOOM ／ 無料説明会 ／ 販売なし</div>
+            <div class="ca-cta" contenteditable="true">説明会の詳細を見る</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ B: 一文型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern B ｜ 一文型（大見出し一本・静けさで止める）</div>
+  <div class="group-desc">一番伝えたいことを一文にする。騒がない。余白と暗闇に言葉を置く。</div>
+  <div class="canvas-row">
+
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cb">
+          <div class="cb-logo" contenteditable="true">RED SCHOOL</div>
+          <div class="cb-pre" contenteditable="true">AIを学んでも稼げなかった人が、</div>
+          <div class="cb-headline" contenteditable="true">
+            1ヶ月で企業案件を<em>受注した。</em>
+          </div>
+          <div class="cb-divider"></div>
+          <div class="cb-sub" contenteditable="true">
+            スキルの問題ではなかった。<strong>出口がなかっただけだ。</strong><br>
+            ComfyUIで生成して、納品する。それだけで収益になる仕組みがある。
+          </div>
+          <div class="cb-cta-row">
+            <div class="cb-cta" contenteditable="true">無料説明会を見る</div>
+            <div class="cb-note" contenteditable="true">ZOOM ／ 販売なし</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cb">
+          <div class="cb-logo" contenteditable="true">RED SCHOOL</div>
+          <div class="cb-pre" contenteditable="true">AIが発達したのに、</div>
+          <div class="cb-headline" contenteditable="true">
+            なぜかまだ<em>出社している。</em>
+          </div>
+          <div class="cb-divider"></div>
+          <div class="cb-sub" contenteditable="true">
+            フルリモートで、午前中に終わる仕事で、月30万。<br>
+            <strong>そういう働き方が、もうある。</strong>
+          </div>
+          <div class="cb-cta-row">
+            <div class="cb-cta" contenteditable="true">仕組みを確認する</div>
+            <div class="cb-note" contenteditable="true">無料説明会</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ C: 著者写真＋語りかけ型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern C ｜ 著者写真＋語りかけ型（人間の信頼）</div>
+  <div class="group-desc">映画監督という背景をそのまま使う。肩書より「何を見てきたか」で信頼を作る。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cc">
+          <div class="cc-photo">
+            <img src="images/谷内田さん公式.png" alt="谷内田">
+            <div class="cc-photo-caption" contenteditable="true">谷内田 ／ 映画監督 ／ RED MAKER株式会社 現場責任者</div>
+          </div>
+          <div class="cc-right">
+            <div class="cc-kicker" contenteditable="true">REDスクール ／ 講師</div>
+            <div class="cc-quote" contenteditable="true">
+              「需要はある。<br>受け皿が<em>ないだけだ</em>。」
+            </div>
+            <div class="cc-body" contenteditable="true">
+              テレビ局・映画館・海外企業からAI動画の依頼が毎週来る。でも<strong>こなせる外注先がいない</strong>のが現場のリアルだ。REDスクールはその受け皿を育てるために作った。
+            </div>
+            <div class="cc-tags">
+              <div class="cc-tag" contenteditable="true">フルリモート・出社ゼロ</div>
+              <div class="cc-tag" contenteditable="true">最短1ヶ月で案件参画</div>
+              <div class="cc-tag" contenteditable="true">月額課金ゼロ</div>
+            </div>
+            <div class="cc-cta" contenteditable="true">無料説明会の内容を確認する</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ D: タイムライン型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern D ｜ タイムライン型（一日の生活描写）</div>
+  <div class="group-desc">時刻で「理想の一日」を見せる。説明しない、描写する。読んでいるうちに「欲しい」と思わせる。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cd">
+          <div class="cd-header">
+            <div class="cd-logo-dark" contenteditable="true">RED SCHOOL</div>
+            <div class="cd-header-label" contenteditable="true">次世代動画クリエイターの、ある一日</div>
+          </div>
+          <div class="cd-title" contenteditable="true">「仕事した日」は、<em>午前中で終わる。</em></div>
+          <div class="cd-sub-title" contenteditable="true">フルリモート ／ 企業から直接受注 ／ 月収〔○○〕万円</div>
+          <div class="cd-timeline">
+            <div class="cd-row">
+              <div class="cd-time" contenteditable="true">8:30</div>
+              <div class="cd-event" contenteditable="true"><b>起床。コーヒーを淹れる。</b></div>
+            </div>
+            <div class="cd-row">
+              <div class="cd-time" contenteditable="true">9:00</div>
+              <div class="cd-event" contenteditable="true">PCを開く。<b>クライアントからオーダーが届いている。</b></div>
+            </div>
+            <div class="cd-row">
+              <div class="cd-time" contenteditable="true">9:05</div>
+              <div class="cd-event" contenteditable="true">ComfyUIを起動。ワークフローを走らせる。</div>
+            </div>
+            <div class="cd-row">
+              <div class="cd-time" contenteditable="true">9:42</div>
+              <div class="cd-event red" contenteditable="true"><b>生成完了。納品ボタンを押す。</b><br>── 今日の作業はここで終わり。</div>
+            </div>
+            <div class="cd-row">
+              <div class="cd-time" contenteditable="true">午後〜</div>
+              <div class="cd-event" contenteditable="true"><b>家族と過ごす。好きなことをする。</b></div>
+            </div>
+          </div>
+          <div class="cd-footer">
+            <div class="cd-footer-note" contenteditable="true">営業ゼロ ／ 課金ゼロ ／ 出社ゼロ</div>
+            <div class="cd-footer-cta" contenteditable="true">仕組みを確認する →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ E: ファクト問題提起型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern E ｜ ファクト問題提起型（数字→問い→答え）</div>
+  <div class="group-desc">「99%」という事実から始めて、問いかけで終わる。押し売りゼロ。「知りたい」と思わせるだけ。</div>
+  <div class="canvas-row">
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="ce">
+          <div class="ce-top">
+            <div class="ce-top-text" contenteditable="true">REDスクール ／ 次世代動画クリエイター養成</div>
+          </div>
+          <div class="ce-body">
+            <div class="ce-stat-row">
+              <div class="ce-stat-num" contenteditable="true">99%</div>
+              <div class="ce-stat-label" contenteditable="true">AIスクールを<br>卒業しても<br>稼げていない</div>
+            </div>
+            <div class="ce-fact" contenteditable="true">
+              スキルの問題ではない。<strong>「稼ぐ出口」が最初から設計されていない</strong>から、学んでも行き場がないまま終わる。
+            </div>
+            <div class="ce-question" contenteditable="true">
+              では、残りの<em>1%は何が違うのか。</em>
+            </div>
+            <div class="ce-answer-row">
+              <div class="ce-answer-bar" contenteditable="true">無料説明会で、<em>その答えをすべて話す。</em></div>
+              <div class="ce-answer-cta" contenteditable="true">詳細を見る</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ F: ミニマリスト型 ════════════════ -->
+<div class="group">
+  <div class="group-label">Pattern F ｜ ミニマリスト型（余白と品格）</div>
+  <div class="group-desc">一番削ぎ落とした形。文字と余白だけで止める。「高い」と思わせるのではなく、「信頼できる」と感じさせる。</div>
+  <div class="canvas-row">
+
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cf">
+          <div class="cf-bg-text">RED</div>
+          <div class="cf-top">
+            <div class="cf-logo" contenteditable="true">RED SCHOOL</div>
+            <div class="cf-year" contenteditable="true">2025</div>
+          </div>
+          <div class="cf-center">
+            <div class="cf-kicker" contenteditable="true">NEXT GENERATION VIDEO CREATOR</div>
+            <div class="cf-headline" contenteditable="true">
+              学んで終わりを、<em>卒業する。</em>
+            </div>
+          </div>
+          <div class="cf-bottom">
+            <div class="cf-bottom-left">
+              <div class="cf-bottom-sub" contenteditable="true">
+                企業から直接AI動画案件を受注し続ける仕組みを、無料説明会で公開する。<strong>映画監督が教える、出口ありきのスクール。</strong>
+              </div>
+              <div class="cf-cta" contenteditable="true">説明会の詳細を見る</div>
+            </div>
+            <div class="cf-right-note" contenteditable="true">ZOOM開催<br>この場での販売なし<br>RED MAKER Inc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-wrap">
+      <div class="cv">
+        <div class="cf">
+          <div class="cf-bg-text">30</div>
+          <div class="cf-top">
+            <div class="cf-logo" contenteditable="true">RED SCHOOL</div>
+            <div class="cf-year" contenteditable="true">副業</div>
+          </div>
+          <div class="cf-center">
+            <div class="cf-kicker" contenteditable="true">FULL REMOTE ／ NO SALES ／ NO SUBSCRIPTION</div>
+            <div class="cf-headline" contenteditable="true">
+              出社ゼロで、<em>月30万。</em><br>
+              そういう仕組みが、ある。
+            </div>
+          </div>
+          <div class="cf-bottom">
+            <div class="cf-bottom-left">
+              <div class="cf-bottom-sub" contenteditable="true">
+                ComfyUIで生成して、納品するだけ。営業不要・課金ゼロ・未経験OK。<strong>午前中に終わる仕事で、副業月30万は現実の数字だ。</strong>
+              </div>
+              <div class="cf-cta" contenteditable="true">仕組みを確認する</div>
+            </div>
+            <div class="cf-right-note" contenteditable="true">無料説明会<br>ZOOM ／ 販売なし<br>RED MAKER Inc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

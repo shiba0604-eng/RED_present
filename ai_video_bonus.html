@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI動画 企業案件リスト | やちだ特典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0C1A2E;
+      --navy2:   #152338;
+      --gold:    #A8821E;
+      --gold-lt: #C9A84C;
+      --bg:      #FAFAF7;
+      --bg-alt:  #F3F0E9;
+      --white:   #FFFFFF;
+      --ink:     #0F0E0D;
+      --muted:   #7A7068;
+      --rule:    #D8D2C8;
+      --red:     #C0392B;
+      --green:   #1A5C3A;
+    }
+
+    @page { size: A4; margin: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #E8E5DF;
+      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+    }
+
+    /* ── ツールバー ── */
+    .toolbar {
+      width: 210mm;
+      margin: 20px auto 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .toolbar button {
+      padding: 9px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-edit  { background: #2563eb; color: #fff; }
+    .btn-save  { background: #16a34a; color: #fff; display: none; }
+    .btn-print { background: var(--navy); color: #fff; }
+    .btn-edit:hover  { background: #1d4ed8; }
+    .btn-save:hover  { background: #15803d; }
+    .btn-print:hover { background: var(--navy2); }
+    .edit-hint { font-size: 11px; color: #666; display: none; }
+
+    /* ── A4ページ ── */
+    .page {
+      width: 210mm;
+      /* min-height を外してコンテンツ量に合わせる */
+      margin: 0 auto 16px;
+      background: var(--bg);
+      overflow: hidden;
+      page-break-after: always;
+    }
+    .page:last-of-type { page-break-after: auto; }
+
+    @media print {
+      body { background: none; }
+      .toolbar { display: none; }
+      .page { margin: 0; }
+    }
+
+    /* 編集モード */
+    .editing [contenteditable]:hover {
+      outline: 2px dashed #2563eb;
+      outline-offset: 1px;
+      cursor: text;
+    }
+    .editing [contenteditable]:focus {
+      outline: 2px solid #2563eb;
+      background: rgba(37,99,235,.04);
+    }
+
+    /* ── ヘッダー（1ページ目のみ大きく） ── */
+    .page-header {
+      background: var(--navy);
+      padding: 20px 26px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: 'JOB LIST';
+      position: absolute;
+      right: -6px; top: -4px;
+      font-size: 58px;
+      font-weight: 700;
+      color: rgba(255,255,255,.035);
+      letter-spacing: .06em;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .ph-eyebrow {
+      font-size: 8px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 6px;
+    }
+    .ph-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-bottom: 5px;
+    }
+    .ph-title em { font-style: normal; color: var(--gold-lt); }
+    .ph-sub {
+      font-size: 9px;
+      color: rgba(255,255,255,.4);
+      line-height: 1.7;
+      max-width: 400px;
+    }
+    .ph-badge {
+      position: absolute;
+      right: 26px; bottom: 16px;
+      text-align: right;
+      font-size: 7.5px;
+      color: rgba(255,255,255,.25);
+      line-height: 1.7;
+    }
+    .ph-badge strong { color: rgba(255,255,255,.45); font-weight: 500; }
+
+    /* 2ページ目の小ヘッダー */
+    .page-header-mini {
+      background: var(--navy);
+      padding: 10px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .phm-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: rgba(255,255,255,.4);
+      letter-spacing: .1em;
+    }
+    .phm-badge {
+      font-size: 7.5px;
+      color: rgba(255,255,255,.2);
+    }
+
+    .body { padding: 14px 24px 16px; }
+
+    /* ── カテゴリヘッダー ── */
+    .cat-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      margin-bottom: 4px;
+    }
+    .cat-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cat-name {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .cat-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .cat-count {
+      font-size: 7.5px;
+      color: var(--muted);
+    }
+
+    /* カテゴリ別カラー */
+    .cat-corp   .cat-dot { background: #1B3358; }
+    .cat-corp   .cat-name { color: #1B3358; }
+    .cat-market .cat-dot { background: var(--gold); }
+    .cat-market .cat-name { color: #7A5B10; }
+    .cat-media  .cat-dot { background: var(--green); }
+    .cat-media  .cat-name { color: var(--green); }
+    .cat-niche  .cat-dot { background: #7B3F9E; }
+    .cat-niche  .cat-name { color: #7B3F9E; }
+    .cat-top    .cat-dot { background: var(--navy); }
+    .cat-top    .cat-name { color: var(--navy); }
+
+    /* ── 案件テーブル ── */
+    .job-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+    }
+    .job-table thead tr { background: #2a2a2a; }
+    .job-table thead th {
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 7px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      font-weight: 500;
+    }
+    .job-table tbody tr {
+      border-bottom: 1px solid var(--rule);
+    }
+    .job-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+    .job-table tbody tr:nth-child(odd)  { background: var(--white); }
+    .job-table tbody td {
+      padding: 7px 8px;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .job-name {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .job-client {
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .job-price {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .p-low  { color: var(--red); }
+    .p-mid  { color: #1B3358; }
+    .p-high { color: var(--gold); }
+    .p-top  { color: var(--green); }
+    .p-prem { color: var(--navy); }
+
+    .job-tag {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      border-radius: 2px;
+    }
+    .t-easy   { background: rgba(27,51,88,.1);   color: #1B3358; }
+    .t-mid    { background: rgba(168,130,30,.12); color: #7A5B10; }
+    .t-hard   { background: rgba(26,92,58,.1);    color: var(--green); }
+    .t-prem   { background: rgba(12,26,46,.1);    color: var(--navy); }
+
+    .job-point {
+      font-size: 8.5px;
+      color: #333;
+      line-height: 1.6;
+    }
+    .job-point strong { font-weight: 700; color: var(--ink); }
+
+    /* ── フッター ── */
+    .page-footer {
+      background: var(--navy2);
+      padding: 8px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pf-left {
+      font-size: 7px;
+      color: rgba(255,255,255,.22);
+      line-height: 1.6;
+    }
+    .pf-left strong { color: rgba(255,255,255,.4); font-weight: 500; }
+    .pf-num {
+      font-size: 10px;
+      color: rgba(255,255,255,.2);
+      font-family: 'Noto Serif JP', serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ツールバー -->
+<div class="toolbar no-print">
+  <button class="btn-edit"  onclick="enableEdit()">✏️ 編集モード ON</button>
+  <button class="btn-save"  onclick="saveHTML()">💾 HTMLとして保存</button>
+  <button class="btn-print" onclick="window.print()">↓ PDFに保存</button>
+  <span class="edit-hint">クリックしたテキストを直接編集できます</span>
+</div>
+
+
+<!-- ════════════ PAGE 1 ════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="ph-eyebrow">Bonus Material — Corporate AI Video Project List</div>
+    <div class="ph-title">企業AI動画<em>案件リスト</em> 完全版</div>
+    <div class="ph-sub">どんな業界・どんな部署が・どんな目的でAI動画を発注するか。相場・難易度・受注のコツをまとめました。</div>
+    <div class="ph-badge"><strong>やちだ</strong><br>REDX Tokyo 代表<br>Netflix・AmazonPrime 実績</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── 最初の1件ガイド ── -->
+    <div style="background:rgba(27,51,88,.07);border-left:3px solid #1B3358;padding:9px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+      <div style="font-size:8px;font-weight:700;color:#1B3358;white-space:nowrap;padding-top:1px;">最初の1件</div>
+      <p style="font-size:8.5px;color:#333;line-height:1.7;"><strong>「採用動画」か「インターン向け説明動画」から始めるのが最短ルートです。</strong>アプローチ方法：①Googleで「〇〇業界 採用担当 会社名」を検索 → ②企業の採用ページから問い合わせフォームへDM → ③件名は「AI動画で採用コスト削減のご提案」。返信率を上げるには、先に1本サンプル動画を作って添付するのが効果的です。</p>
+    </div>
+
+    <!-- ── カテゴリA：採用・広報 ── -->
+    <div class="cat-head cat-corp">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Category A — 採用・広報　←　ここから始める</div>
+      <div class="cat-line"></div>
+    </div>
+    <table class="job-table">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注部署 <span style="font-size:6.5px;opacity:.6;">※用語集参照</span></th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">採用動画・会社紹介</div><div class="job-client">中小〜上場企業</div></td>
+          <td><div class="job-client">人事部・採用担当</div></td>
+          <td><div class="job-price p-mid">¥15〜80万</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">採用コスト削減の数字で訴求。<strong>「求人広告費との比較」</strong>を提案書に入れると決裁が通りやすい。<strong style="color:#1B3358;">初案件にもっとも向いている</strong></div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">インターン向け説明動画</div><div class="job-client">中堅〜大手企業</div></td>
+          <td><div class="job-client">人事部・新卒採用</div></td>
+          <td><div class="job-price p-mid">¥10〜25万</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">毎年更新需要がある。<strong>年間保守契約</strong>に繋げやすいリピート案件の入口として最適。<strong style="color:#1B3358;">単価を抑えて実績作りに使える</strong></div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">IR・株主向け動画</div><div class="job-client">上場企業 ※IRとは投資家向け広報</div></td>
+          <td><div class="job-client">IR部・広報部</div></td>
+          <td><div class="job-price p-high">¥30〜60万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">四半期ごとの定期発注になる。<strong>数字の正確性・品位あるトーン</strong>が求められ、競合が少ない穴場</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">CSR・サステナビリティ動画</div><div class="job-client">大手〜上場企業 ※CSRとは企業の社会的責任活動</div></td>
+          <td><div class="job-client">広報・ESG推進部</div></td>
+          <td><div class="job-price p-high">¥30〜70万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">多言語展開の需要が高い。英語・中国語字幕対応を加えると<strong>単価を1.5〜2倍</strong>に設定しやすい</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ── カテゴリB：マーケティング・広告 ── -->
+    <div class="cat-head cat-market">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Category B — マーケティング・広告</div>
+      <div class="cat-line"></div>
+      
+    </div>
+    <table class="job-table">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注部署</th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">SNS広告動画（縦型）</div><div class="job-client">EC・D2Cブランド</div></td>
+          <td><div class="job-client">マーケティング部</div></td>
+          <td><div class="job-price p-mid">¥5〜15万/本</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">月10〜30本のロット発注が多い。<strong>「ABテスト用の複数パターン制作」</strong>を提案すると月額契約に繋がる</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">商品PR・ローンチ動画</div><div class="job-client">メーカー・EC</div></td>
+          <td><div class="job-client">マーケ・EC部門</div></td>
+          <td><div class="job-price p-mid">¥20〜50万</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">横・縦・正方形の<strong>3フォーマット同時納品</strong>で単価アップ。新商品リリースのたびに依頼が来る</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">展示会・イベント映像</div><div class="job-client">製造業・BtoB</div></td>
+          <td><div class="job-client">営業企画・マーケ</div></td>
+          <td><div class="job-price p-high">¥40〜150万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">納期が明確でスコープが決まりやすい。<strong>「展示会後の改訂版＋次回向け素材」</strong>をセット提案する</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">リスティング広告用動画</div><div class="job-client">広告主企業全般</div></td>
+          <td><div class="job-client">デジタル広告担当</div></td>
+          <td><div class="job-price p-mid">¥10〜30万/本</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">効果測定ができるためROIで話しやすい。<strong>CPA改善の実績</strong>が次の提案の武器になる</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">広告代理店向け下請け制作</div><div class="job-client">広告代理店</div></td>
+          <td><div class="job-client">クリエイティブ部</div></td>
+          <td><div class="job-price p-high">¥50〜200万</div></td>
+          <td><span class="job-tag t-hard">上級</span></td>
+          <td><div class="job-point">一度取引が始まると連続発注になる。<strong>対応速度と品質の安定性</strong>が唯一の評価軸。値下げ交渉には応じない</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">1 / 2</div>
+  </div>
+</div>
+
+
+<!-- ════════════ PAGE 2 ════════════ -->
+<div class="page">
+
+  <div class="page-header-mini">
+    <div class="phm-title">企業AI動画 案件リスト 完全版 — continued</div>
+    <div class="phm-badge">やちだ / REDX Tokyo</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── カテゴリC：教育・研修 ── -->
+    <div class="cat-head cat-media">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Category C — 教育・研修</div>
+      <div class="cat-line"></div>
+      
+    </div>
+    <table class="job-table">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注部署</th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">社内eラーニング動画</div><div class="job-client">大手〜中堅企業</div></td>
+          <td><div class="job-client">人材開発・研修部</div></td>
+          <td><div class="job-price p-high">¥50〜150万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">コンテンツ量が多くシリーズ化しやすい。<strong>「年間アップデート保守契約」</strong>で継続収益化が狙える最有力案件</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">コンプライアンス研修動画</div><div class="job-client">上場・大手企業</div></td>
+          <td><div class="job-client">法務・総務・人事</div></td>
+          <td><div class="job-price p-high">¥30〜80万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">法改正のたびに更新需要が発生。<strong>法改正対応の改訂パッケージ</strong>を最初から契約に含めておく</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">学校・塾向け授業動画</div><div class="job-client">学校・教育事業者</div></td>
+          <td><div class="job-client">教務・コンテンツ部</div></td>
+          <td><div class="job-price p-mid">¥20〜50万</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">科目×学年で本数が膨大になる。<strong>1本あたりの単価×本数</strong>で大型案件になる。文科省のデジタル教材補助金も活用可</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">操作マニュアル・技術解説動画</div><div class="job-client">メーカー・SaaS企業</div></td>
+          <td><div class="job-client">カスタマーサクセス</div></td>
+          <td><div class="job-price p-mid">¥15〜40万/本</div></td>
+          <td><span class="job-tag t-easy">入門</span></td>
+          <td><div class="job-point">製品アップデートのたびに改訂が必要。<strong>SaaS企業は予算承認が速く</strong>、契約書も標準化されていて取引しやすい</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ── カテゴリD：ニッチ高単価 ── -->
+    <div class="cat-head cat-niche">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Category D — ニッチ高単価</div>
+      <div class="cat-line"></div>
+      
+    </div>
+    <table class="job-table">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注部署</th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">不動産・物件紹介動画</div><div class="job-client">不動産会社・デベロッパー</div></td>
+          <td><div class="job-client">営業・マーケ部</div></td>
+          <td><div class="job-price p-high">¥20〜60万/物件</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">物件数が多いためロット発注が見込める。<strong>VR風の空間演出</strong>を加えると差別化しやすく単価も上がる</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">医療・クリニック紹介動画</div><div class="job-client">病院・クリニック</div></td>
+          <td><div class="job-client">院長・広報担当</div></td>
+          <td><div class="job-price p-high">¥30〜80万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">競合が少なく<strong>単価交渉しやすい</strong>。患者向けと医師採用向けで2種類作ることで単価2倍を狙える</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">自治体・官公庁PR動画</div><div class="job-client">市区町村・都道府県</div></td>
+          <td><div class="job-client">広報課・観光課</div></td>
+          <td><div class="job-price p-high">¥50〜150万</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">入札が必要な場合もあるが<strong>随意契約での発注</strong>も多い。予算は年度末に余りやすいため2〜3月に提案すると通りやすい</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">ブライダル・ウェディング演出</div><div class="job-client">式場・プランナー</div></td>
+          <td><div class="job-client">演出担当・営業</div></td>
+          <td><div class="job-price p-high">¥20〜50万/組</div></td>
+          <td><span class="job-tag t-mid">中級</span></td>
+          <td><div class="job-point">口コミで広がりやすい。式場に<strong>B2B提案（式場×AI演出パッケージ）</strong>をすると1社で月複数組の案件を獲得できる</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ── カテゴリE：最上位市場 ── -->
+    <div class="cat-head cat-top">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Category E — 最上位市場（Step 4〜5 達成後に狙う）</div>
+      <div class="cat-line"></div>
+      
+    </div>
+    <table class="job-table">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注部署</th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">OTT・配信向けコンテンツ</div><div class="job-client">Netflix・Amazon等</div></td>
+          <td><div class="job-client">コンテンツ部門</div></td>
+          <td><div class="job-price p-prem">¥100万〜</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">プロダクション体制と配信実績が必須。<strong>権利処理が最も複雑</strong>なため弁護士との連携推奨。一度取引が始まると継続案件が安定する</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">大手ゲーム・アプリPV</div><div class="job-client">ゲーム・IT企業</div></td>
+          <td><div class="job-client">マーケ・パブリッシャー</div></td>
+          <td><div class="job-price p-prem">¥150〜500万</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">世界同時リリースでは多言語・多フォーマット対応が必要。<strong>グローバル対応力</strong>を持つチームが非常に少なく参入余地が大きい</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">音楽アーティストMV・演出</div><div class="job-client">レーベル・事務所</div></td>
+          <td><div class="job-client">A&R・プロデューサー</div></td>
+          <td><div class="job-price p-prem">¥50〜200万</div></td>
+          <td><span class="job-tag t-hard">上級</span></td>
+          <td><div class="job-point">アーティストのビジョンを実現するためのヒアリング力が重要。<strong>インディーズアーティストから実績を積み</strong>大手レーベルへステップアップする</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">2 / 3</div>
+  </div>
+</div>
+
+
+<!-- ════════════ PAGE 3 ════════════ -->
+<div class="page" id="page3">
+
+  <div class="page-header-mini">
+    <div class="phm-title">企業AI動画 案件リスト 完全版 — 映画・大型案件・ナショナルクライアント</div>
+    <div class="phm-badge">やちだ / REDX Tokyo</div>
+  </div>
+
+  <div class="body">
+
+    <!-- ── カテゴリF：映画・大型映像コンテンツ ── -->
+    <div class="cat-head cat-top" style="margin-bottom:4px;">
+      <div class="cat-dot"></div>
+      <div class="cat-name">Category F — 映画・大型映像コンテンツ</div>
+      <div class="cat-line"></div>
+    </div>
+    <table class="job-table" style="margin-bottom:14px;">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注元</th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント・実績事例</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">AI短編映画・映画祭出品作品</div><div class="job-client">映画プロダクション・監督</div></td>
+          <td><div class="job-client">プロデューサー・映画会社</div></td>
+          <td><div class="job-price p-high">¥100〜500万</div></td>
+          <td><span class="job-tag t-hard">上級</span></td>
+          <td><div class="job-point">国内外の映画祭がAI作品部門を新設しはじめている。<strong>受賞歴がそのままナショナルクライアント案件への信用</strong>に直結する。まず短編で実績を作る戦略が有効</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">映画・ドラマVFX・背景生成</div><div class="job-client">制作プロダクション</div></td>
+          <td><div class="job-client">VFXスーパーバイザー</div></td>
+          <td><div class="job-price p-prem">¥300万〜</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">Netflixは「El Eternaut」のVFXにAIを活用し<strong>制作時間を10分の1に短縮</strong>。日本でも「犬と少年」で全背景AIを実装済み。国内プロダクションからの需要が急拡大中</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">OTT向けオリジナルコンテンツ</div><div class="job-client">Netflix・Amazon等</div></td>
+          <td><div class="job-client">コンテンツ・制作部門</div></td>
+          <td><div class="job-price p-prem">¥500万〜</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">Netflixは「Local for Local, then Global」戦略で日本発コンテンツを強化中。<strong>アニメ・実写問わずAI制作実績のあるプロダクション</strong>への発注が増加。まず下請けから入ること</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ── カテゴリG：ナショナルクライアント ── -->
+    <div class="cat-head" style="margin-bottom:4px;">
+      <div class="cat-dot" style="background:#7B3F9E;"></div>
+      <div class="cat-name" style="color:#7B3F9E; font-size:8.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;">Category G — ナショナルクライアント（大手企業・上場企業）</div>
+      <div class="cat-line"></div>
+    </div>
+    <table class="job-table" style="margin-bottom:14px;">
+      <thead><tr>
+        <th style="width:22%">案件タイプ</th>
+        <th style="width:18%">発注元・業種</th>
+        <th style="width:13%">相場</th>
+        <th style="width:9%">難易度</th>
+        <th>受注のポイント・実績事例</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="job-name">大手企業TV CM・ブランドフィルム</div><div class="job-client">上場企業・大手消費財</div></td>
+          <td><div class="job-client">マーケ・広告宣伝部</div></td>
+          <td><div class="job-price p-prem">¥500万〜数千万</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point"><strong>伊藤園が日本初のAIタレントCMを放映</strong>、auが「三太郎」10周年にAI映像を採用。ナショナルクライアントのAI活用が本格化。広告代理店経由での受注が現実的なルート</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">大手通信・IT企業ブランドムービー</div><div class="job-client">NTT・ソフトバンク等</div></td>
+          <td><div class="job-client">ブランド・広報部門</div></td>
+          <td><div class="job-price p-prem">¥300〜1,000万</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">通信・ITはAI映像への理解と予算が最も高い業種の一つ。<strong>技術理解のある担当者が多く</strong>、AI活用を武器として正面から提案できる数少ない業種</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">自動車メーカーコンセプトムービー</div><div class="job-client">Toyota・Honda等</div></td>
+          <td><div class="job-client">デザイン・マーケ部門</div></td>
+          <td><div class="job-price p-prem">¥500万〜数千万</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">EV・新モデル発表のコンセプトムービーでAI映像を積極採用する動きが欧米から波及中。<strong>未来感・先進性の表現</strong>にAI映像は最適で、代理店経由でのピッチに参加できる体制が必要</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">大手化粧品・食品ブランドコンテンツ</div><div class="job-client">資生堂・花王・味の素等</div></td>
+          <td><div class="job-client">ブランドマーケ部門</div></td>
+          <td><div class="job-price p-prem">¥200〜500万</div></td>
+          <td><span class="job-tag t-hard">上級</span></td>
+          <td><div class="job-point">SNSファーストのブランドコンテンツ需要が急増。<strong>月次・週次での大量制作</strong>にAIの量産力が刺さる。まず月額SNS運用から入り、ブランドフィルムへとアップセルする戦略が有効</div></td>
+        </tr>
+        <tr>
+          <td><div class="job-name">金融・保険商品PR映像</div><div class="job-client">メガバンク・大手保険会社</div></td>
+          <td><div class="job-client">マーケ・広報部門</div></td>
+          <td><div class="job-price p-prem">¥200〜800万</div></td>
+          <td><span class="job-tag t-prem">最上級</span></td>
+          <td><div class="job-point">コンプライアンス審査が厳しく参入障壁が高い分、<strong>一度取引が始まると長期継続</strong>になりやすい。金融庁ガイドラインに沿った表現管理の知識が差別化になる</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 注意書き + ルートマップ -->
+    <div style="background:var(--navy);padding:12px 14px;">
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;">
+        <div style="font-size:9px;color:var(--gold-lt);font-weight:700;white-space:nowrap;padding-top:1px;">NOTE</div>
+        <p style="font-size:8.5px;color:rgba(255,255,255,.5);line-height:1.7;">Category F〜Gは「いつかこうなれる」という<strong style="color:rgba(255,255,255,.75);">ゴールイメージ</strong>として見てください。今すぐ狙う市場ではありません。まずCategory Aで最初の1件を取ることが、ここへたどり着く唯一の道です。</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <div style="background:rgba(27,51,88,.6);padding:5px 10px;font-size:8px;font-weight:700;color:#fff;">A: 採用動画<br><span style="opacity:.5;font-weight:400;">最初の1件</span></div>
+        <div style="color:var(--gold-lt);font-size:10px;">→</div>
+        <div style="background:rgba(168,130,30,.4);padding:5px 10px;font-size:8px;font-weight:700;color:#fff;">B: SNS広告<br><span style="opacity:.5;font-weight:400;">月額契約へ</span></div>
+        <div style="color:var(--gold-lt);font-size:10px;">→</div>
+        <div style="background:rgba(26,92,58,.5);padding:5px 10px;font-size:8px;font-weight:700;color:#fff;">C〜D: 高単価<br><span style="opacity:.5;font-weight:400;">専門特化</span></div>
+        <div style="color:var(--gold-lt);font-size:10px;">→</div>
+        <div style="background:rgba(255,255,255,.08);padding:5px 10px;font-size:8px;font-weight:700;color:#fff;">E〜G: 大型案件<br><span style="opacity:.5;font-weight:400;">実績積み上げ後</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="pf-left"><strong>やちだ</strong> — REDX Tokyo 代表 / 特典資料・無断転載禁止</div>
+    <div class="pf-num">3 / 3</div>
+  </div>
+</div>
+
+
+<script>
+  function enableEdit() {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('editing'));
+    const sel = [
+      '.ph-eyebrow','.ph-title','.ph-sub',
+      '.cat-name','.cat-count',
+      '.job-name','.job-client','.job-price','.job-point',
+      '.pf-left','.phm-title'
+    ].join(',');
+    document.querySelectorAll(sel).forEach(el =>
+      el.setAttribute('contenteditable','true')
+    );
+    document.querySelector('.btn-edit').style.display = 'none';
+    document.querySelector('.btn-save').style.display = 'inline-block';
+    document.querySelector('.edit-hint').style.display = 'inline';
+  }
+
+  function saveHTML() {
+    document.querySelectorAll('[contenteditable]').forEach(el =>
+      el.removeAttribute('contenteditable')
+    );
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('editing'));
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ai_video_joblist_edited.html';
+    a.click();
+    setTimeout(() => {
+      document.querySelector('.btn-edit').style.display = 'inline-block';
+      document.querySelector('.btn-save').style.display = 'none';
+      document.querySelector('.edit-hint').style.display = 'none';
+    }, 500);
+  }
+</script>
+
+</body>
+</html>

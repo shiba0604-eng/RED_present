@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REDスクール 無料書籍プレゼント</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #e91e8c; --pink-dark: #b5156d; --pink-light: #fce4f3;
+      --green: #06c755; --green-dark: #048a3b;
+      --gold: #f59e0b; --dark: #111; --gray: #555;
+    }
+    body { font-family: 'Noto Sans JP', sans-serif; color: var(--dark); background: #f7f7f5; font-size: 16px; line-height: 1.75; }
+
+    /* ── アニメーション ── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-d1 { transition-delay: .1s; }
+    .fade-up-d2 { transition-delay: .2s; }
+    .fade-up-d3 { transition-delay: .3s; }
+
+    /* ── TOP BAR ── */
+    .top-bar {
+      background: linear-gradient(90deg, var(--pink-dark), var(--pink), #ff6b9d);
+      background-size: 200% 100%;
+      animation: shimmer 3s linear infinite;
+      color: #fff; text-align: center; padding: 11px 16px;
+      font-size: 0.84rem; font-weight: 700; letter-spacing: 0.03em;
+    }
+    @keyframes shimmer { 0%{background-position:0% 0%} 100%{background-position:200% 0%} }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #fff 0%, #fef0f7 60%, #fff 100%);
+      padding: 52px 20px 48px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, rgba(233,30,140,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; display: flex; gap: 36px; align-items: center; position: relative; }
+    .book-wrap { flex: 0 0 auto; }
+    .book-img {
+      width: 160px; height: 215px;
+      background: linear-gradient(145deg, #1a237e, #283593);
+      border-radius: 6px 3px 3px 6px;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.15), 10px 10px 30px rgba(0,0,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 0.72rem; overflow: hidden;
+      position: relative;
+    }
+    .book-img::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 8px; background: rgba(255,255,255,0.08);
+    }
+    .book-img img { width: 100%; height: 100%; object-fit: cover; }
+    .book-badge {
+      background: var(--gold); color: #7c3a00;
+      font-size: 0.68rem; font-weight: 900; padding: 5px 10px;
+      border-radius: 4px; text-align: center; margin-top: 10px;
+      box-shadow: 0 2px 6px rgba(245,158,11,.4);
+    }
+    .hero-text { flex: 1; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--pink-light); color: var(--pink-dark);
+      border: 1px solid rgba(233,30,140,0.25);
+      font-size: 0.72rem; font-weight: 700; padding: 5px 14px;
+      border-radius: 20px; margin-bottom: 16px;
+    }
+    .pill-badge::before { content: '★'; color: var(--gold); }
+    h1.hero-headline {
+      font-size: clamp(1.55rem, 4.5vw, 2.1rem); font-weight: 900;
+      line-height: 1.4; margin-bottom: 10px; color: #111;
+    }
+    h1.hero-headline em { color: var(--pink); font-style: normal; }
+    .hero-sub {
+      font-size: 0.93rem; color: var(--gray); margin-bottom: 18px;
+      border-left: 3px solid var(--pink); padding-left: 12px;
+      line-height: 1.65;
+    }
+    .offer-panel {
+      background: #fff; border: 1.5px dashed var(--gold);
+      border-radius: 10px; padding: 14px 18px;
+      font-size: 0.88rem; font-weight: 700; color: #7c4f00;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 12px rgba(245,158,11,0.12);
+    }
+    .offer-panel .highlight { color: var(--pink); font-size: 1.05rem; }
+
+    /* ── フォーム ── */
+    .form-wrap { max-width: 720px; margin: 0 auto 0; padding: 0 20px 48px; }
+    .form-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 32px rgba(233,30,140,0.1), 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid rgba(233,30,140,0.15);
+    }
+    .form-card h2 {
+      font-size: 1rem; font-weight: 700; text-align: center;
+      margin-bottom: 20px; color: #333;
+    }
+    .form-card h2 span { color: var(--pink); }
+    .input-wrap { position: relative; margin-bottom: 14px; }
+    .input-wrap input {
+      width: 100%; padding: 15px 18px 15px 48px;
+      font-size: 1rem; font-family: inherit;
+      border: 2px solid #e5e7eb; border-radius: 10px; outline: none;
+      transition: border-color .2s;
+    }
+    .input-wrap input:focus { border-color: var(--pink); }
+    .input-wrap::before {
+      content: '✉'; position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%); color: #aaa; font-size: 1.1rem;
+    }
+    .btn-submit {
+      display: block; width: 100%; padding: 18px;
+      background: linear-gradient(180deg, #22de6a, var(--green));
+      color: #fff; font-size: 1.08rem; font-weight: 900;
+      font-family: inherit; text-align: center;
+      border: none; border-radius: 10px; cursor: pointer;
+      box-shadow: 0 6px 0 var(--green-dark), 0 8px 20px rgba(6,199,85,.3);
+      transition: transform .15s, box-shadow .15s;
+      position: relative; overflow: hidden;
+    }
+    .btn-submit::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+      transform: translateX(-100%); animation: btn-shine 2.5s infinite;
+    }
+    @keyframes btn-shine { 60%{transform:translateX(100%)} 100%{transform:translateX(100%)} }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--green-dark), 0 12px 24px rgba(6,199,85,.35); }
+    .form-note { font-size: 0.72rem; color: #aaa; text-align: center; margin-top: 10px; }
+    .trust-row {
+      display: flex; justify-content: center; gap: 20px;
+      margin-top: 16px; flex-wrap: wrap;
+    }
+    .trust-item { font-size: 0.75rem; color: #888; display: flex; align-items: center; gap: 5px; }
+    .trust-item::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+    /* ── 権威バー ── */
+    .authority-bar {
+      background: #111; color: #fff;
+      padding: 18px 20px; text-align: center;
+    }
+    .authority-inner {
+      max-width: 720px; margin: 0 auto;
+      display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+    }
+    .authority-item { font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
+    .authority-item strong { color: var(--gold); }
+    .authority-divider { color: #444; display: none; }
+
+    /* ── 著者 ── */
+    .author-section { background: #fff; padding: 60px 20px; }
+    .author-inner { max-width: 720px; margin: 0 auto; }
+    .section-eyebrow {
+      display: block; text-align: center; font-size: 0.75rem; font-weight: 700;
+      color: var(--pink); letter-spacing: 0.1em; margin-bottom: 8px; text-transform: uppercase;
+    }
+    h2.sec-title {
+      font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 900;
+      text-align: center; margin-bottom: 32px;
+      border-bottom: 2px solid #f0f0f0; padding-bottom: 16px;
+    }
+    .author-card {
+      display: flex; gap: 28px; align-items: flex-start;
+      background: #fafafa; border-radius: 12px; padding: 28px;
+      border: 1px solid #eee;
+    }
+    .author-photo {
+      flex: 0 0 110px; width: 110px; height: 110px;
+      border-radius: 50%; overflow: hidden;
+      border: 3px solid var(--pink);
+      box-shadow: 0 0 0 4px rgba(233,30,140,0.1);
+    }
+    .author-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 88% 45%; }
+    .author-name { font-size: 1.15rem; font-weight: 900; margin-bottom: 3px; }
+    .author-role { font-size: 0.78rem; color: var(--pink); font-weight: 700; margin-bottom: 10px; }
+    .author-bio { font-size: 0.88rem; color: #444; line-height: 1.8; margin-bottom: 14px; }
+    .achievement-list { list-style: none; }
+    .achievement-list li {
+      padding: 8px 0 8px 22px; position: relative;
+      font-size: 0.85rem; color: #333;
+      border-bottom: 1px solid #eee;
+    }
+    .achievement-list li::before { content: '◆'; position: absolute; left: 0; color: var(--pink); font-size: 0.65rem; top: 12px; }
+
+    /* ── フッター ── */
+    footer { background: #1a1a1a; color: #666; text-align: center; padding: 24px 20px; font-size: 0.76rem; }
+    footer a { color: #888; margin: 0 10px; text-decoration: none; }
+    footer a:hover { color: #aaa; }
+
+    /* ── 編集モード ── */
+    [contenteditable="true"] { outline: 2px dashed rgba(233,30,140,0.3); border-radius: 3px; }
+    [contenteditable="true"]:focus { outline: 2px solid var(--pink); background: rgba(233,30,140,0.04); }
+
+    /* ── モバイル ── */
+    @media(max-width: 640px) {
+      .hero-inner { flex-direction: column; align-items: center; text-align: center; }
+      .hero-sub { border-left: none; border-top: 3px solid var(--pink); padding: 10px 0 0; }
+      .author-card { flex-direction: column; align-items: center; text-align: center; }
+      .authority-inner { flex-direction: column; gap: 10px; }
+      .form-card { padding: 24px 18px; }
+      .trust-row { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar" contenteditable="true">
+    📘 今月末まで！新刊書籍を登録者全員に完全無料プレゼント中
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="book-wrap fade-up">
+        <div class="book-img">
+          <!-- <img src="images/book-cover.png" alt="書影"> -->
+          書影
+        </div>
+        <div class="book-badge" contenteditable="true">★ Amazon1位獲得</div>
+      </div>
+      <div class="hero-text">
+        <div class="pill-badge fade-up fade-up-d1" contenteditable="true">映画監督・谷内田 × RED MAKER株式会社 期間限定公開</div>
+        <h1 class="hero-headline fade-up fade-up-d2" contenteditable="true">
+          AIを学んでも稼げなかった人が<br>
+          <em>1ヶ月で企業案件を受注した</em><br>
+          本当の理由
+        </h1>
+        <p class="hero-sub fade-up fade-up-d3" contenteditable="true">
+          ChatGPTより10倍稼げる「生成AI動画」の正体と、<br>
+          営業ゼロ・課金ゼロ・未経験でも受注できる仕組みを初公開
+        </p>
+        <div class="offer-panel fade-up" contenteditable="true">
+          🎁 新刊書籍を今月末までは登録者全員に<span class="highlight">完全無料プレゼント！</span><br>
+          <span style="font-size:0.8rem; font-weight:400; color:#999;">※予告なく無料期間を終了する場合があります</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- フォーム -->
+  <div class="form-wrap">
+    <div class="form-card fade-up">
+      <h2 contenteditable="true">📩 今すぐ登録して<span>無料で受け取る</span></h2>
+      <div class="input-wrap">
+        <input type="email" placeholder="メールアドレスを入力してください">
+      </div>
+      <button class="btn-submit" contenteditable="true">
+        こちらをクリックして今すぐ無料で受け取る →
+      </button>
+      <p class="form-note">※ご登録は無料です。不要な場合はいつでも配信停止できます。個人情報は厳重に管理します。</p>
+      <div class="trust-row">
+        <span class="trust-item" contenteditable="true">登録無料</span>
+        <span class="trust-item" contenteditable="true">即時受け取り</span>
+        <span class="trust-item" contenteditable="true">いつでも解除可</span>
+        <span class="trust-item" contenteditable="true">SSL暗号化</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 権威バー -->
+  <div class="authority-bar">
+    <div class="authority-inner">
+      <span class="authority-item fade-up" contenteditable="true"><strong>映画監督経歴あり</strong> Wikipediaに掲載</span>
+      <span class="authority-item fade-up fade-up-d1" contenteditable="true"><strong>東京タワー真下</strong> RED MAKER株式会社</span>
+      <span class="authority-item fade-up fade-up-d2" contenteditable="true"><strong>テレビ局・映画館・海外企業</strong> から案件受注実績</span>
+    </div>
+  </div>
+
+  <!-- 著者 -->
+  <div class="author-section">
+    <div class="author-inner">
+      <span class="section-eyebrow fade-up">Author Profile</span>
+      <h2 class="sec-title fade-up" contenteditable="true">著者プロフィール</h2>
+      <div class="author-card fade-up">
+        <div class="author-photo">
+          <img src="images/谷内田さん公式.png" alt="谷内田">
+        </div>
+        <div>
+          <div class="author-name" contenteditable="true">谷内田 〔フルネーム〕</div>
+          <div class="author-role" contenteditable="true">RED MAKER株式会社 現場責任者 ／ 映画監督 ／ REDスクール メイン講師</div>
+          <p class="author-bio" contenteditable="true">
+            東京タワー真下のデジタルアミューズメントパーク「RED TOKYO」を運営するRED MAKER株式会社で、映像制作・IP事業・AI動画プロジェクトの現場を統括。2022年から生成AI動画に没頭し、4年間にわたり最前線で活動。映画監督としての経歴を持ち、映像業界でのキャリアは〔○○〕年以上。
+          </p>
+          <ul class="achievement-list">
+            <li contenteditable="true">映画監督として活動。映像業界キャリア〔○○〕年以上・Wikipedia掲載</li>
+            <li contenteditable="true">RED TOKYO（東京タワー真下）運営会社の現場責任者</li>
+            <li contenteditable="true">テレビ局・映画館・海外企業など多数の企業からAI動画案件を受注</li>
+            <li contenteditable="true">生成AI動画4年のキャリア・ComfyUI専門家</li>
+            <li contenteditable="true">〔著書・登録者数・受賞歴など〕</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="#" contenteditable="true">プライバシーポリシー</a>
+    <a href="#" contenteditable="true">特定商取引法に基づく表示</a>
+    <a href="#" contenteditable="true">運営会社</a>
+    <br><br>
+    <span contenteditable="true">Copyright © 2025 RED MAKER株式会社. All Rights Reserved.</span>
+  </footer>
+
+  <script>
+    // スクロールフェードイン
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
